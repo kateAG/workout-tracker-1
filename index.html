@@ -4,132 +4,293 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A home page for a workout tracker project that explains the problem, the solution and whether it worked. It includes a working seven-day workout checklist with a progress bar that unlocks a reward link once enough days are checked. A habit tracker and project write-up in one page.">
+  <meta name="claude:search" content="A home page for a workout tracker project that explains the problem, the solution and whether it worked. It includes a working seven-day workout checklist with a progress ring that unlocks a reward link once enough days are checked. A habit tracker and project write-up in one page, with a deep teal hero and coral accents.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
   <style>
     /*
-      VOICE: upbeat, direct, like a coach's whiteboard
-      IDEA: a weekly training card you tick off on the gym wall
-      PICTURE: the live seven-day checklist with a reward meter
-      COLOUR and TYPE: white and near-black, one hot coral accent; Archivo + Inter
-      LAYOUT: problem band, solution with working checklist, results, footer
+      VOICE: upbeat and tidy, like a good coach's training card
+      IDEA: a weekly training card you tick off, with a prize waiting at the end
+      PICTURE: hero drawing of a week card with ticks and a gift; below, the live checklist and progress ring
+      COLOUR and TYPE: deep teal field, coral action colour, sunshine yellow for the reward; Archivo + Inter
+      LAYOUT: sticky nav, hero (problem), three steps + tracker (solution), results cards, footer
     */
     :root {
       color-scheme: light dark;
-      --bg: light-dark(#ffffff, #141416);
-      --ink: light-dark(#18181b, #f4f4f5);
-      --muted: light-dark(#52525b, #a1a1aa);
-      --panel: light-dark(#f4f4f5, #1f1f23);
-      --line: light-dark(#e4e4e7, #2e2e33);
-      --accent: #ff4d2e;
-      --accent-ink: #ffffff;
-      --dark: light-dark(#18181b, #0b0b0c);
+      --bg: light-dark(#ffffff, #0d1f25);
+      --soft: light-dark(#f3f7f7, #12292f);
+      --ink: light-dark(#13262c, #eef5f5);
+      --muted: light-dark(#4f6469, #9fb4b8);
+      --line: light-dark(#dde7e8, #234048);
+      --teal: #0f3b47;
+      --teal-2: #155566;
+      --coral: #ff5a3c;
+      --coral-soft: light-dark(#ffe9e4, #3a1f1a);
+      --sun: #ffc94a;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgb(15 59 71 / .06), 0 8px 24px rgb(15 59 71 / .08);
     }
     :root[data-theme=light] { color-scheme: light }
     :root[data-theme=dark] { color-scheme: dark }
     * { box-sizing: border-box; min-width: 0 }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip;
+    html { scroll-padding-top: 72px; scroll-behavior: smooth }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: clip }
+    h1, h2, h3 { font-family: Archivo, system-ui, sans-serif; line-height: 1.08; text-wrap: balance; margin: 0 }
+    p { margin: 0; max-width: 62ch }
+    a { color: inherit }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 max(5vw, 16px) }
+    .band { padding: clamp(48px, 7vw, 96px) 0 }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px;
+      padding: 6px 12px; border-radius: 99px; background: var(--coral-soft); color: var(--coral); margin-bottom: 16px;
     }
-    h1, h2, h3 { font-family: Archivo, system-ui, sans-serif; line-height: 1.05; text-wrap: balance; margin: 0 }
-    .band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px) }
-    .wrap { max-width: 1100px; margin: 0 auto }
-    .label {
-      display: inline-block; font-weight: 600; font-size: 14px;
-      color: var(--accent); margin-bottom: 10px;
+    .tag svg { width: 16px; height: 16px }
+    .h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 800 }
+    .lead { font-size: 18px; color: var(--muted); margin-top: 14px }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--teal) 94%, transparent);
+      backdrop-filter: blur(8px); color: #fff;
     }
-    p { max-width: 65ch }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap }
+    .brand { display: flex; align-items: center; gap: 10px; font: 800 18px Archivo, sans-serif; text-decoration: none }
+    .brand svg { width: 28px; height: 28px }
+    .links { display: flex; gap: 4px; flex-wrap: wrap }
+    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 8px; color: #d6e6e8 }
+    .links a:hover { background: var(--teal-2); color: #fff }
 
-    /* Problem */
-    .problem { background: var(--dark); color: #f4f4f5 }
-    .problem h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; max-width: 18ch }
-    .problem p { color: #d4d4d8; font-size: 17px; margin: 16px 0 0 }
+    /* Hero / problem */
+    .hero { background: var(--teal); color: #fff; overflow: hidden }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center }
+    .hero .tag { background: rgb(255 255 255 / .1); color: var(--sun) }
+    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800 }
+    .hero h1 em { font-style: normal; color: var(--sun) }
+    .hero p { color: #cfe1e4; font-size: 18px; margin-top: 18px }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px }
+    .stat { background: var(--teal-2); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #d6e6e8 }
+    .stat b { display: block; font: 800 20px Archivo, sans-serif; color: #fff }
+    .art { width: 100%; max-width: 480px; justify-self: center; aspect-ratio: 1 / 0.9 }
+    .art svg { width: 100%; height: 100%; display: block }
+    .cta {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; min-height: 48px; padding: 0 22px;
+      background: var(--coral); color: #fff; border-radius: 12px; font-weight: 600; text-decoration: none;
+    }
+    .cta:hover { filter: brightness(1.06) }
 
-    /* Solution */
-    .solution h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800 }
-    .solution .intro { color: var(--muted); font-size: 17px; margin: 12px 0 28px }
-    .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px }
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 40px }
+    .step { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg) }
+    .step .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--coral-soft); color: var(--coral) }
+    .step .ic svg { width: 22px; height: 22px }
+    .step h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px }
+    .step p { font-size: 15px; color: var(--muted) }
+
+    /* Tracker */
+    .solution { background: var(--soft) }
+    .tracker { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start }
+    .panel { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 24px); box-shadow: var(--shadow) }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap }
+    .panel-head h3 { font-size: 20px; font-weight: 800 }
+    .panel-head span { font-size: 14px; color: var(--muted) }
     .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
     .day {
-      display: flex; align-items: center; gap: 12px; min-height: 52px;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px;
+      display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 14px 6px 8px;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--bg); transition: background .2s, border-color .2s;
     }
-    .day input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--accent); flex: none; cursor: pointer }
-    .day .name { font-weight: 600; width: 3.2em; flex: none }
+    .day input[type=checkbox] { position: absolute; opacity: 0; width: 1px; height: 1px }
+    .tick {
+      flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; cursor: pointer;
+      font: 600 13px Inter, sans-serif; color: var(--muted); background: var(--soft); border: 2px solid transparent;
+    }
+    .tick svg { width: 20px; height: 20px; display: none }
+    .day input:focus-visible + .tick { outline: 3px solid var(--coral); outline-offset: 2px }
+    .day.done { background: var(--coral-soft); border-color: transparent }
+    .day.done .tick { background: var(--coral); color: #fff }
+    .day.done .tick svg { display: block }
+    .day.done .tick span { display: none }
+    .day .full { width: 6.5em; flex: none; font-weight: 600; font-size: 15px }
     .day input[type=text] {
-      flex: 1; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
-      border: 0; border-bottom: 1px dashed var(--line); padding: 6px 2px;
+      flex: 1; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 0;
+      border-radius: 6px; padding: 8px 6px; min-height: 40px;
     }
-    .day.done { border-color: var(--accent) }
-    .day.done input[type=text] { text-decoration: line-through; color: var(--muted) }
-    .meter { height: 14px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0 6px }
-    .meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease }
-    .count { font-family: Archivo, sans-serif; font-size: clamp(36px, 6vw, 48px); font-weight: 800; line-height: 1 }
-    .small { font-size: 14px; color: var(--muted) }
-    .field { display: grid; gap: 4px; margin-top: 14px; font-size: 14px; font-weight: 500 }
+    .day input[type=text]:hover { background: var(--soft) }
+    .day.done input[type=text] { color: var(--muted) }
+
+    .ring { position: relative; width: 168px; height: 168px; margin: 4px auto 8px }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg) }
+    .ring circle { fill: none; stroke-width: 14 }
+    .ring .track { stroke: var(--line) }
+    .ring .val { stroke: var(--coral); stroke-linecap: round; transition: stroke-dashoffset .5s ease }
+    .ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
+    .ring .num b { font: 800 40px/1 Archivo, sans-serif }
+    .ring .num small { font-size: 13px; color: var(--muted); margin-top: 4px }
+    .status { text-align: center; font-weight: 600; margin-bottom: 8px }
+    .field { display: grid; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 500 }
     .field input, .field select {
       font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
-      border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 44px;
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; width: 100%;
     }
     .reward {
-      margin-top: 16px; padding: 16px; border-radius: 10px; border: 2px dashed var(--line);
-      color: var(--muted); font-size: 15px;
+      display: flex; gap: 12px; align-items: center; margin-top: 18px; padding: 14px; border-radius: 14px;
+      border: 2px dashed var(--line); color: var(--muted); font-size: 15px;
     }
-    .reward.open { border: 2px solid var(--accent); color: var(--ink); background: light-dark(#fff1ee, #2a1612) }
-    .reward a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere }
-    button {
-      font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 8px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; margin-top: 14px;
+    .reward .gift { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--soft) }
+    .reward .gift svg { width: 24px; height: 24px }
+    .reward.open { border: 2px solid var(--sun); background: light-dark(#fff8e1, #2f2810); color: var(--ink) }
+    .reward.open .gift { background: var(--sun); color: #3d2c00 }
+    .reward a { color: var(--coral); font-weight: 600; overflow-wrap: anywhere }
+    .reset {
+      width: 100%; margin-top: 14px; font: inherit; font-weight: 600; min-height: 46px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
     }
-    button:hover { border-color: var(--accent) }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+    .reset:hover { border-color: var(--coral); color: var(--coral) }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px }
 
-    /* Did it work */
-    .results { background: var(--panel); border-top: 1px solid var(--line) }
-    .results h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800 }
-    .results .lead { font-size: 17px; margin: 12px 0 24px }
-    .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
-    .q { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px }
-    .q h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px }
-    .q p { margin: 0; color: var(--muted); font-style: italic }
-
-    footer { background: var(--dark); color: #d4d4d8; text-align: center; padding: 22px 16px; font-size: 15px }
-    footer strong { color: #fff }
-    footer p { margin: 0 auto }
-
-    @media (max-width: 760px) {
-      .grid, .qs { grid-template-columns: minmax(0, 1fr) }
+    /* Results */
+    .quote {
+      margin-top: 28px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--teal); color: #fff;
+      display: flex; gap: 18px; align-items: flex-start;
     }
-    @media (prefers-reduced-motion: reduce) { .meter span { transition: none } }
+    .quote svg { flex: none; width: 36px; height: 36px; color: var(--sun) }
+    .quote p { font: 600 clamp(18px, 2.4vw, 22px)/1.4 Archivo, sans-serif; max-width: 52ch }
+    .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px }
+    .q { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--bg) }
+    .q .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--soft); color: var(--teal-2); margin-bottom: 14px }
+    :root[data-theme=dark] .q .ic { color: var(--sun) }
+    .q .ic svg { width: 20px; height: 20px }
+    .q h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px }
+    .q p { color: var(--muted); font-size: 15px }
+    .q .todo { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 99px; background: var(--soft); color: var(--muted) }
+
+    footer { background: var(--teal); color: #cfe1e4; padding: 28px 0; font-size: 15px }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
+    footer strong { color: #fff; font-family: Archivo, sans-serif; font-size: 17px }
+
+    @media (max-width: 860px) {
+      .hero .wrap, .tracker { grid-template-columns: minmax(0, 1fr) }
+      .steps, .qs { grid-template-columns: minmax(0, 1fr) }
+      .art { max-width: 380px }
+    }
+    @media (max-width: 600px) {
+      .links { display: none }
+      .day .full { width: 5.6em; font-size: 14px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto }
+      .ring .val, .day { transition: none }
+    }
   </style>
 </head>
 <body>
-  <section class="band problem">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3-3 3 3-3 3M17 4L7 14M4 20l3-6 3 3z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 2-3 4h3v7zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 2-3 4h3v7z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 32 32"><rect x="1" y="11" width="5" height="10" rx="1.5" fill="currentColor"/><rect x="6" y="8" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="11" y="14.5" width="10" height="3" fill="currentColor"/><rect x="21" y="8" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="26" y="11" width="5" height="10" rx="1.5" fill="currentColor"/></symbol>
+  </svg>
+
+  <nav>
     <div class="wrap">
-      <span class="label">The problem</span>
-      <h1>It's hard to stay motivated in the gym.</h1>
-      <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip a day, then another.</p>
+      <a class="brand" href="#top"><svg style="color:var(--sun)"><use href="#i-db"/></svg>Workout Tracker</a>
+      <div class="links">
+        <a href="#problem">The problem</a>
+        <a href="#solution">The solution</a>
+        <a href="#results">Did it work?</a>
+      </div>
     </div>
-  </section>
+  </nav>
 
-  <section class="band solution">
+  <header class="hero band" id="problem">
+    <div class="wrap" id="top">
+      <div>
+        <span class="tag"><svg><use href="#i-bolt"/></svg>The problem</span>
+        <h1>It's hard to stay <em>motivated</em> in the gym.</h1>
+        <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip one day, then another.</p>
+        <a class="cta" href="#solution">See the solution
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 360">
+          <ellipse cx="200" cy="335" rx="150" ry="14" fill="#0a2a33"/>
+          <rect x="62" y="40" width="250" height="290" rx="22" fill="#0a2a33"/>
+          <rect x="52" y="28" width="250" height="290" rx="22" fill="#f7fbfb"/>
+          <rect x="52" y="28" width="250" height="56" rx="22" fill="#ff5a3c"/>
+          <rect x="52" y="62" width="250" height="22" fill="#ff5a3c"/>
+          <rect x="76" y="48" width="120" height="16" rx="8" fill="#fff" opacity=".9"/>
+          <g id="row">
+            <rect x="74" y="100" width="24" height="24" rx="7" fill="#ff5a3c"/>
+            <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="110" y="106" width="150" height="12" rx="6" fill="#cfe1e4"/>
+          </g>
+          <use href="#row" y="30"/>
+          <use href="#row" y="60"/>
+          <use href="#row" y="90"/>
+          <g>
+            <rect x="74" y="220" width="24" height="24" rx="7" fill="none" stroke="#b7cdd1" stroke-width="2.5"/>
+            <rect x="110" y="226" width="120" height="12" rx="6" fill="#e3eeef"/>
+            <rect x="74" y="250" width="24" height="24" rx="7" fill="none" stroke="#b7cdd1" stroke-width="2.5"/>
+            <rect x="110" y="256" width="135" height="12" rx="6" fill="#e3eeef"/>
+            <rect x="74" y="280" width="24" height="24" rx="7" fill="none" stroke="#b7cdd1" stroke-width="2.5"/>
+            <rect x="110" y="286" width="100" height="12" rx="6" fill="#e3eeef"/>
+          </g>
+          <g transform="translate(262 210)">
+            <ellipse cx="55" cy="118" rx="58" ry="10" fill="#0a2a33"/>
+            <rect x="8" y="48" width="96" height="70" rx="10" fill="#e0a92e"/>
+            <rect x="8" y="48" width="96" height="70" rx="10" fill="#ffc94a" transform="translate(-4 -4)"/>
+            <rect x="0" y="30" width="108" height="26" rx="8" fill="#ffd66e"/>
+            <rect x="46" y="30" width="16" height="84" fill="#ff5a3c"/>
+            <path d="M54 30c-10-22-36-22-32-6 3 10 20 8 32 6zm0 0c10-22 36-22 32-6-3 10-20 8-32 6z" fill="#ff5a3c"/>
+            <circle cx="-10" cy="10" r="5" fill="#ffc94a"/>
+            <circle cx="112" cy="0" r="4" fill="#fff"/>
+            <path d="M120 40l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#ffc94a"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section class="band solution" id="solution">
     <div class="wrap">
-      <span class="label">The solution</span>
-      <h2>A weekly checklist that pays you back</h2>
-      <p class="intro">Plan a workout for each of the seven days, check it off when it's done, and once you hit your goal for the week you unlock a reward, like a link to something you've been wanting to buy.</p>
+      <span class="tag"><svg><use href="#i-check"/></svg>The solution</span>
+      <h2 class="h2">A weekly checklist that pays you back</h2>
+      <p class="lead">A website that works like a checklist for your workout plan, for all seven days of the week. Complete enough workouts and you unlock a reward, like a link to something you've been wanting to buy.</p>
 
-      <div class="grid">
-        <div class="card">
+      <div class="steps">
+        <div class="step">
+          <div class="ic"><svg><use href="#i-cal"/></svg></div>
+          <div><h3>Plan your week</h3><p>Write a workout for each day. Tap any day to edit it.</p></div>
+        </div>
+        <div class="step">
+          <div class="ic"><svg><use href="#i-check"/></svg></div>
+          <div><h3>Check it off</h3><p>Tick each workout as you finish it and watch the ring fill.</p></div>
+        </div>
+        <div class="step">
+          <div class="ic"><svg><use href="#i-gift"/></svg></div>
+          <div><h3>Earn your reward</h3><p>Hit your goal and the link to your reward unlocks.</p></div>
+        </div>
+      </div>
+
+      <div class="tracker">
+        <div class="panel">
+          <div class="panel-head"><h3>This week's plan</h3><span>Tap a day to check it off</span></div>
           <ul class="days" id="days"></ul>
         </div>
 
-        <div class="card">
-          <div class="count" id="count">0 / 5</div>
-          <div class="meter" aria-hidden="true"><span id="bar"></span></div>
-          <div class="small" id="left">5 more workouts to unlock your reward</div>
+        <div class="panel">
+          <div class="panel-head"><h3>Your progress</h3></div>
+          <div class="ring">
+            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="val" id="arc" cx="60" cy="60" r="50"/></svg>
+            <div class="num"><b id="count">0/5</b><small>workouts done</small></div>
+          </div>
+          <div class="status" id="left">5 more to unlock your reward</div>
 
           <label class="field">Workouts needed for the reward
             <select id="goal"></select>
@@ -141,44 +302,57 @@
             <input id="rurl" type="url" placeholder="https://…">
           </label>
 
-          <div class="reward" id="reward" aria-live="polite"></div>
-          <button id="reset" type="button">Start a new week</button>
+          <div class="reward" id="reward" aria-live="polite">
+            <div class="gift"><svg><use href="#i-gift"/></svg></div>
+            <div id="rtext"></div>
+          </div>
+          <button class="reset" id="reset" type="button">Start a new week</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band results">
+  <section class="band" id="results">
     <div class="wrap">
-      <span class="label">Did it work?</span>
-      <h2>Rewards build habits</h2>
-      <p class="lead">Rewards are effective in habit building, and tracking your workouts with an actual reward at the end works.</p>
+      <span class="tag"><svg><use href="#i-chart"/></svg>Did it work?</span>
+      <h2 class="h2">Rewards build habits</h2>
+      <div class="quote">
+        <svg><use href="#i-quote"/></svg>
+        <p>Rewards are effective in habit building, and tracking your workouts with an actual reward at the end works.</p>
+      </div>
       <div class="qs">
         <div class="q">
+          <div class="ic"><svg><use href="#i-user"/></svg></div>
           <h3>How it was used, and by whom</h3>
-          <p>To be filled in after testing.</p>
+          <span class="todo">To be filled in after testing</span>
         </div>
         <div class="q">
+          <div class="ic"><svg><use href="#i-chart"/></svg></div>
           <h3>Did it fix the problem? How do you know?</h3>
-          <p>To be filled in after testing.</p>
+          <span class="todo">To be filled in after testing</span>
         </div>
         <div class="q">
+          <div class="ic"><svg><use href="#i-tool"/></svg></div>
           <h3>What you changed after testing</h3>
-          <p>To be filled in after testing.</p>
+          <span class="todo">To be filled in after testing</span>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>&copy; <span id="year">2026</span> <strong>Kate Guier</strong></p>
+    <div class="wrap">
+      <strong>Kate Guier</strong>
+      <span>&copy; <span id="year">2026</span> Workout Tracker</span>
+    </div>
   </footer>
 
   <script>
   {
-    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
     const DEFAULT_PLAN = ["Upper body", "Cardio, 30 min", "Lower body", "Rest or stretch", "Full body", "Long walk or run", "Core and mobility"];
     const KEY = "workout-tracker-v1";
+    const CIRC = 2 * Math.PI * 50;
 
     let state = { done: Array(7).fill(false), plan: DEFAULT_PLAN.slice(), goal: 5, rname: "", rurl: "" };
     try {
@@ -186,15 +360,14 @@
       if (saved) state = Object.assign(state, saved);
     } catch (e) {}
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-
     const $ = id => document.getElementById(id);
-    const daysEl = $("days");
 
-    daysEl.innerHTML = DAYS.map((d, i) =>
+    $("days").innerHTML = DAYS.map((d, i) =>
       `<li class="day" id="day-${i}">
          <input type="checkbox" id="chk-${i}" aria-label="${d} done">
-         <label class="name" for="chk-${i}">${d}</label>
-         <input type="text" id="plan-${i}" aria-label="${d} workout">
+         <label class="tick" for="chk-${i}"><span>${d.slice(0, 3)}</span><svg><use href="#i-check"/></svg></label>
+         <label class="full" for="plan-${i}">${d.slice(0, 3)}<span class="long">${d.slice(3)}</span></label>
+         <input type="text" id="plan-${i}" aria-label="${d} workout" placeholder="Add a workout">
        </li>`).join("");
 
     $("goal").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}">${n} of 7 days</option>`).join("");
@@ -213,37 +386,39 @@
     $("goal").addEventListener("change", e => { state.goal = +e.target.value; save(); render(); });
     $("rname").addEventListener("input", e => { state.rname = e.target.value; save(); render(); });
     $("rurl").addEventListener("input", e => { state.rurl = e.target.value; save(); render(); });
-
     $("reset").addEventListener("click", () => {
       state.done = Array(7).fill(false);
       DAYS.forEach((d, i) => { $("chk-" + i).checked = false; });
       save(); render();
     });
 
+    const arc = $("arc");
+    arc.style.strokeDasharray = CIRC;
+
     function render() {
       const n = state.done.filter(Boolean).length;
       const goal = state.goal;
       DAYS.forEach((d, i) => $("day-" + i).classList.toggle("done", !!state.done[i]));
-      $("count").textContent = `${n} / ${goal}`;
-      $("bar").style.width = Math.min(100, n / goal * 100) + "%";
+      $("count").textContent = `${n}/${goal}`;
+      arc.style.strokeDashoffset = CIRC * (1 - Math.min(1, n / goal));
       const left = Math.max(0, goal - n);
-      $("left").textContent = left ? `${left} more workout${left > 1 ? "s" : ""} to unlock your reward` : "Goal reached this week!";
+      $("left").textContent = left ? `${left} more to unlock your reward` : "Goal reached this week!";
 
-      const box = $("reward");
+      const box = $("reward"), t = $("rtext");
       box.classList.toggle("open", !left);
-      box.textContent = "";
+      t.textContent = "";
       const name = state.rname.trim() || "your reward";
       if (left) {
-        box.textContent = `Locked: ${name}`;
+        t.textContent = `Locked: ${name}`;
       } else {
-        box.append("You earned it: ");
+        t.append("You earned it: ");
         const url = state.rurl.trim();
         if (/^https?:\/\//i.test(url)) {
           const a = document.createElement("a");
           a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = name;
-          box.append(a);
+          t.append(a);
         } else {
-          box.append(name);
+          t.append(name);
         }
       }
     }
