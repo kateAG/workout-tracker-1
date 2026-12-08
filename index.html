@@ -4,182 +4,241 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A home page for a workout tracker project that explains the problem, the solution and whether it worked. It includes a working seven-day workout checklist with a progress ring that unlocks a reward link once enough days are checked. A habit tracker and project write-up in one page, with a deep teal hero and coral accents.">
+  <meta name="claude:search" content="A workout tracker website with three pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; and a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap">
   <style>
     /*
-      VOICE: upbeat and tidy, like a good coach's training card
-      IDEA: a weekly training card you tick off, with a prize waiting at the end
-      PICTURE: hero drawing of a week card with ticks and a gift; below, the live checklist and progress ring
-      COLOUR and TYPE: deep teal field, coral action colour, sunshine yellow for the reward; Archivo + Inter
-      LAYOUT: sticky nav, hero (problem), three steps + tracker (solution), results cards, footer
+      VOICE: warm, encouraging and polished, like a boutique studio's member card
+      IDEA: a personal training journal with ribbon tabs and a prize shelf
+      PICTURE: hero drawing of a week card with ticks and a wrapped gift; live checklist, plan editor and tier list
+      COLOUR and TYPE: blush ground, deep wine, dusty rose, soft gold; Fraunces + DM Sans
+      LAYOUT: sticky nav for three pages; home (problem, solution, results), plans (day tabs + exercise table), rewards (add form + tier list)
     */
     :root {
       color-scheme: light dark;
-      --bg: light-dark(#ffffff, #0d1f25);
-      --soft: light-dark(#f3f7f7, #12292f);
-      --ink: light-dark(#13262c, #eef5f5);
-      --muted: light-dark(#4f6469, #9fb4b8);
-      --line: light-dark(#dde7e8, #234048);
-      --teal: #0f3b47;
-      --teal-2: #155566;
-      --coral: #ff5a3c;
-      --coral-soft: light-dark(#ffe9e4, #3a1f1a);
-      --sun: #ffc94a;
-      --radius: 18px;
-      --shadow: 0 1px 2px rgb(15 59 71 / .06), 0 8px 24px rgb(15 59 71 / .08);
+      --bg: light-dark(#fdf6f4, #1c0f15);
+      --card: light-dark(#ffffff, #27151d);
+      --soft: light-dark(#f8e8e6, #331c26);
+      --ink: light-dark(#3a1626, #f8e9ec);
+      --muted: light-dark(#7a5563, #c9a7b2);
+      --line: light-dark(#efd9d8, #432634);
+      --wine: #4a1d2f;
+      --wine-2: #632a40;
+      --rose: #c86f86;
+      --rose-soft: light-dark(#f7dde2, #4a2333);
+      --gold: #c9a46a;
+      --gold-soft: light-dark(#f6ecd9, #3a2e1b);
+      --radius: 20px;
+      --shadow: 0 1px 2px rgb(74 29 47 / .05), 0 10px 30px rgb(74 29 47 / .07);
     }
     :root[data-theme=light] { color-scheme: light }
     :root[data-theme=dark] { color-scheme: dark }
     * { box-sizing: border-box; min-width: 0 }
-    html { scroll-padding-top: 72px; scroll-behavior: smooth }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: clip }
-    h1, h2, h3 { font-family: Archivo, system-ui, sans-serif; line-height: 1.08; text-wrap: balance; margin: 0 }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "DM Sans", system-ui, sans-serif; overflow-x: clip }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0 }
     p { margin: 0; max-width: 62ch }
     a { color: inherit }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 max(5vw, 16px) }
-    .band { padding: clamp(48px, 7vw, 96px) 0 }
+    .band { padding: clamp(44px, 6vw, 88px) 0 }
     .tag {
       display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px;
-      padding: 6px 12px; border-radius: 99px; background: var(--coral-soft); color: var(--coral); margin-bottom: 16px;
+      padding: 6px 14px; border-radius: 99px; background: var(--rose-soft); color: var(--rose); margin-bottom: 16px;
     }
     .tag svg { width: 16px; height: 16px }
-    .h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 800 }
+    .h2 { font-size: clamp(30px, 4.4vw, 44px) }
     .lead { font-size: 18px; color: var(--muted); margin-top: 14px }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 26px); box-shadow: var(--shadow) }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap }
+    .panel-head h3 { font-size: 22px }
+    .panel-head span { font-size: 14px; color: var(--muted) }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px;
+      font: 600 15px "DM Sans", sans-serif; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--rose); color: var(--rose) }
+    .btn.primary { background: var(--rose); border-color: var(--rose); color: #fff }
+    .btn.primary:hover { filter: brightness(1.05); color: #fff }
+    .btn svg { width: 18px; height: 18px }
+    input, select, textarea {
+      font: inherit; font-size: 16px; color: var(--ink); background: var(--card);
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%;
+    }
+    textarea { min-height: 90px; resize: vertical }
+    input:focus, select:focus, textarea:focus { border-color: var(--rose) }
+    :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px }
+    .field { display: grid; gap: 6px; font-size: 14px; font-weight: 500 }
+    .note { font-size: 13px; color: var(--muted) }
+    [hidden] { display: none !important }
 
     /* Nav */
-    nav {
-      position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--teal) 94%, transparent);
-      backdrop-filter: blur(8px); color: #fff;
-    }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap }
-    .brand { display: flex; align-items: center; gap: 10px; font: 800 18px Archivo, sans-serif; text-decoration: none }
-    .brand svg { width: 28px; height: 28px }
+    nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--wine) 95%, transparent); backdrop-filter: blur(8px); color: #fff }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; flex-wrap: wrap }
+    .brand { display: flex; align-items: center; gap: 10px; font: 700 20px Fraunces, serif; text-decoration: none }
+    .brand svg { width: 26px; height: 26px; color: var(--gold) }
     .links { display: flex; gap: 4px; flex-wrap: wrap }
-    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 8px; color: #d6e6e8 }
-    .links a:hover { background: var(--teal-2); color: #fff }
+    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #ecd3da }
+    .links a:hover { background: var(--wine-2); color: #fff }
+    .links a.on { background: #fff; color: var(--wine) }
 
-    /* Hero / problem */
-    .hero { background: var(--teal); color: #fff; overflow: hidden }
+    /* Hero */
+    .hero { background: var(--wine); color: #fff; overflow: hidden }
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center }
-    .hero .tag { background: rgb(255 255 255 / .1); color: var(--sun) }
-    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800 }
-    .hero h1 em { font-style: normal; color: var(--sun) }
-    .hero p { color: #cfe1e4; font-size: 18px; margin-top: 18px }
-    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px }
-    .stat { background: var(--teal-2); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #d6e6e8 }
-    .stat b { display: block; font: 800 20px Archivo, sans-serif; color: #fff }
-    .art { width: 100%; max-width: 480px; justify-self: center; aspect-ratio: 1 / 0.9 }
+    .hero .tag { background: rgb(255 255 255 / .1); color: #f3c9d3 }
+    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 500 }
+    .hero h1 em { font-style: italic; color: #f3b7c5 }
+    .hero p { color: #ecd3da; font-size: 18px; margin-top: 18px }
+    .hero .btn { margin-top: 28px; border: 0 }
+    .art { width: 100%; max-width: 470px; justify-self: center; aspect-ratio: 400 / 360 }
     .art svg { width: 100%; height: 100%; display: block }
-    .cta {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; min-height: 48px; padding: 0 22px;
-      background: var(--coral); color: #fff; border-radius: 12px; font-weight: 600; text-decoration: none;
-    }
-    .cta:hover { filter: brightness(1.06) }
 
     /* Steps */
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 40px }
-    .step { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg) }
-    .step .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--coral-soft); color: var(--coral) }
-    .step .ic svg { width: 22px; height: 22px }
-    .step h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 }
+    .step { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card) }
+    .step:hover { border-color: var(--rose) }
+    a.step { text-decoration: none }
+    .ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose) }
+    .ic svg { width: 22px; height: 22px }
+    .step h3 { font: 600 17px "DM Sans", sans-serif; margin-bottom: 4px }
     .step p { font-size: 15px; color: var(--muted) }
 
-    /* Tracker */
-    .solution { background: var(--soft) }
+    /* Home tracker */
     .tracker { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start }
-    .panel { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 24px); box-shadow: var(--shadow) }
-    .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap }
-    .panel-head h3 { font-size: 20px; font-weight: 800 }
-    .panel-head span { font-size: 14px; color: var(--muted) }
     .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
-    .day {
-      display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 14px 6px 8px;
-      border-radius: 12px; border: 1px solid var(--line); background: var(--bg); transition: background .2s, border-color .2s;
-    }
+    .day { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 14px 6px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--card) }
     .day input[type=checkbox] { position: absolute; opacity: 0; width: 1px; height: 1px }
-    .tick {
-      flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; cursor: pointer;
-      font: 600 13px Inter, sans-serif; color: var(--muted); background: var(--soft); border: 2px solid transparent;
-    }
+    .tick { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: 600 13px "DM Sans", sans-serif; color: var(--muted); background: var(--soft) }
     .tick svg { width: 20px; height: 20px; display: none }
-    .day input:focus-visible + .tick { outline: 3px solid var(--coral); outline-offset: 2px }
-    .day.done { background: var(--coral-soft); border-color: transparent }
-    .day.done .tick { background: var(--coral); color: #fff }
+    .day input:focus-visible + .tick { outline: 3px solid var(--rose); outline-offset: 2px }
+    .day.done { background: var(--rose-soft); border-color: transparent }
+    .day.done .tick { background: var(--rose); color: #fff }
     .day.done .tick svg { display: block }
     .day.done .tick span { display: none }
-    .day .full { width: 6.5em; flex: none; font-weight: 600; font-size: 15px }
-    .day input[type=text] {
-      flex: 1; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 0;
-      border-radius: 6px; padding: 8px 6px; min-height: 40px;
-    }
-    .day input[type=text]:hover { background: var(--soft) }
-    .day.done input[type=text] { color: var(--muted) }
+    .day .info { flex: 1; display: grid; line-height: 1.3 }
+    .day .info b { font-weight: 600 }
+    .day .info small { color: var(--muted); font-size: 14px }
+    .day a { font-size: 14px; color: var(--rose); font-weight: 600; text-decoration: none; padding: 8px; flex: none }
 
-    .ring { position: relative; width: 168px; height: 168px; margin: 4px auto 8px }
+    .ring { position: relative; width: 170px; height: 170px; margin: 4px auto 8px }
     .ring svg { width: 100%; height: 100%; transform: rotate(-90deg) }
-    .ring circle { fill: none; stroke-width: 14 }
-    .ring .track { stroke: var(--line) }
-    .ring .val { stroke: var(--coral); stroke-linecap: round; transition: stroke-dashoffset .5s ease }
+    .ring circle { fill: none; stroke-width: 12 }
+    .ring .track { stroke: var(--soft) }
+    .ring .val { stroke: var(--rose); stroke-linecap: round; transition: stroke-dashoffset .5s ease }
     .ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
-    .ring .num b { font: 800 40px/1 Archivo, sans-serif }
+    .ring .num b { font: 700 40px/1 Fraunces, serif }
     .ring .num small { font-size: 13px; color: var(--muted); margin-top: 4px }
-    .status { text-align: center; font-weight: 600; margin-bottom: 8px }
-    .field { display: grid; gap: 6px; margin-top: 14px; font-size: 14px; font-weight: 500 }
-    .field input, .field select {
-      font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
-      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px; width: 100%;
-    }
-    .reward {
-      display: flex; gap: 12px; align-items: center; margin-top: 18px; padding: 14px; border-radius: 14px;
-      border: 2px dashed var(--line); color: var(--muted); font-size: 15px;
-    }
-    .reward .gift { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--soft) }
-    .reward .gift svg { width: 24px; height: 24px }
-    .reward.open { border: 2px solid var(--sun); background: light-dark(#fff8e1, #2f2810); color: var(--ink) }
-    .reward.open .gift { background: var(--sun); color: #3d2c00 }
-    .reward a { color: var(--coral); font-weight: 600; overflow-wrap: anywhere }
-    .reset {
-      width: 100%; margin-top: 14px; font: inherit; font-weight: 600; min-height: 46px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
-    }
-    .reset:hover { border-color: var(--coral); color: var(--coral) }
-    :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px }
+    .tierline { display: grid; gap: 8px; margin: 16px 0 }
+    .tl { display: flex; align-items: center; gap: 10px; font-size: 15px }
+    .tl .badge { width: 34px; height: 34px; font-size: 15px }
+    .tl.locked { color: var(--muted) }
+    .tl.locked .badge { opacity: .45 }
+    .tl span { flex: 1 }
+    .tl em { font-style: normal; font-size: 13px; font-weight: 600 }
+    .full { width: 100%; margin-top: 8px }
 
     /* Results */
-    .quote {
-      margin-top: 28px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--teal); color: #fff;
-      display: flex; gap: 18px; align-items: flex-start;
-    }
-    .quote svg { flex: none; width: 36px; height: 36px; color: var(--sun) }
-    .quote p { font: 600 clamp(18px, 2.4vw, 22px)/1.4 Archivo, sans-serif; max-width: 52ch }
+    .quote { margin-top: 28px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--wine); color: #fff; display: flex; gap: 18px; align-items: flex-start }
+    .quote svg { flex: none; width: 34px; height: 34px; color: var(--gold) }
+    .quote p { font: italic 500 clamp(19px, 2.4vw, 24px)/1.4 Fraunces, serif; max-width: 52ch }
     .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px }
-    .q { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--bg) }
-    .q .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--soft); color: var(--teal-2); margin-bottom: 14px }
-    :root[data-theme=dark] .q .ic { color: var(--sun) }
-    .q .ic svg { width: 20px; height: 20px }
-    .q h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px }
-    .q p { color: var(--muted); font-size: 15px }
-    .q .todo { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 99px; background: var(--soft); color: var(--muted) }
+    .q { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--card) }
+    .q .ic { margin-bottom: 14px; background: var(--gold-soft); color: #9a7638 }
+    .q h3 { font: 600 17px "DM Sans", sans-serif; margin-bottom: 8px }
+    .todo { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; padding: 3px 12px; border-radius: 99px; background: var(--soft); color: var(--muted) }
 
-    footer { background: var(--teal); color: #cfe1e4; padding: 28px 0; font-size: 15px }
+    /* Page header for inner pages */
+    .phead { background: var(--wine); color: #fff; padding: clamp(36px, 5vw, 64px) 0 }
+    .phead h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 500 }
+    .phead h1 em { font-style: italic; color: #f3b7c5 }
+    .phead p { color: #ecd3da; font-size: 17px; margin-top: 12px }
+    .phead .tag { background: rgb(255 255 255 / .1); color: #f3c9d3 }
+
+    /* Plans */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; scroll-snap-type: x mandatory }
+    .tabs button {
+      flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 2px; min-width: 92px; padding: 10px 14px;
+      border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font: inherit;
+    }
+    .tabs button b { font-weight: 600 }
+    .tabs button small { font-size: 12px; color: var(--muted); white-space: nowrap; max-width: 11ch; overflow: hidden; text-overflow: ellipsis }
+    .tabs button.on { background: var(--wine); border-color: var(--wine); color: #fff }
+    .tabs button.on small { color: #f3c9d3 }
+    .tabs button .dot { width: 8px; height: 8px; border-radius: 50%; background: transparent }
+    .tabs button.isdone .dot { background: var(--rose) }
+    .planhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-bottom: 20px }
+    .donebtn.on { background: var(--rose); border-color: var(--rose); color: #fff }
+    .ex-head, .ex { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, .8fr) 44px; gap: 10px; align-items: center }
+    .ex-head { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 4px 8px }
+    .ex-list { display: grid; gap: 10px }
+    .ex { padding: 10px; border-radius: 14px; background: var(--soft) }
+    .ex input { background: var(--card) }
+    .wt { display: flex; align-items: center; gap: 6px }
+    .wt span { font-size: 14px; color: var(--muted); flex: none }
+    .x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center }
+    .x:hover { background: var(--rose-soft); color: var(--rose) }
+    .x svg { width: 18px; height: 18px }
+    .ex .lbl { display: none }
+    .addrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center }
+    .empty { padding: 24px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 14px }
+    .plangrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start }
+    .ideas { display: flex; flex-wrap: wrap; gap: 8px }
+    .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 8px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer }
+    .chip:hover { border-color: var(--rose); color: var(--rose) }
+    .unit { display: flex; gap: 6px; margin-top: 6px }
+    .unit button { flex: 1 }
+    .unit .on { background: var(--wine); border-color: var(--wine); color: #fff }
+
+    /* Rewards */
+    .rgrid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start }
+    .rform { display: grid; gap: 14px }
+    .stat { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px }
+    .stat b { font-family: Fraunces, serif; font-size: 20px }
+    .tiers { display: grid; gap: 12px }
+    .tier { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card) }
+    .tier .side { padding: 16px; display: grid; gap: 6px; align-content: start; background: var(--tc); color: var(--tt) }
+    .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 24px Fraunces, serif; background: var(--tc); color: var(--tt); flex: none }
+    .tier .side .badge { background: rgb(255 255 255 / .35) }
+    .tier .side small { font-size: 13px; line-height: 1.35; font-weight: 500 }
+    .tier .side .st { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: rgb(255 255 255 / .45); justify-self: start }
+    .tier .items { padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; min-height: 96px }
+    .tier .items .empty { flex: 1; padding: 14px; font-size: 14px; align-self: stretch; display: grid; place-items: center }
+    .rw { display: grid; gap: 8px; width: 230px; max-width: 100%; padding: 12px; border-radius: 14px; background: var(--soft); border: 1px solid transparent }
+    .rw.open { background: var(--gold-soft); border-color: var(--gold) }
+    .rw.claimed { opacity: .6 }
+    .rw.claimed .rn { text-decoration: line-through }
+    .rw .top { display: flex; align-items: flex-start; gap: 6px }
+    .rw .rn { flex: 1; font-weight: 600; line-height: 1.3; padding-top: 10px; overflow-wrap: anywhere }
+    .rw .rn a { color: var(--rose) }
+    .rw .lock { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center }
+    .rw .lock svg { width: 14px; height: 14px }
+    .rw .bot { display: flex; gap: 8px; align-items: center }
+    .rw select { min-height: 40px; padding: 6px 8px; font-size: 14px; flex: 1 }
+    .rw label { display: flex; gap: 6px; align-items: center; font-size: 14px; flex: none; cursor: pointer }
+    .rw input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: var(--rose) }
+
+    footer { background: var(--wine); color: #ecd3da; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-    footer strong { color: #fff; font-family: Archivo, sans-serif; font-size: 17px }
+    footer strong { color: #fff; font: 500 19px Fraunces, serif }
 
-    @media (max-width: 860px) {
-      .hero .wrap, .tracker { grid-template-columns: minmax(0, 1fr) }
+    @media (max-width: 900px) {
+      .hero .wrap, .tracker, .plangrid, .rgrid { grid-template-columns: minmax(0, 1fr) }
       .steps, .qs { grid-template-columns: minmax(0, 1fr) }
-      .art { max-width: 380px }
+      .art { max-width: 360px }
     }
-    @media (max-width: 600px) {
-      .links { display: none }
-      .day .full { width: 5.6em; font-size: 14px }
+    @media (max-width: 640px) {
+      .planhead { grid-template-columns: minmax(0, 1fr) }
+      .ex-head { display: none }
+      .ex { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px; }
+      .ex .name { grid-column: 1 / -1 }
+      .ex .lbl { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 2px }
+      .tier { grid-template-columns: minmax(0, 1fr) }
+      .tier .side { grid-template-columns: auto minmax(0, 1fr); align-items: center }
+      .tier .side .st { grid-column: 2 }
+      .rw { width: 100% }
+      .links a { padding: 8px 10px; font-size: 14px }
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto }
-      .ring .val, .day { transition: none }
-    }
+    @media (prefers-reduced-motion: reduce) { .ring .val { transition: none } }
   </style>
 </head>
 <body>
@@ -187,158 +246,210 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
     <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3-3 3 3-3 3M17 4L7 14M4 20l3-6 3 3z"/></symbol>
     <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 2-3 4h3v7zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 2-3 4h3v7z"/></symbol>
     <symbol id="i-db" viewBox="0 0 32 32"><rect x="1" y="11" width="5" height="10" rx="1.5" fill="currentColor"/><rect x="6" y="8" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="11" y="14.5" width="10" height="3" fill="currentColor"/><rect x="21" y="8" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="26" y="11" width="5" height="10" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
   <nav>
     <div class="wrap">
-      <a class="brand" href="#top"><svg style="color:var(--sun)"><use href="#i-db"/></svg>Workout Tracker</a>
+      <a class="brand" href="#"><svg><use href="#i-db"/></svg>Workout Tracker</a>
       <div class="links">
-        <a href="#problem">The problem</a>
-        <a href="#solution">The solution</a>
-        <a href="#results">Did it work?</a>
+        <a href="#" data-nav="home">Home</a>
+        <a href="#plans" data-nav="plans">My plans</a>
+        <a href="#rewards" data-nav="rewards">Rewards</a>
       </div>
     </div>
   </nav>
 
-  <header class="hero band" id="problem">
-    <div class="wrap" id="top">
-      <div>
-        <span class="tag"><svg><use href="#i-bolt"/></svg>The problem</span>
-        <h1>It's hard to stay <em>motivated</em> in the gym.</h1>
-        <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip one day, then another.</p>
-        <a class="cta" href="#solution">See the solution
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </a>
-      </div>
-
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 400 360">
-          <ellipse cx="200" cy="335" rx="150" ry="14" fill="#0a2a33"/>
-          <rect x="62" y="40" width="250" height="290" rx="22" fill="#0a2a33"/>
-          <rect x="52" y="28" width="250" height="290" rx="22" fill="#f7fbfb"/>
-          <rect x="52" y="28" width="250" height="56" rx="22" fill="#ff5a3c"/>
-          <rect x="52" y="62" width="250" height="22" fill="#ff5a3c"/>
-          <rect x="76" y="48" width="120" height="16" rx="8" fill="#fff" opacity=".9"/>
-          <g id="row">
-            <rect x="74" y="100" width="24" height="24" rx="7" fill="#ff5a3c"/>
-            <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="110" y="106" width="150" height="12" rx="6" fill="#cfe1e4"/>
-          </g>
-          <use href="#row" y="30"/>
-          <use href="#row" y="60"/>
-          <use href="#row" y="90"/>
-          <g>
-            <rect x="74" y="220" width="24" height="24" rx="7" fill="none" stroke="#b7cdd1" stroke-width="2.5"/>
-            <rect x="110" y="226" width="120" height="12" rx="6" fill="#e3eeef"/>
-            <rect x="74" y="250" width="24" height="24" rx="7" fill="none" stroke="#b7cdd1" stroke-width="2.5"/>
-            <rect x="110" y="256" width="135" height="12" rx="6" fill="#e3eeef"/>
-            <rect x="74" y="280" width="24" height="24" rx="7" fill="none" stroke="#b7cdd1" stroke-width="2.5"/>
-            <rect x="110" y="286" width="100" height="12" rx="6" fill="#e3eeef"/>
-          </g>
-          <g transform="translate(262 210)">
-            <ellipse cx="55" cy="118" rx="58" ry="10" fill="#0a2a33"/>
-            <rect x="8" y="48" width="96" height="70" rx="10" fill="#e0a92e"/>
-            <rect x="8" y="48" width="96" height="70" rx="10" fill="#ffc94a" transform="translate(-4 -4)"/>
-            <rect x="0" y="30" width="108" height="26" rx="8" fill="#ffd66e"/>
-            <rect x="46" y="30" width="16" height="84" fill="#ff5a3c"/>
-            <path d="M54 30c-10-22-36-22-32-6 3 10 20 8 32 6zm0 0c10-22 36-22 32-6-3 10-20 8-32 6z" fill="#ff5a3c"/>
-            <circle cx="-10" cy="10" r="5" fill="#ffc94a"/>
-            <circle cx="112" cy="0" r="4" fill="#fff"/>
-            <path d="M120 40l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#ffc94a"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </header>
-
-  <section class="band solution" id="solution">
-    <div class="wrap">
-      <span class="tag"><svg><use href="#i-check"/></svg>The solution</span>
-      <h2 class="h2">A weekly checklist that pays you back</h2>
-      <p class="lead">A website that works like a checklist for your workout plan, for all seven days of the week. Complete enough workouts and you unlock a reward, like a link to something you've been wanting to buy.</p>
-
-      <div class="steps">
-        <div class="step">
-          <div class="ic"><svg><use href="#i-cal"/></svg></div>
-          <div><h3>Plan your week</h3><p>Write a workout for each day. Tap any day to edit it.</p></div>
+  <!-- ============ HOME ============ -->
+  <main data-page="home">
+    <header class="hero band">
+      <div class="wrap">
+        <div>
+          <span class="tag"><svg><use href="#i-heart"/></svg>The problem</span>
+          <h1>It's hard to stay <em>motivated</em> in the gym.</h1>
+          <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip one day, then another.</p>
+          <a class="btn primary" href="#solution-anchor" id="toSolution">See the solution <svg><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="step">
-          <div class="ic"><svg><use href="#i-check"/></svg></div>
-          <div><h3>Check it off</h3><p>Tick each workout as you finish it and watch the ring fill.</p></div>
-        </div>
-        <div class="step">
-          <div class="ic"><svg><use href="#i-gift"/></svg></div>
-          <div><h3>Earn your reward</h3><p>Hit your goal and the link to your reward unlocks.</p></div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 360">
+            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#3a1524"/>
+            <rect x="62" y="40" width="250" height="290" rx="24" fill="#3a1524"/>
+            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fdf6f4"/>
+            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#c86f86"/>
+            <rect x="76" y="48" width="110" height="14" rx="7" fill="#fff" opacity=".9"/>
+            <circle cx="276" cy="55" r="9" fill="#f3c9d3"/>
+            <g id="row">
+              <circle cx="86" cy="112" r="12" fill="#c86f86"/>
+              <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="110" y="106" width="150" height="12" rx="6" fill="#f0d6da"/>
+            </g>
+            <use href="#row" y="30"/>
+            <use href="#row" y="60"/>
+            <use href="#row" y="90"/>
+            <circle cx="86" cy="232" r="11" fill="none" stroke="#e3c3c8" stroke-width="2.5"/>
+            <rect x="110" y="226" width="120" height="12" rx="6" fill="#f6e8e8"/>
+            <circle cx="86" cy="262" r="11" fill="none" stroke="#e3c3c8" stroke-width="2.5"/>
+            <rect x="110" y="256" width="135" height="12" rx="6" fill="#f6e8e8"/>
+            <circle cx="86" cy="292" r="11" fill="none" stroke="#e3c3c8" stroke-width="2.5"/>
+            <rect x="110" y="286" width="100" height="12" rx="6" fill="#f6e8e8"/>
+            <g transform="translate(262 206)">
+              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#3a1524"/>
+              <rect x="6" y="50" width="98" height="70" rx="10" fill="#b48a52"/>
+              <rect x="2" y="46" width="98" height="70" rx="10" fill="#e2c28e"/>
+              <rect x="-4" y="30" width="110" height="24" rx="8" fill="#ecd3a5"/>
+              <rect x="44" y="30" width="16" height="86" fill="#c86f86"/>
+              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#c86f86"/>
+              <path d="M52 30l-14 22M52 30l14 22" stroke="#a9566b" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="52" cy="30" r="7" fill="#a9566b"/>
+              <path d="M120 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#e2c28e"/>
+              <circle cx="-12" cy="8" r="5" fill="#f3b7c5"/>
+              <circle cx="114" cy="2" r="3.5" fill="#fff"/>
+            </g>
+          </svg>
         </div>
       </div>
+    </header>
 
-      <div class="tracker">
-        <div class="panel">
-          <div class="panel-head"><h3>This week's plan</h3><span>Tap a day to check it off</span></div>
-          <ul class="days" id="days"></ul>
-        </div>
+    <section class="band" id="solution-anchor">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-check"/></svg>The solution</span>
+        <h2 class="h2">A weekly checklist that pays you back</h2>
+        <p class="lead">A website that works like a checklist for your workout plan, for all seven days of the week. Complete enough workouts and you unlock a reward, like a link to something you've been wanting to buy.</p>
 
-        <div class="panel">
-          <div class="panel-head"><h3>Your progress</h3></div>
-          <div class="ring">
-            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="val" id="arc" cx="60" cy="60" r="50"/></svg>
-            <div class="num"><b id="count">0/5</b><small>workouts done</small></div>
+        <div class="steps">
+          <a class="step" href="#plans">
+            <div class="ic"><svg><use href="#i-cal"/></svg></div>
+            <div><h3>Plan your week</h3><p>Build each day's workout with exercises, weights, sets and reps.</p></div>
+          </a>
+          <div class="step">
+            <div class="ic"><svg><use href="#i-check"/></svg></div>
+            <div><h3>Check it off</h3><p>Tick each day as you finish and watch the ring fill.</p></div>
           </div>
-          <div class="status" id="left">5 more to unlock your reward</div>
+          <a class="step" href="#rewards">
+            <div class="ic"><svg><use href="#i-gift"/></svg></div>
+            <div><h3>Earn your rewards</h3><p>Each tier unlocks as you hit more workouts.</p></div>
+          </a>
+        </div>
 
-          <label class="field">Workouts needed for the reward
-            <select id="goal"></select>
-          </label>
-          <label class="field">Your reward
-            <input id="rname" type="text" placeholder="New running shoes">
-          </label>
-          <label class="field">Link to it
-            <input id="rurl" type="url" placeholder="https://…">
-          </label>
-
-          <div class="reward" id="reward" aria-live="polite">
-            <div class="gift"><svg><use href="#i-gift"/></svg></div>
-            <div id="rtext"></div>
+        <div class="tracker">
+          <div class="panel">
+            <div class="panel-head"><h3>This week</h3><span>Tap the circle when you're done</span></div>
+            <ul class="days" id="homeDays"></ul>
           </div>
-          <button class="reset" id="reset" type="button">Start a new week</button>
+          <div class="panel">
+            <div class="panel-head"><h3>Your progress</h3></div>
+            <div class="ring">
+              <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="val" id="arc" cx="60" cy="60" r="50"/></svg>
+              <div class="num"><b id="count">0/7</b><small>this week</small></div>
+            </div>
+            <div class="tierline" id="tierline"></div>
+            <a class="btn primary full" href="#rewards">See my rewards <svg><use href="#i-arrow"/></svg></a>
+            <button class="btn full" id="newWeek" type="button">Start a new week</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="band" id="results">
-    <div class="wrap">
-      <span class="tag"><svg><use href="#i-chart"/></svg>Did it work?</span>
-      <h2 class="h2">Rewards build habits</h2>
-      <div class="quote">
-        <svg><use href="#i-quote"/></svg>
-        <p>Rewards are effective in habit building, and tracking your workouts with an actual reward at the end works.</p>
-      </div>
-      <div class="qs">
-        <div class="q">
-          <div class="ic"><svg><use href="#i-user"/></svg></div>
-          <h3>How it was used, and by whom</h3>
-          <span class="todo">To be filled in after testing</span>
+    <section class="band" style="background:var(--soft)">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-chart"/></svg>Did it work?</span>
+        <h2 class="h2">Rewards build habits</h2>
+        <div class="quote">
+          <svg><use href="#i-quote"/></svg>
+          <p>Rewards are effective in habit building, and tracking your workouts with an actual reward at the end works.</p>
         </div>
-        <div class="q">
-          <div class="ic"><svg><use href="#i-chart"/></svg></div>
-          <h3>Did it fix the problem? How do you know?</h3>
-          <span class="todo">To be filled in after testing</span>
-        </div>
-        <div class="q">
-          <div class="ic"><svg><use href="#i-tool"/></svg></div>
-          <h3>What you changed after testing</h3>
-          <span class="todo">To be filled in after testing</span>
+        <div class="qs">
+          <div class="q"><div class="ic"><svg><use href="#i-user"/></svg></div><h3>How it was used, and by whom</h3><span class="todo">To be filled in after testing</span></div>
+          <div class="q"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>Did it fix the problem? How do you know?</h3><span class="todo">To be filled in after testing</span></div>
+          <div class="q"><div class="ic"><svg><use href="#i-tool"/></svg></div><h3>What you changed after testing</h3><span class="todo">To be filled in after testing</span></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
+
+  <!-- ============ PLANS ============ -->
+  <main data-page="plans" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-cal"/></svg>My plans</span>
+        <h1>Plan each day, <em>your way</em></h1>
+        <p>Pick the type of workout for each day, list your exercises and weights, and fill in your sets and reps as you go.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Days of the week"></div>
+        <div class="plangrid">
+          <div class="panel">
+            <div class="planhead">
+              <label class="field">Day<input id="dayName" readonly tabindex="-1" style="background:var(--soft)"></label>
+              <label class="field">Type of workout<select id="focus"></select></label>
+              <button class="btn donebtn" id="doneBtn" type="button"><svg><use href="#i-check"/></svg><span>Mark done</span></button>
+            </div>
+            <div class="ex-head"><span>Exercise</span><span>Weight</span><span>Sets</span><span>Reps</span><span></span></div>
+            <div class="ex-list" id="exList"></div>
+            <div class="addrow">
+              <button class="btn primary" id="addEx" type="button"><svg><use href="#i-plus"/></svg>Add exercise</button>
+              <span class="note">Leave sets and reps blank until you've tested them.</span>
+            </div>
+            <label class="field" style="margin-top:20px">Notes for this day<textarea id="dayNotes" placeholder="How did it feel? Anything to change next time?"></textarea></label>
+          </div>
+
+          <aside class="panel">
+            <div class="panel-head"><h3>Quick add</h3></div>
+            <p class="note" style="margin-bottom:12px">Ideas for <b id="ideaFor"></b>. Tap one to add it.</p>
+            <div class="ideas" id="ideas"></div>
+            <div class="field" style="margin-top:22px">Weight unit
+              <div class="unit"><button class="btn" data-unit="lb" type="button">lb</button><button class="btn" data-unit="kg" type="button">kg</button></div>
+            </div>
+            <p class="note" style="margin-top:18px">The starting plan is a sample. Change anything to make it yours.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ REWARDS ============ -->
+  <main data-page="rewards" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-gift"/></svg>Rewards</span>
+        <h1>Treat yourself, <em>tier by tier</em></h1>
+        <p>Add things you've been wanting and place them in a tier. The harder the tier, the bigger the treat.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap rgrid">
+        <div class="panel">
+          <div class="panel-head"><h3>Add a reward</h3></div>
+          <form class="rform" id="rform">
+            <label class="field">What is it?<input id="rName" required placeholder="New leggings"></label>
+            <label class="field">Link to it<input id="rUrl" type="url" placeholder="https://…"></label>
+            <label class="field">Tier<select id="rTier"></select></label>
+            <button class="btn primary" type="submit"><svg><use href="#i-plus"/></svg>Add to tier list</button>
+          </form>
+          <div style="margin-top:22px">
+            <div class="stat"><span>Workouts this week</span><b id="sWeek">0</b></div>
+            <div class="stat"><span>Perfect weeks</span><b id="sPerfect">0</b></div>
+            <div class="stat"><span>Rewards claimed</span><b id="sClaimed">0</b></div>
+          </div>
+        </div>
+        <div>
+          <div class="panel-head"><h3 style="font-size:26px">Tier list</h3><span>Unlocked rewards show their link</span></div>
+          <div class="tiers" id="tiers"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="wrap">
@@ -350,81 +461,242 @@
   <script>
   {
     const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-    const DEFAULT_PLAN = ["Upper body", "Cardio, 30 min", "Lower body", "Rest or stretch", "Full body", "Long walk or run", "Core and mobility"];
-    const KEY = "workout-tracker-v1";
-    const CIRC = 2 * Math.PI * 50;
-
-    let state = { done: Array(7).fill(false), plan: DEFAULT_PLAN.slice(), goal: 5, rname: "", rurl: "" };
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY));
-      if (saved) state = Object.assign(state, saved);
-    } catch (e) {}
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+    const TYPES = ["Upper body", "Lower body", "Glutes", "Full body", "Cardio", "Core", "Pilates or yoga", "Mobility and stretching", "Rest day"];
+    const IDEAS = {
+      "Upper body": ["Dumbbell bench press", "Lat pulldown", "Seated cable row", "Shoulder press", "Lateral raise", "Bicep curl", "Tricep pushdown"],
+      "Lower body": ["Goblet squat", "Leg press", "Romanian deadlift", "Walking lunges", "Leg curl", "Leg extension", "Calf raise"],
+      "Glutes": ["Hip thrust", "Glute bridge", "Cable kickback", "Bulgarian split squat", "Hip abduction", "Step-ups", "Sumo deadlift"],
+      "Full body": ["Deadlift", "Kettlebell swing", "Thrusters", "Push-ups", "Renegade row", "Burpees", "Farmer's carry"],
+      "Cardio": ["Incline treadmill walk", "Stair climber", "Cycling", "Rowing machine", "Elliptical", "Jump rope"],
+      "Core": ["Plank", "Dead bug", "Cable crunch", "Russian twist", "Hanging knee raise", "Side plank", "Bird dog"],
+      "Pilates or yoga": ["Mat Pilates", "Reformer Pilates", "Vinyasa flow", "Hundred", "Leg circles", "Roll-up"],
+      "Mobility and stretching": ["Foam rolling", "Hip flexor stretch", "Hamstring stretch", "Cat-cow", "Thoracic rotations"],
+      "Rest day": ["Easy walk", "Light stretching"]
+    };
+    const TIERS = [
+      { id: "S", need: "4 perfect weeks", c: "#c9a46a", t: "#3d2a0c" },
+      { id: "A", need: "7 workouts in a week", c: "#c86f86", t: "#ffffff" },
+      { id: "B", need: "5 workouts in a week", c: "#b791ab", t: "#2e1324" },
+      { id: "C", need: "3 workouts in a week", c: "#f0cdd3", t: "#4a1d2f" }
+    ];
+    const ex = (n, w) => ({ n, w, s: "", r: "" });
+    const SAMPLE = [
+      { focus: "Upper body", ex: [ex("Dumbbell bench press", "25"), ex("Seated cable row", "50"), ex("Shoulder press", "15"), ex("Bicep curl", "15")] },
+      { focus: "Cardio", ex: [ex("Incline treadmill walk", ""), ex("Stair climber", "")] },
+      { focus: "Glutes", ex: [ex("Hip thrust", "95"), ex("Romanian deadlift", "30"), ex("Bulgarian split squat", "15"), ex("Hip abduction", "70")] },
+      { focus: "Mobility and stretching", ex: [ex("Foam rolling", ""), ex("Hip flexor stretch", "")] },
+      { focus: "Full body", ex: [ex("Deadlift", "95"), ex("Kettlebell swing", "25"), ex("Push-ups", ""), ex("Farmer's carry", "30")] },
+      { focus: "Pilates or yoga", ex: [ex("Mat Pilates", "")] },
+      { focus: "Core", ex: [ex("Cable crunch", "40"), ex("Russian twist", "10"), ex("Dead bug", ""), ex("Side plank", "")] }
+    ];
+    const KEY = "workout-tracker-v2";
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const $ = id => document.getElementById(id);
 
-    $("days").innerHTML = DAYS.map((d, i) =>
-      `<li class="day" id="day-${i}">
-         <input type="checkbox" id="chk-${i}" aria-label="${d} done">
-         <label class="tick" for="chk-${i}"><span>${d.slice(0, 3)}</span><svg><use href="#i-check"/></svg></label>
-         <label class="full" for="plan-${i}">${d.slice(0, 3)}<span class="long">${d.slice(3)}</span></label>
-         <input type="text" id="plan-${i}" aria-label="${d} workout" placeholder="Add a workout">
-       </li>`).join("");
-
-    $("goal").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}">${n} of 7 days</option>`).join("");
-
-    DAYS.forEach((d, i) => {
-      const chk = $("chk-" + i), plan = $("plan-" + i);
-      chk.checked = !!state.done[i];
-      plan.value = state.plan[i] || "";
-      chk.addEventListener("change", () => { state.done[i] = chk.checked; save(); render(); });
-      plan.addEventListener("input", () => { state.plan[i] = plan.value; save(); });
-    });
-
-    $("goal").value = state.goal;
-    $("rname").value = state.rname;
-    $("rurl").value = state.rurl;
-    $("goal").addEventListener("change", e => { state.goal = +e.target.value; save(); render(); });
-    $("rname").addEventListener("input", e => { state.rname = e.target.value; save(); render(); });
-    $("rurl").addEventListener("input", e => { state.rurl = e.target.value; save(); render(); });
-    $("reset").addEventListener("click", () => {
-      state.done = Array(7).fill(false);
-      DAYS.forEach((d, i) => { $("chk-" + i).checked = false; });
-      save(); render();
-    });
-
-    const arc = $("arc");
-    arc.style.strokeDasharray = CIRC;
-
-    function render() {
-      const n = state.done.filter(Boolean).length;
-      const goal = state.goal;
-      DAYS.forEach((d, i) => $("day-" + i).classList.toggle("done", !!state.done[i]));
-      $("count").textContent = `${n}/${goal}`;
-      arc.style.strokeDashoffset = CIRC * (1 - Math.min(1, n / goal));
-      const left = Math.max(0, goal - n);
-      $("left").textContent = left ? `${left} more to unlock your reward` : "Goal reached this week!";
-
-      const box = $("reward"), t = $("rtext");
-      box.classList.toggle("open", !left);
-      t.textContent = "";
-      const name = state.rname.trim() || "your reward";
-      if (left) {
-        t.textContent = `Locked: ${name}`;
-      } else {
-        t.append("You earned it: ");
-        const url = state.rurl.trim();
-        if (/^https?:\/\//i.test(url)) {
-          const a = document.createElement("a");
-          a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = name;
-          t.append(a);
-        } else {
-          t.append(name);
+    function fresh() {
+      return {
+        days: SAMPLE.map(d => ({ focus: d.focus, ex: d.ex.map(e => ({ ...e })), done: false, notes: "" })),
+        rewards: [
+          { id: uid(), name: "Iced coffee treat", url: "", tier: "C", claimed: false },
+          { id: uid(), name: "New gym leggings", url: "", tier: "B", claimed: false },
+          { id: uid(), name: "Pilates class pack", url: "", tier: "A", claimed: false },
+          { id: uid(), name: "New running shoes", url: "", tier: "S", claimed: false }
+        ],
+        perfect: 0, unit: "lb", sel: 0
+      };
+    }
+    let state = fresh();
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && Array.isArray(saved.days)) state = Object.assign(state, saved);
+      else {
+        const old = JSON.parse(localStorage.getItem("workout-tracker-v1"));
+        if (old) {
+          (old.done || []).forEach((d, i) => { if (state.days[i]) state.days[i].done = !!d; });
+          if (old.rname) state.rewards.unshift({ id: uid(), name: old.rname, url: old.rurl || "", tier: "B", claimed: false });
         }
       }
+    } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+    const doneCount = () => state.days.filter(d => d.done).length;
+    const unlocked = id => {
+      const n = doneCount();
+      return id === "S" ? state.perfect >= 4 : id === "A" ? n >= 7 : id === "B" ? n >= 5 : n >= 3;
+    };
+    const tierProgress = id => {
+      const n = doneCount();
+      if (id === "S") return `${Math.min(state.perfect, 4)}/4 weeks`;
+      const need = id === "A" ? 7 : id === "B" ? 5 : 3;
+      return `${Math.min(n, need)}/${need}`;
+    };
+
+    /* ---------- Router ---------- */
+    function route() {
+      const h = location.hash.replace("#", "");
+      const page = h === "plans" || h === "rewards" ? h : "home";
+      document.querySelectorAll("[data-page]").forEach(m => { m.hidden = m.dataset.page !== page; });
+      document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
+      if (page === "plans") renderPlans();
+      if (page === "rewards") renderRewards();
+      if (page === "home") renderHome();
+      if (h !== "solution-anchor") window.scrollTo(0, 0);
     }
+    window.addEventListener("hashchange", route);
+    $("toSolution").addEventListener("click", e => {
+      e.preventDefault();
+      $("solution-anchor").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+
+    /* ---------- Home ---------- */
+    const CIRC = 2 * Math.PI * 50;
+    $("arc").style.strokeDasharray = CIRC;
+    function renderHome() {
+      $("homeDays").innerHTML = state.days.map((d, i) => `
+        <li class="day ${d.done ? "done" : ""}">
+          <input type="checkbox" id="hchk-${i}" data-i="${i}" ${d.done ? "checked" : ""} aria-label="${DAYS[i]} done">
+          <label class="tick" for="hchk-${i}"><span>${DAYS[i].slice(0, 3)}</span><svg><use href="#i-check"/></svg></label>
+          <div class="info"><b>${DAYS[i]}</b><small>${esc(d.focus)} · ${d.ex.length} exercise${d.ex.length === 1 ? "" : "s"}</small></div>
+          <a href="#plans" data-open="${i}">View</a>
+        </li>`).join("");
+      const n = doneCount();
+      $("count").textContent = `${n}/7`;
+      $("arc").style.strokeDashoffset = CIRC * (1 - n / 7);
+      $("tierline").innerHTML = TIERS.slice().reverse().map(t => {
+        const ok = unlocked(t.id);
+        return `<div class="tl ${ok ? "" : "locked"}"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div>
+          <span>${t.need}</span><em>${ok ? "Unlocked" : tierProgress(t.id)}</em></div>`;
+      }).join("");
+    }
+    $("homeDays").addEventListener("change", e => {
+      const i = +e.target.dataset.i;
+      if (Number.isInteger(i)) { state.days[i].done = e.target.checked; save(); renderHome(); }
+    });
+    $("homeDays").addEventListener("click", e => {
+      const a = e.target.closest("[data-open]");
+      if (a) { state.sel = +a.dataset.open; save(); }
+    });
+    $("newWeek").addEventListener("click", () => {
+      if (doneCount() === 7) state.perfect++;
+      state.days.forEach(d => { d.done = false; });
+      save(); renderHome();
+    });
+
+    /* ---------- Plans ---------- */
+    $("focus").innerHTML = TYPES.map(t => `<option>${esc(t)}</option>`).join("");
+    function renderTabs() {
+      $("tabs").innerHTML = state.days.map((d, i) => `
+        <button type="button" role="tab" data-tab="${i}" aria-selected="${i === state.sel}" class="${i === state.sel ? "on" : ""} ${d.done ? "isdone" : ""}">
+          <b>${DAYS[i].slice(0, 3)}</b><small>${esc(d.focus)}</small><span class="dot"></span>
+        </button>`).join("");
+    }
+    function renderPlans() {
+      const d = state.days[state.sel];
+      renderTabs();
+      $("dayName").value = DAYS[state.sel];
+      if (!TYPES.includes(d.focus)) d.focus = TYPES[0];
+      $("focus").value = d.focus;
+      $("doneBtn").classList.toggle("on", d.done);
+      $("doneBtn").querySelector("span").textContent = d.done ? "Done" : "Mark done";
+      $("dayNotes").value = d.notes || "";
+      $("ideaFor").textContent = d.focus.toLowerCase();
+      $("ideas").innerHTML = (IDEAS[d.focus] || []).map(n => `<button class="chip" type="button" data-idea="${esc(n)}">+ ${esc(n)}</button>`).join("");
+      document.querySelectorAll("[data-unit]").forEach(b => b.classList.toggle("on", b.dataset.unit === state.unit));
+      renderEx();
+    }
+    function renderEx() {
+      const d = state.days[state.sel];
+      $("exList").innerHTML = d.ex.length ? d.ex.map((e, j) => `
+        <div class="ex" data-j="${j}">
+          <div class="name"><span class="lbl">Exercise</span><input data-k="n" value="${esc(e.n)}" placeholder="Exercise name" aria-label="Exercise ${j + 1} name"></div>
+          <div><span class="lbl">Weight</span><div class="wt"><input data-k="w" inputmode="decimal" value="${esc(e.w)}" placeholder="—" aria-label="Weight"><span>${state.unit}</span></div></div>
+          <div><span class="lbl">Sets</span><input data-k="s" inputmode="numeric" value="${esc(e.s)}" placeholder="—" aria-label="Sets"></div>
+          <div><span class="lbl">Reps</span><input data-k="r" value="${esc(e.r)}" placeholder="—" aria-label="Reps"></div>
+          <button class="x" type="button" data-del="${j}" aria-label="Remove exercise"><svg><use href="#i-x"/></svg></button>
+        </div>`).join("") : `<div class="empty">No exercises yet. Add one below or tap an idea.</div>`;
+    }
+    $("tabs").addEventListener("click", e => {
+      const b = e.target.closest("[data-tab]");
+      if (b) { state.sel = +b.dataset.tab; save(); renderPlans(); }
+    });
+    $("focus").addEventListener("change", e => { state.days[state.sel].focus = e.target.value; save(); renderPlans(); });
+    $("doneBtn").addEventListener("click", () => { const d = state.days[state.sel]; d.done = !d.done; save(); renderPlans(); });
+    $("dayNotes").addEventListener("input", e => { state.days[state.sel].notes = e.target.value; save(); });
+    $("exList").addEventListener("input", e => {
+      const row = e.target.closest("[data-j]"), k = e.target.dataset.k;
+      if (row && k) { state.days[state.sel].ex[+row.dataset.j][k] = e.target.value; save(); }
+    });
+    $("exList").addEventListener("click", e => {
+      const b = e.target.closest("[data-del]");
+      if (b) { state.days[state.sel].ex.splice(+b.dataset.del, 1); save(); renderEx(); }
+    });
+    $("addEx").addEventListener("click", () => {
+      state.days[state.sel].ex.push(ex("", "")); save(); renderEx();
+      const inputs = $("exList").querySelectorAll('[data-k="n"]');
+      inputs[inputs.length - 1].focus();
+    });
+    $("ideas").addEventListener("click", e => {
+      const b = e.target.closest("[data-idea]");
+      if (b) { state.days[state.sel].ex.push(ex(b.dataset.idea, "")); save(); renderEx(); }
+    });
+    document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { state.unit = b.dataset.unit; save(); renderPlans(); }));
+    $("tabs").addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      state.sel = (state.sel + (e.key === "ArrowRight" ? 1 : 6)) % 7; save(); renderPlans();
+      const b = $("tabs").querySelector(`[data-tab="${state.sel}"]`); b.focus(); b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+
+    /* ---------- Rewards ---------- */
+    $("rTier").innerHTML = TIERS.map(t => `<option value="${t.id}">${t.id} tier · ${t.need}</option>`).join("");
+    $("rTier").value = "C";
+    function renderRewards() {
+      $("sWeek").textContent = doneCount();
+      $("sPerfect").textContent = state.perfect;
+      $("sClaimed").textContent = state.rewards.filter(r => r.claimed).length;
+      $("tiers").innerHTML = TIERS.map(t => {
+        const ok = unlocked(t.id);
+        const items = state.rewards.filter(r => r.tier === t.id);
+        return `<div class="tier" style="--tc:${t.c};--tt:${t.t}">
+          <div class="side"><div class="badge">${t.id}</div><small>${t.need}</small><span class="st">${ok ? "Unlocked" : tierProgress(t.id)}</span></div>
+          <div class="items">${items.length ? items.map(r => {
+            const link = ok && /^https?:\/\//i.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name);
+            return `<div class="rw ${ok ? "open" : ""} ${r.claimed ? "claimed" : ""}" data-id="${esc(r.id)}">
+              <div class="top"><div class="rn">${link}</div><button class="x" type="button" data-rdel aria-label="Remove ${esc(r.name)}"><svg><use href="#i-x"/></svg></button></div>
+              ${ok ? "" : `<div class="lock"><svg><use href="#i-lock"/></svg>Locked</div>`}
+              <div class="bot">
+                <select data-move aria-label="Move to tier">${TIERS.map(o => `<option value="${o.id}" ${o.id === r.tier ? "selected" : ""}>${o.id} tier</option>`).join("")}</select>
+                ${ok ? `<label><input type="checkbox" data-claim ${r.claimed ? "checked" : ""}>Claimed</label>` : ""}
+              </div>
+            </div>`;
+          }).join("") : `<div class="empty">No rewards in this tier yet</div>`}</div>
+        </div>`;
+      }).join("");
+    }
+    $("rform").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("rName").value.trim();
+      if (!name) return;
+      state.rewards.push({ id: uid(), name, url: $("rUrl").value.trim(), tier: $("rTier").value, claimed: false });
+      $("rName").value = ""; $("rUrl").value = "";
+      save(); renderRewards();
+    });
+    const findR = el => state.rewards.find(r => r.id === el.closest("[data-id]")?.dataset.id);
+    $("tiers").addEventListener("click", e => {
+      if (!e.target.closest("[data-rdel]")) return;
+      const r = findR(e.target);
+      state.rewards = state.rewards.filter(x => x !== r); save(); renderRewards();
+    });
+    $("tiers").addEventListener("change", e => {
+      const r = findR(e.target);
+      if (!r) return;
+      if (e.target.matches("[data-move]")) r.tier = e.target.value;
+      if (e.target.matches("[data-claim]")) r.claimed = e.target.checked;
+      save(); renderRewards();
+    });
 
     $("year").textContent = new Date().getFullYear();
-    render();
+    route();
   }
   </script>
 </body>
