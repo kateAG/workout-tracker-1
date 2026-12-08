@@ -4,67 +4,253 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
+  <meta name="claude:search" content="A home page for a workout tracker project that explains the problem, the solution and whether it worked. It includes a working seven-day workout checklist with a progress bar that unlocks a reward link once enough days are checked. A habit tracker and project write-up in one page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /*
+      VOICE: upbeat, direct, like a coach's whiteboard
+      IDEA: a weekly training card you tick off on the gym wall
+      PICTURE: the live seven-day checklist with a reward meter
+      COLOUR and TYPE: white and near-black, one hot coral accent; Archivo + Inter
+      LAYOUT: problem band, solution with working checklist, results, footer
+    */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #141416);
+      --ink: light-dark(#18181b, #f4f4f5);
+      --muted: light-dark(#52525b, #a1a1aa);
+      --panel: light-dark(#f4f4f5, #1f1f23);
+      --line: light-dark(#e4e4e7, #2e2e33);
+      --accent: #ff4d2e;
+      --accent-ink: #ffffff;
+      --dark: light-dark(#18181b, #0b0b0c);
+    }
+    :root[data-theme=light] { color-scheme: light }
+    :root[data-theme=dark] { color-scheme: dark }
+    * { box-sizing: border-box; min-width: 0 }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #1f2937;
-      background: #f9fafb;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip;
     }
-    header {
-      background: #111827;
-      color: #fff;
-      padding: 1rem 2rem;
+    h1, h2, h3 { font-family: Archivo, system-ui, sans-serif; line-height: 1.05; text-wrap: balance; margin: 0 }
+    .band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px) }
+    .wrap { max-width: 1100px; margin: 0 auto }
+    .label {
+      display: inline-block; font-weight: 600; font-size: 14px;
+      color: var(--accent); margin-bottom: 10px;
     }
-    header h1 { font-size: 1.25rem; }
-    main {
-      flex: 1;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 4rem 2rem;
-      text-align: center;
+    p { max-width: 65ch }
+
+    /* Problem */
+    .problem { background: var(--dark); color: #f4f4f5 }
+    .problem h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; max-width: 18ch }
+    .problem p { color: #d4d4d8; font-size: 17px; margin: 16px 0 0 }
+
+    /* Solution */
+    .solution h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800 }
+    .solution .intro { color: var(--muted); font-size: 17px; margin: 12px 0 28px }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px }
+    .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+    .day {
+      display: flex; align-items: center; gap: 12px; min-height: 52px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px;
     }
-    main h2 { font-size: 2.25rem; margin-bottom: 1rem; }
-    main p { font-size: 1.125rem; color: #4b5563; margin-bottom: 2rem; }
-    .button {
-      display: inline-block;
-      background: #2563eb;
-      color: #fff;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
+    .day input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--accent); flex: none; cursor: pointer }
+    .day .name { font-weight: 600; width: 3.2em; flex: none }
+    .day input[type=text] {
+      flex: 1; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
+      border: 0; border-bottom: 1px dashed var(--line); padding: 6px 2px;
     }
-    .button:hover { background: #1d4ed8; }
-    footer {
-      background: #111827;
-      color: #d1d5db;
-      text-align: center;
-      padding: 1.25rem;
-      font-size: 0.9rem;
+    .day.done { border-color: var(--accent) }
+    .day.done input[type=text] { text-decoration: line-through; color: var(--muted) }
+    .meter { height: 14px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0 6px }
+    .meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease }
+    .count { font-family: Archivo, sans-serif; font-size: clamp(36px, 6vw, 48px); font-weight: 800; line-height: 1 }
+    .small { font-size: 14px; color: var(--muted) }
+    .field { display: grid; gap: 4px; margin-top: 14px; font-size: 14px; font-weight: 500 }
+    .field input, .field select {
+      font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+      border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 44px;
     }
+    .reward {
+      margin-top: 16px; padding: 16px; border-radius: 10px; border: 2px dashed var(--line);
+      color: var(--muted); font-size: 15px;
+    }
+    .reward.open { border: 2px solid var(--accent); color: var(--ink); background: light-dark(#fff1ee, #2a1612) }
+    .reward a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere }
+    button {
+      font: inherit; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; margin-top: 14px;
+    }
+    button:hover { border-color: var(--accent) }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+
+    /* Did it work */
+    .results { background: var(--panel); border-top: 1px solid var(--line) }
+    .results h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800 }
+    .results .lead { font-size: 17px; margin: 12px 0 24px }
+    .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+    .q { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px }
+    .q h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px }
+    .q p { margin: 0; color: var(--muted); font-style: italic }
+
+    footer { background: var(--dark); color: #d4d4d8; text-align: center; padding: 22px 16px; font-size: 15px }
+    footer strong { color: #fff }
+    footer p { margin: 0 auto }
+
+    @media (max-width: 760px) {
+      .grid, .qs { grid-template-columns: minmax(0, 1fr) }
+    }
+    @media (prefers-reduced-motion: reduce) { .meter span { transition: none } }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Workout Tracker</h1>
-  </header>
+  <section class="band problem">
+    <div class="wrap">
+      <span class="label">The problem</span>
+      <h1>It's hard to stay motivated in the gym.</h1>
+      <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip a day, then another.</p>
+    </div>
+  </section>
 
-  <main>
-    <h2>Track your workouts. See your progress.</h2>
-    <p>Log your exercises, sets, and reps, and watch yourself get stronger over time.</p>
-    <a href="#" class="button">Get Started</a>
-  </main>
+  <section class="band solution">
+    <div class="wrap">
+      <span class="label">The solution</span>
+      <h2>A weekly checklist that pays you back</h2>
+      <p class="intro">Plan a workout for each of the seven days, check it off when it's done, and once you hit your goal for the week you unlock a reward, like a link to something you've been wanting to buy.</p>
+
+      <div class="grid">
+        <div class="card">
+          <ul class="days" id="days"></ul>
+        </div>
+
+        <div class="card">
+          <div class="count" id="count">0 / 5</div>
+          <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+          <div class="small" id="left">5 more workouts to unlock your reward</div>
+
+          <label class="field">Workouts needed for the reward
+            <select id="goal"></select>
+          </label>
+          <label class="field">Your reward
+            <input id="rname" type="text" placeholder="New running shoes">
+          </label>
+          <label class="field">Link to it
+            <input id="rurl" type="url" placeholder="https://…">
+          </label>
+
+          <div class="reward" id="reward" aria-live="polite"></div>
+          <button id="reset" type="button">Start a new week</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band results">
+    <div class="wrap">
+      <span class="label">Did it work?</span>
+      <h2>Rewards build habits</h2>
+      <p class="lead">Rewards are effective in habit building, and tracking your workouts with an actual reward at the end works.</p>
+      <div class="qs">
+        <div class="q">
+          <h3>How it was used, and by whom</h3>
+          <p>To be filled in after testing.</p>
+        </div>
+        <div class="q">
+          <h3>Did it fix the problem? How do you know?</h3>
+          <p>To be filled in after testing.</p>
+        </div>
+        <div class="q">
+          <h3>What you changed after testing</h3>
+          <p>To be filled in after testing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <p>&copy; <span id="year">2026</span> Kate Guier</p>
+    <p>&copy; <span id="year">2026</span> <strong>Kate Guier</strong></p>
   </footer>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+  {
+    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const DEFAULT_PLAN = ["Upper body", "Cardio, 30 min", "Lower body", "Rest or stretch", "Full body", "Long walk or run", "Core and mobility"];
+    const KEY = "workout-tracker-v1";
+
+    let state = { done: Array(7).fill(false), plan: DEFAULT_PLAN.slice(), goal: 5, rname: "", rurl: "" };
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved) state = Object.assign(state, saved);
+    } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+    const $ = id => document.getElementById(id);
+    const daysEl = $("days");
+
+    daysEl.innerHTML = DAYS.map((d, i) =>
+      `<li class="day" id="day-${i}">
+         <input type="checkbox" id="chk-${i}" aria-label="${d} done">
+         <label class="name" for="chk-${i}">${d}</label>
+         <input type="text" id="plan-${i}" aria-label="${d} workout">
+       </li>`).join("");
+
+    $("goal").innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}">${n} of 7 days</option>`).join("");
+
+    DAYS.forEach((d, i) => {
+      const chk = $("chk-" + i), plan = $("plan-" + i);
+      chk.checked = !!state.done[i];
+      plan.value = state.plan[i] || "";
+      chk.addEventListener("change", () => { state.done[i] = chk.checked; save(); render(); });
+      plan.addEventListener("input", () => { state.plan[i] = plan.value; save(); });
+    });
+
+    $("goal").value = state.goal;
+    $("rname").value = state.rname;
+    $("rurl").value = state.rurl;
+    $("goal").addEventListener("change", e => { state.goal = +e.target.value; save(); render(); });
+    $("rname").addEventListener("input", e => { state.rname = e.target.value; save(); render(); });
+    $("rurl").addEventListener("input", e => { state.rurl = e.target.value; save(); render(); });
+
+    $("reset").addEventListener("click", () => {
+      state.done = Array(7).fill(false);
+      DAYS.forEach((d, i) => { $("chk-" + i).checked = false; });
+      save(); render();
+    });
+
+    function render() {
+      const n = state.done.filter(Boolean).length;
+      const goal = state.goal;
+      DAYS.forEach((d, i) => $("day-" + i).classList.toggle("done", !!state.done[i]));
+      $("count").textContent = `${n} / ${goal}`;
+      $("bar").style.width = Math.min(100, n / goal * 100) + "%";
+      const left = Math.max(0, goal - n);
+      $("left").textContent = left ? `${left} more workout${left > 1 ? "s" : ""} to unlock your reward` : "Goal reached this week!";
+
+      const box = $("reward");
+      box.classList.toggle("open", !left);
+      box.textContent = "";
+      const name = state.rname.trim() || "your reward";
+      if (left) {
+        box.textContent = `Locked: ${name}`;
+      } else {
+        box.append("You earned it: ");
+        const url = state.rurl.trim();
+        if (/^https?:\/\//i.test(url)) {
+          const a = document.createElement("a");
+          a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = name;
+          box.append(a);
+        } else {
+          box.append(name);
+        }
+      }
+    }
+
+    $("year").textContent = new Date().getFullYear();
+    render();
+  }
   </script>
 </body>
 </html>
