@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, and a short how-to-use page explains the steps. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap">
   <style>
@@ -277,6 +277,33 @@
     .ok { color: var(--rose); font-weight: 600; font-size: 14px }
     @media (max-width: 900px) { .bk { grid-template-columns: minmax(0, 1fr) } }
 
+    .hint { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold); font-size: 14px }
+    .hint svg { width: 18px; height: 18px; color: #9a7638; flex: none }
+    :root[data-theme=dark] .hint svg { color: var(--gold) }
+    .hint span { flex: 1; min-width: 180px }
+    .hint .btn { min-height: 38px; padding: 0 14px; font-size: 14px }
+
+    /* How to use */
+    .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+    .hw { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; text-decoration: none; display: grid; gap: 8px; align-content: start }
+    a.hw:hover { border-color: var(--rose); transform: translateY(-2px) }
+    .hw { transition: transform .2s, border-color .2s }
+    .hw .bub { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 6px }
+    .hw:nth-child(3n+2) .bub { background: var(--gold-soft); color: #9a7638 }
+    .hw:nth-child(3n) .bub { background: #efe2ec; color: #8a5a7d }
+    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #3d2537; color: #d9b3cf }
+    .hw .bub svg { width: 26px; height: 26px }
+    .hw h3 { font-size: 21px }
+    .hw p { color: var(--muted); font-size: 15px }
+    .hw .go { font-size: 14px; font-weight: 600; color: var(--rose); margin-top: 4px }
+    .hw .heart { position: absolute; top: 18px; right: 18px; width: 18px; height: 18px; color: var(--rose-soft) }
+    .cheer { margin-top: 28px; text-align: center; font: italic 500 clamp(20px, 3vw, 26px)/1.4 Fraunces, serif; color: var(--rose) }
+    .cheer svg { width: 22px; height: 22px; vertical-align: -3px; margin: 0 6px }
+    .newhere { display: inline-block; margin-top: 14px; color: #f3c9d3; font-size: 15px; font-weight: 500 }
+    @media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+    @media (max-width: 560px) { .how { grid-template-columns: minmax(0, 1fr) } }
+    @media (prefers-reduced-motion: reduce) { .hw { transition: none } a.hw:hover { transform: none } }
+
     footer { background: var(--wine); color: #ecd3da; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
     footer strong { color: #fff; font: 500 19px Fraunces, serif }
@@ -297,7 +324,8 @@
       .tier .side { grid-template-columns: auto minmax(0, 1fr); align-items: center }
       .tier .side .st { grid-column: 2 }
       .rw { width: 100% }
-      .links a { padding: 8px 10px; font-size: 14px }
+      .links { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 8px }
+      .links a { padding: 8px 10px; font-size: 14px; flex: none }
     }
     @media (prefers-reduced-motion: reduce) { .ring .val { transition: none } }
   </style>
@@ -318,6 +346,9 @@
     <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
+    <symbol id="i-heartf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -329,6 +360,7 @@
         <a href="#plans" data-nav="plans">My plans</a>
         <a href="#rewards" data-nav="rewards">Rewards</a>
         <a href="#history" data-nav="history">History</a>
+        <a href="#how" data-nav="how">How to use</a>
       </div>
     </div>
   </nav>
@@ -341,7 +373,8 @@
           <span class="tag"><svg><use href="#i-heart"/></svg>The problem</span>
           <h1>It's hard to stay <em>motivated</em> in the gym.</h1>
           <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip one day, then another.</p>
-          <a class="btn primary" href="#solution-anchor" id="toSolution">See the solution <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn primary" href="#solution-anchor" id="toSolution">See the solution <svg><use href="#i-arrow"/></svg></a><br>
+          <a class="newhere" href="#how">New here? See how to use it</a>
         </div>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 400 360">
@@ -523,6 +556,54 @@
     </section>
   </main>
 
+  <!-- ============ HOW TO USE ============ -->
+  <main data-page="how" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-heart"/></svg>How to use</span>
+        <h1>Hi there! Here's <em>how it works</em></h1>
+        <p>Six little steps. That's it.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="how">
+          <a class="hw" href="#plans"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-cal"/></svg></div>
+            <h3>Plan your week</h3>
+            <p>On <b>My plans</b>, pick a workout type for each day and add your exercises and weights. Fill in sets and reps once you've tried them.</p>
+            <span class="go">Go to My plans →</span></a>
+          <a class="hw" href="#"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-check"/></svg></div>
+            <h3>Check it off</h3>
+            <p>Finished a workout? Tap its circle on <b>Home</b> and watch your ring fill up.</p>
+            <span class="go">Go to Home →</span></a>
+          <a class="hw" href="#rewards"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-gift"/></svg></div>
+            <h3>Pick your treats</h3>
+            <p>On <b>Rewards</b>, add things you've been wanting and put them in a tier. Bigger treats go in harder tiers.</p>
+            <span class="go">Go to Rewards →</span></a>
+          <a class="hw" href="#"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-clock"/></svg></div>
+            <h3>Start a new week</h3>
+            <p>At the end of the week, press <b>Start a new week</b> on Home. Your week is saved to History and you start fresh.</p>
+            <span class="go">Go to Home →</span></a>
+          <a class="hw" href="#plans"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-up"/></svg></div>
+            <h3>Go up when ready</h3>
+            <p>After two weeks of hitting your sets and reps at the same weight, a <b>Ready to go up</b> hint shows a new weight to try.</p>
+            <span class="go">Go to My plans →</span></a>
+          <a class="hw" href="#history"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-save"/></svg></div>
+            <h3>Back it up</h3>
+            <p>Everything saves in this browser only. Every so often, tap <b>Copy backup</b> at the bottom of History and keep it somewhere safe.</p>
+            <span class="go">Go to History →</span></a>
+        </div>
+        <p class="cheer"><svg><use href="#i-heartf"/></svg>Small steps, every week. You've got this.<svg><use href="#i-heartf"/></svg></p>
+      </div>
+    </section>
+  </main>
+
   <!-- ============ HISTORY ============ -->
   <main data-page="history" hidden>
     <header class="phead">
@@ -681,7 +762,7 @@
     /* ---------- Router ---------- */
     function route() {
       const h = location.hash.replace("#", "");
-      const page = ["plans", "rewards", "history"].includes(h) ? h : "home";
+      const page = ["plans", "rewards", "history", "how"].includes(h) ? h : "home";
       document.querySelectorAll("[data-page]").forEach(m => { m.hidden = m.dataset.page !== page; });
       document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
       if (page === "plans") renderPlans();
@@ -858,6 +939,21 @@
       document.querySelectorAll("[data-unit]").forEach(b => b.classList.toggle("on", b.dataset.unit === state.unit));
       renderEx();
     }
+    function readyHint(e) {
+      const key = e.n.trim().toLowerCase(), cur = parseFloat(e.w);
+      if (!key || isNaN(cur) || cur <= 0) return null;
+      const logs = [];
+      state.history.forEach(w => {
+        if ((w.unit || "lb") !== state.unit) return;
+        w.days.forEach(d => { if (d.done) d.ex.forEach(x => { if (x.n.trim().toLowerCase() === key) logs.push(x); }); });
+      });
+      const last = logs.slice(-2);
+      if (last.length < 2) return null;
+      const hit = last.every(x => parseFloat(x.w) === cur && String(x.s).trim() && String(x.r).trim());
+      if (!hit) return null;
+      const step = state.unit === "kg" ? (cur < 25 ? 2.5 : 5) : (cur < 50 ? 5 : 10);
+      return { next: +(cur + step).toFixed(1), sets: last[1].s, reps: last[1].r };
+    }
     function renderEx() {
       const d = state.days[state.sel];
       $("exList").innerHTML = d.ex.length ? d.ex.map((e, j) => `
@@ -867,6 +963,7 @@
           <div><span class="lbl">Sets</span><input data-k="s" inputmode="numeric" value="${esc(e.s)}" placeholder="—" aria-label="Sets"></div>
           <div><span class="lbl">Reps</span><input data-k="r" value="${esc(e.r)}" placeholder="—" aria-label="Reps"></div>
           <button class="x" type="button" data-del="${j}" aria-label="Remove exercise"><svg><use href="#i-x"/></svg></button>
+          ${(h => h ? `<div class="hint"><svg><use href="#i-up"/></svg><span><b>Ready to go up!</b> You did ${esc(h.sets)} × ${esc(h.reps)} at ${esc(e.w)} ${state.unit} two weeks in a row. Try ${h.next} ${state.unit}.</span><button class="btn" type="button" data-up="${j}" data-next="${h.next}">Use ${h.next} ${state.unit}</button></div>` : "")(readyHint(e))}
         </div>`).join("") : `<div class="empty">No exercises yet. Add one below or tap an idea.</div>`;
     }
     $("tabs").addEventListener("click", e => {
@@ -881,6 +978,8 @@
       if (row && k) { state.days[state.sel].ex[+row.dataset.j][k] = e.target.value; save(); }
     });
     $("exList").addEventListener("click", e => {
+      const up = e.target.closest("[data-up]");
+      if (up) { state.days[state.sel].ex[+up.dataset.up].w = up.dataset.next; save(); renderEx(); return; }
       const b = e.target.closest("[data-del]");
       if (b) { state.days[state.sel].ex.splice(+b.dataset.del, 1); save(); renderEx(); }
     });
