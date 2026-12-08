@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile with sizes and interests suggests reward ideas with store search links. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap">
   <style>
@@ -305,7 +305,14 @@
     @media (prefers-reduced-motion: reduce) { .hw { transition: none } a.hw:hover { transform: none } }
 
     /* Profile + ideas */
-    .prof { display: grid; gap: 14px }
+    .prof { display: grid; gap: 14px; align-content: start }
+    .profgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start }
+    .pfoot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap }
+    .psum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 26px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-size: 15px }
+    .psum span { color: var(--muted) }
+    .psum b { font-weight: 600 }
+    .psum a { margin-left: auto; color: var(--rose); font-weight: 600; text-decoration: none; padding: 6px 0 }
+    @media (max-width: 760px) { .profgrid { grid-template-columns: minmax(0, 1fr) } .psum a { margin-left: 0 } }
     .sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
     .pick { display: flex; flex-wrap: wrap; gap: 8px }
     .pick button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 8px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer }
@@ -381,6 +388,7 @@
         <a href="#plans" data-nav="plans">My plans</a>
         <a href="#rewards" data-nav="rewards">Rewards</a>
         <a href="#history" data-nav="history">History</a>
+        <a href="#profile" data-nav="profile">My profile</a>
         <a href="#how" data-nav="how">How to use</a>
       </div>
     </div>
@@ -580,31 +588,48 @@
       <div class="wrap">
         <span class="tag"><svg><use href="#i-heart"/></svg>Ideas for you</span>
         <h2 class="h2">Reward ideas that fit you</h2>
-        <p class="lead" style="margin-bottom:28px">Add your sizes and what you're into, and you'll get reward ideas for each tier with shopping links already set to your size.</p>
-        <div class="rgrid">
-          <div class="panel">
-            <div class="panel-head" style="margin-bottom:10px"><h3>My profile</h3></div>
-            <div class="prof">
-              <label class="field">Shopping for<select id="pFit"><option value="women's">Women's</option><option value="men's">Men's</option><option value="">Any</option></select></label>
-              <div class="sizes">
-                <label class="field">Tops<select id="pTop"></select></label>
-                <label class="field">Bottoms<select id="pBottom"></select></label>
-                <label class="field">Sports bra<input id="pBra" placeholder="M or 34C"></label>
-                <label class="field">Shoes (US)<select id="pShoe"></select></label>
-              </div>
-              <div><div class="lbl2">I'm into</div><div class="pick" id="pInt"></div></div>
-              <div><div class="lbl2">Favourite stores</div><div class="pick" id="pStores"></div></div>
-              <p class="note">Your sizes stay private in this browser. They're included in your backup.</p>
+        <p class="lead">Ideas for each tier with shopping links already set to your size.</p>
+        <div class="psum" id="psum"></div>
+        <div class="ideahead">
+          <h3 style="font-size:22px" id="ideaTitle">Ideas</h3>
+          <div class="pick" id="ideaTier" aria-label="Filter by tier"></div>
+        </div>
+        <div class="igrid" id="igrid"></div>
+        <p class="note" style="margin-top:14px">Shop links open a search on that store's website, so results show what's in stock right now.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PROFILE ============ -->
+  <main data-page="profile" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-user"/></svg>My profile</span>
+        <h1>All about <em>you</em></h1>
+        <p>Add your sizes and what you're into. Your reward ideas on the Rewards page will match them.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap profgrid">
+        <div class="panel">
+          <div class="panel-head"><h3>My sizes</h3></div>
+          <div class="prof">
+            <label class="field">Shopping for<select id="pFit"><option value="women's">Women's</option><option value="men's">Men's</option><option value="">Any</option></select></label>
+            <div class="sizes">
+              <label class="field">Tops<select id="pTop"></select></label>
+              <label class="field">Bottoms<select id="pBottom"></select></label>
+              <label class="field">Sports bra<input id="pBra" placeholder="M or 34C"></label>
+              <label class="field">Shoes (US)<select id="pShoe"></select></label>
             </div>
           </div>
-          <div>
-            <div class="ideahead">
-              <h3 style="font-size:22px" id="ideaTitle">Ideas</h3>
-              <div class="pick" id="ideaTier" aria-label="Filter by tier"></div>
-            </div>
-            <div class="igrid" id="igrid"></div>
-            <p class="note" style="margin-top:14px">Shop links open a search on that store's website, so results show what's in stock right now.</p>
-          </div>
+        </div>
+        <div class="panel prof">
+          <div><div class="panel-head" style="margin-bottom:10px"><h3>I'm into</h3></div><div class="pick" id="pInt"></div></div>
+          <div><div class="panel-head" style="margin:8px 0 10px"><h3>Favourite stores</h3></div><div class="pick" id="pStores"></div></div>
+        </div>
+        <div class="pfoot">
+          <p class="note">Your profile stays private in this browser and is included in your backup.</p>
+          <a class="btn primary" href="#rewards" id="seeIdeas">See my reward ideas <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -817,13 +842,14 @@
     /* ---------- Router ---------- */
     function route() {
       const h = location.hash.replace("#", "");
-      const page = ["plans", "rewards", "history", "how"].includes(h) ? h : "home";
+      const page = ["plans", "rewards", "history", "how", "profile"].includes(h) ? h : "home";
       document.querySelectorAll("[data-page]").forEach(m => { m.hidden = m.dataset.page !== page; });
       document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
       if (page === "plans") renderPlans();
       if (page === "rewards") renderRewards();
       if (page === "home") renderHome();
       if (page === "history") renderHistory();
+      if (page === "profile") renderProfile();
       if (page !== "home") $("toast").hidden = true;
       if (h !== "solution-anchor") window.scrollTo(0, 0);
     }
@@ -1175,6 +1201,10 @@
       const order = { C: 0, B: 1, A: 2, S: 3 };
       list.sort((a, b) => order[a.t] - order[b.t]);
       $("ideaTitle").textContent = p.interests.length ? "Picked for you" : "Popular ideas";
+      const bits = [["Tops", p.top], ["Bottoms", p.bottom], ["Sports bra", p.bra], ["Shoes", p.shoe]].filter(x => x[1]).map(x => `<em style="font-style:normal;white-space:nowrap"><span>${x[0]}</span> <b>${esc(x[1])}</b></em>`);
+      $("psum").innerHTML = (bits.length || p.interests.length)
+        ? `${bits.join(" · ")}${p.interests.length ? `${bits.length ? " · " : ""}<span>Into</span> <b>${esc(p.interests.join(", "))}</b>` : ""}<a href="#profile">Edit my profile →</a>`
+        : `<span>Add your sizes and interests to get ideas that fit you.</span><a href="#profile">Set up my profile →</a>`;
       const have = new Set(state.rewards.map(r => r.name.toLowerCase()));
       $("igrid").innerHTML = list.length ? list.map(it => {
         const t = TIERS.find(x => x.id === it.t);
@@ -1219,7 +1249,7 @@
       $("sWeek").textContent = doneCount();
       $("sPerfect").textContent = state.perfect;
       $("sClaimed").textContent = state.rewards.filter(r => r.claimed).length;
-      if (!document.querySelector(".prof").contains(document.activeElement)) renderProfile(); else renderIdeas();
+      renderIdeas();
       $("tiers").innerHTML = TIERS.map(t => {
         const ok = unlocked(t.id);
         const items = state.rewards.filter(r => r.tier === t.id);
