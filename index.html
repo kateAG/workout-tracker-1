@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, and a short how-to-use page explains the steps. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile with sizes and interests suggests reward ideas with store search links. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap">
   <style>
@@ -304,6 +304,27 @@
     @media (max-width: 560px) { .how { grid-template-columns: minmax(0, 1fr) } }
     @media (prefers-reduced-motion: reduce) { .hw { transition: none } a.hw:hover { transform: none } }
 
+    /* Profile + ideas */
+    .prof { display: grid; gap: 14px }
+    .sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+    .pick { display: flex; flex-wrap: wrap; gap: 8px }
+    .pick button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 8px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer }
+    .pick button[aria-pressed=true] { background: var(--rose); border-color: var(--rose); color: #fff }
+    .lbl2 { font-size: 14px; font-weight: 500; margin-bottom: 6px }
+    .ideahead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px }
+    .ideahead .pick button { min-height: 36px; padding: 6px 12px }
+    .igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px }
+    .idea { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 8px; align-content: start }
+    .idea .top { display: flex; gap: 10px; align-items: center }
+    .idea .badge { width: 32px; height: 32px; font-size: 14px }
+    .idea h4 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3 }
+    .idea .meta { font-size: 13px; color: var(--muted) }
+    .idea .shops { display: flex; flex-wrap: wrap; gap: 6px }
+    .idea .shops a { font-size: 13px; font-weight: 600; color: var(--rose); padding: 6px 10px; border-radius: 99px; background: var(--rose-soft); text-decoration: none }
+    .idea .shops a:hover { text-decoration: underline }
+    .idea .btn { min-height: 40px; font-size: 14px; margin-top: 4px }
+    .idea .btn[disabled] { opacity: .6; cursor: default; border-color: var(--line); color: var(--muted) }
+
     footer { background: var(--wine); color: #ecd3da; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
     footer strong { color: #fff; font: 500 19px Fraunces, serif }
@@ -554,6 +575,39 @@
         </div>
       </div>
     </section>
+
+    <section class="band" style="background:var(--soft);padding-top:clamp(36px,5vw,64px)">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-heart"/></svg>Ideas for you</span>
+        <h2 class="h2">Reward ideas that fit you</h2>
+        <p class="lead" style="margin-bottom:28px">Add your sizes and what you're into, and you'll get reward ideas for each tier with shopping links already set to your size.</p>
+        <div class="rgrid">
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:10px"><h3>My profile</h3></div>
+            <div class="prof">
+              <label class="field">Shopping for<select id="pFit"><option value="women's">Women's</option><option value="men's">Men's</option><option value="">Any</option></select></label>
+              <div class="sizes">
+                <label class="field">Tops<select id="pTop"></select></label>
+                <label class="field">Bottoms<select id="pBottom"></select></label>
+                <label class="field">Sports bra<input id="pBra" placeholder="M or 34C"></label>
+                <label class="field">Shoes (US)<select id="pShoe"></select></label>
+              </div>
+              <div><div class="lbl2">I'm into</div><div class="pick" id="pInt"></div></div>
+              <div><div class="lbl2">Favourite stores</div><div class="pick" id="pStores"></div></div>
+              <p class="note">Your sizes stay private in this browser. They're included in your backup.</p>
+            </div>
+          </div>
+          <div>
+            <div class="ideahead">
+              <h3 style="font-size:22px" id="ideaTitle">Ideas</h3>
+              <div class="pick" id="ideaTier" aria-label="Filter by tier"></div>
+            </div>
+            <div class="igrid" id="igrid"></div>
+            <p class="note" style="margin-top:14px">Shop links open a search on that store's website, so results show what's in stock right now.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ HOW TO USE ============ -->
@@ -716,7 +770,8 @@
           { id: uid(), name: "Pilates class pack", url: "", tier: "A", claimed: false },
           { id: uid(), name: "New running shoes", url: "", tier: "S", claimed: false }
         ],
-        perfect: 0, unit: "lb", sel: 0, history: [], weekStart: "", goals: { C: 3, B: 5, A: 7, S: 4 }, lastBackup: ""
+        perfect: 0, unit: "lb", sel: 0, history: [], weekStart: "", goals: { C: 3, B: 5, A: 7, S: 4 }, lastBackup: "",
+        profile: { fit: "women's", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] }
       };
     }
     let state = fresh();
@@ -1030,12 +1085,141 @@
     $("goalReset").addEventListener("click", () => {
       state.goals = { ...DEF_GOALS }; $("goalErr").textContent = ""; save(); renderGoals(); renderTierOptions(); renderRewards();
     });
+    /* ---------- Profile + reward ideas ---------- */
+    const STORES = {
+      amazon: { name: "Amazon", url: q => "https://www.amazon.com/s?k=" + q },
+      target: { name: "Target", url: q => "https://www.target.com/s?searchTerm=" + q },
+      nike: { name: "Nike", url: q => "https://www.nike.com/w?q=" + q },
+      lulu: { name: "lululemon", url: q => "https://shop.lululemon.com/search?Ntt=" + q },
+      gymshark: { name: "Gymshark", url: q => "https://www.gymshark.com/search?q=" + q },
+      dicks: { name: "Dick's", url: q => "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=" + q },
+      ulta: { name: "Ulta", url: q => "https://www.ulta.com/search?search=" + q },
+      google: { name: "Google", url: q => "https://www.google.com/search?q=" + q }
+    };
+    const INTERESTS = ["Running", "Lifting", "Pilates and yoga", "Gym outfits", "Self-care", "Recovery", "Tech", "Accessories"];
+    // size: which profile size to add to the search; fit: add women's/men's; at: stores that make sense
+    const CATALOG = [
+      { n: "Running socks", t: "C", i: "Running", q: "running socks", size: "shoe", at: ["amazon", "nike", "target"] },
+      { n: "Running shorts", t: "B", i: "Running", q: "running shorts", size: "bottom", fit: 1, at: ["nike", "lulu", "target", "gymshark"] },
+      { n: "Running shoes", t: "A", i: "Running", q: "running shoes", size: "shoe", fit: 1, at: ["nike", "dicks", "amazon"] },
+      { n: "GPS running watch", t: "S", i: "Running", q: "gps running watch", at: ["amazon", "target", "dicks"] },
+      { n: "Lifting straps", t: "C", i: "Lifting", q: "lifting straps", at: ["amazon", "gymshark"] },
+      { n: "Weightlifting belt", t: "B", i: "Lifting", q: "weightlifting belt", at: ["amazon", "gymshark", "dicks"] },
+      { n: "Lifting shoes", t: "A", i: "Lifting", q: "weightlifting shoes", size: "shoe", fit: 1, at: ["nike", "dicks", "amazon"] },
+      { n: "Adjustable dumbbells", t: "S", i: "Lifting", q: "adjustable dumbbells", at: ["amazon", "dicks", "target"] },
+      { n: "Grip socks", t: "C", i: "Pilates and yoga", q: "pilates grip socks", size: "shoe", at: ["amazon", "target"] },
+      { n: "Yoga mat", t: "B", i: "Pilates and yoga", q: "yoga mat", at: ["lulu", "target", "amazon"] },
+      { n: "Pilates class pack", t: "A", i: "Pilates and yoga", q: "pilates class pack near me", at: ["google"] },
+      { n: "At-home Pilates reformer", t: "S", i: "Pilates and yoga", q: "home pilates reformer", at: ["amazon", "target"] },
+      { n: "Claw clips and scrunchies", t: "C", i: "Gym outfits", q: "claw clips scrunchies", at: ["amazon", "target", "ulta"] },
+      { n: "High-waisted leggings", t: "B", i: "Gym outfits", q: "high waisted leggings", size: "bottom", fit: 1, at: ["lulu", "gymshark", "nike", "target"] },
+      { n: "Sports bra", t: "B", i: "Gym outfits", q: "sports bra", size: "bra", fit: 1, at: ["lulu", "nike", "gymshark", "target"] },
+      { n: "Matching workout set", t: "A", i: "Gym outfits", q: "matching workout set", size: "top", fit: 1, at: ["gymshark", "lulu", "amazon"] },
+      { n: "Cropped zip-up jacket", t: "A", i: "Gym outfits", q: "cropped zip up workout jacket", size: "top", fit: 1, at: ["lulu", "nike", "gymshark"] },
+      { n: "Sheet mask set", t: "C", i: "Self-care", q: "sheet mask set", at: ["ulta", "target", "amazon"] },
+      { n: "Lip and skincare treat", t: "C", i: "Self-care", q: "lip mask", at: ["ulta", "target"] },
+      { n: "Body care gift set", t: "B", i: "Self-care", q: "body care gift set", at: ["ulta", "target"] },
+      { n: "Massage or facial", t: "A", i: "Self-care", q: "massage spa near me", at: ["google"] },
+      { n: "Full spa day", t: "S", i: "Self-care", q: "spa day near me", at: ["google"] },
+      { n: "Foam roller", t: "C", i: "Recovery", q: "foam roller", at: ["amazon", "target", "dicks"] },
+      { n: "Compression socks", t: "B", i: "Recovery", q: "compression socks", size: "shoe", at: ["amazon", "nike", "target"] },
+      { n: "Massage gun", t: "A", i: "Recovery", q: "massage gun", at: ["amazon", "target", "dicks"] },
+      { n: "Compression recovery boots", t: "S", i: "Recovery", q: "compression recovery boots", at: ["amazon", "dicks"] },
+      { n: "Phone armband", t: "C", i: "Tech", q: "running phone armband", at: ["amazon", "target"] },
+      { n: "Smart water bottle", t: "B", i: "Tech", q: "smart water bottle", at: ["amazon", "target"] },
+      { n: "Wireless sport earbuds", t: "A", i: "Tech", q: "wireless sport earbuds", at: ["amazon", "target"] },
+      { n: "Smartwatch", t: "S", i: "Tech", q: "fitness smartwatch", at: ["amazon", "target"] },
+      { n: "Insulated water bottle", t: "C", i: "Accessories", q: "insulated water bottle", at: ["target", "amazon", "dicks"] },
+      { n: "Gym bag", t: "B", i: "Accessories", q: "gym bag", fit: 1, at: ["lulu", "nike", "target", "amazon"] },
+      { n: "Belt bag", t: "B", i: "Accessories", q: "belt bag", at: ["lulu", "target", "amazon"] },
+      { n: "Designer gym tote", t: "S", i: "Accessories", q: "designer gym tote bag", at: ["google", "amazon"] }
+    ];
+    const SIZES = ["", "XXS", "XS", "S", "M", "L", "XL", "XXL", "1X", "2X", "3X"];
+    const SHOES = [""].concat(Array.from({ length: 19 }, (_, k) => String(4 + k * 0.5)));
+    const fillSel = (el, list, word) => { el.innerHTML = list.map(v => `<option value="${v}">${v || "Pick " + word}</option>`).join(""); };
+    fillSel($("pTop"), SIZES, "size"); fillSel($("pBottom"), SIZES, "size"); fillSel($("pShoe"), SHOES, "size");
+    let ideaTier = "all";
+    function P() {
+      const d = { fit: "women's", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] };
+      if (!state.profile || typeof state.profile !== "object") state.profile = d;
+      for (const k in d) if (state.profile[k] === undefined) state.profile[k] = d[k];
+      return state.profile;
+    }
+    function ideaQuery(it) {
+      const p = P();
+      const sz = it.size && p[it.size] ? (it.size === "shoe" ? ` size ${p.shoe}` : ` size ${p[it.size]}`) : "";
+      return `${it.fit && p.fit ? p.fit + " " : ""}${it.q}${sz}`.trim();
+    }
+    function ideaLinks(it) {
+      const p = P(), q = encodeURIComponent(ideaQuery(it)).replace(/%20/g, "+");
+      let keys = it.at.slice();
+      if (p.stores.length && !it.at.includes("google")) {
+        const fav = p.stores.filter(k => it.at.includes(k));
+        const extra = p.stores.filter(k => !it.at.includes(k) && k !== "ulta" && k !== "google");
+        keys = fav.length ? fav.concat(it.at.filter(k => !fav.includes(k))) : it.at.concat(extra.slice(0, 1));
+      }
+      return keys.slice(0, 3).map(k => ({ name: STORES[k].name, url: STORES[k].url(q) }));
+    }
+    function renderProfile() {
+      const p = P();
+      $("pFit").value = p.fit; $("pTop").value = p.top; $("pBottom").value = p.bottom; $("pBra").value = p.bra; $("pShoe").value = p.shoe;
+      $("pInt").innerHTML = INTERESTS.map(i => `<button type="button" data-int="${esc(i)}" aria-pressed="${p.interests.includes(i)}">${esc(i)}</button>`).join("");
+      $("pStores").innerHTML = Object.entries(STORES).filter(([k]) => k !== "google").map(([k, v]) => `<button type="button" data-store="${k}" aria-pressed="${p.stores.includes(k)}">${esc(v.name)}</button>`).join("");
+      renderIdeas();
+    }
+    function renderIdeas() {
+      const p = P();
+      $("ideaTier").innerHTML = ["all", "C", "B", "A", "S"].map(t => `<button type="button" data-it="${t}" aria-pressed="${ideaTier === t}">${t === "all" ? "All tiers" : t + " tier"}</button>`).join("");
+      let list = CATALOG.filter(it => !p.interests.length || p.interests.includes(it.i));
+      if (ideaTier !== "all") list = list.filter(it => it.t === ideaTier);
+      const order = { C: 0, B: 1, A: 2, S: 3 };
+      list.sort((a, b) => order[a.t] - order[b.t]);
+      $("ideaTitle").textContent = p.interests.length ? "Picked for you" : "Popular ideas";
+      const have = new Set(state.rewards.map(r => r.name.toLowerCase()));
+      $("igrid").innerHTML = list.length ? list.map(it => {
+        const t = TIERS.find(x => x.id === it.t);
+        const sizeNote = it.size ? (p[it.size] ? `Size ${esc(p[it.size])}` : `Add your ${it.size === "shoe" ? "shoe" : it.size === "bra" ? "sports bra" : it.size === "top" ? "top" : "bottoms"} size for a better match`) : "One size";
+        return `<div class="idea">
+          <div class="top"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div><h4>${esc(it.n)}</h4></div>
+          <div class="meta">${esc(it.i)} · ${sizeNote}</div>
+          <div class="shops">${ideaLinks(it).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">Shop ${esc(l.name)}</a>`).join("")}</div>
+          ${have.has(it.n.toLowerCase()) ? `<button class="btn" type="button" disabled>Added to ${t.id} tier</button>` : `<button class="btn" type="button" data-addidea="${esc(it.n)}"><svg><use href="#i-plus"/></svg>Add to ${t.id} tier</button>`}
+        </div>`;
+      }).join("") : `<div class="empty">No ideas for this tier yet. Try another tier or pick more interests.</div>`;
+    }
+    ["pFit", "pTop", "pBottom", "pShoe"].forEach(id => $(id).addEventListener("change", e => {
+      P()[{ pFit: "fit", pTop: "top", pBottom: "bottom", pShoe: "shoe" }[id]] = e.target.value; save(); renderIdeas();
+    }));
+    $("pBra").addEventListener("input", e => { P().bra = e.target.value.trim(); save(); renderIdeas(); });
+    $("pInt").addEventListener("click", e => {
+      const b = e.target.closest("[data-int]"); if (!b) return;
+      const p = P(), v = b.dataset.int;
+      p.interests = p.interests.includes(v) ? p.interests.filter(x => x !== v) : p.interests.concat(v);
+      save(); renderProfile();
+    });
+    $("pStores").addEventListener("click", e => {
+      const b = e.target.closest("[data-store]"); if (!b) return;
+      const p = P(), v = b.dataset.store;
+      p.stores = p.stores.includes(v) ? p.stores.filter(x => x !== v) : p.stores.concat(v);
+      save(); renderProfile();
+    });
+    $("ideaTier").addEventListener("click", e => {
+      const b = e.target.closest("[data-it]"); if (b) { ideaTier = b.dataset.it; renderIdeas(); }
+    });
+    $("igrid").addEventListener("click", e => {
+      const b = e.target.closest("[data-addidea]"); if (!b) return;
+      const it = CATALOG.find(x => x.n === b.dataset.addidea); if (!it) return;
+      state.rewards.push({ id: uid(), name: it.n, url: ideaLinks(it)[0].url, tier: it.t, claimed: false });
+      save(); renderRewards();
+    });
+
     function renderRewards() {
       if (!$("goals").contains(document.activeElement)) renderGoals();
       renderTierOptions();
       $("sWeek").textContent = doneCount();
       $("sPerfect").textContent = state.perfect;
       $("sClaimed").textContent = state.rewards.filter(r => r.claimed).length;
+      if (!document.querySelector(".prof").contains(document.activeElement)) renderProfile(); else renderIdeas();
       $("tiers").innerHTML = TIERS.map(t => {
         const ok = unlocked(t.id);
         const items = state.rewards.filter(r => r.tier === t.id);
