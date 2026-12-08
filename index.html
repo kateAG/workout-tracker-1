@@ -4,39 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in blush pink, deep wine and soft gold, elegant and feminine.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in forest green, soft sage, apricot and butter yellow with rounded, friendly type and little sparkles: cute and gender neutral.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap">
   <style>
     /*
-      VOICE: warm, encouraging and polished, like a boutique studio's member card
-      IDEA: a personal training journal with ribbon tabs and a prize shelf
+      VOICE: friendly and encouraging, cute but for everyone, like a sticker-covered training card
+      IDEA: a weekly training card with sparkle stickers and a prize shelf
       PICTURE: hero drawing of a week card with ticks and a wrapped gift; live checklist, plan editor and tier list
-      COLOUR and TYPE: blush ground, deep wine, dusty rose, soft gold; Fraunces + DM Sans
+      COLOUR and TYPE: sage-white ground, deep forest green, apricot accent, butter yellow and sky blue for tiers; Fredoka + DM Sans
       LAYOUT: sticky nav for three pages; home (problem, solution, results), plans (day tabs + exercise table), rewards (add form + tier list)
     */
     :root {
       color-scheme: light dark;
-      --bg: light-dark(#fdf6f4, #1c0f15);
-      --card: light-dark(#ffffff, #27151d);
-      --soft: light-dark(#f8e8e6, #331c26);
-      --ink: light-dark(#3a1626, #f8e9ec);
-      --muted: light-dark(#7a5563, #c9a7b2);
-      --line: light-dark(#efd9d8, #432634);
-      --wine: #4a1d2f;
-      --wine-2: #632a40;
-      --rose: #c86f86;
-      --rose-soft: light-dark(#f7dde2, #4a2333);
-      --gold: #c9a46a;
-      --gold-soft: light-dark(#f6ecd9, #3a2e1b);
+      --bg: light-dark(#f5f7f4, #111916);
+      --card: light-dark(#ffffff, #1a2421);
+      --soft: light-dark(#e9efe9, #22302b);
+      --ink: light-dark(#1d2e29, #eaf2ee);
+      --muted: light-dark(#5b6e68, #a3b8b0);
+      --line: light-dark(#dbe4dd, #2e3d38);
+      --wine: #1f3d36;
+      --wine-2: #2c5148;
+      --rose: #db6a3a;
+      --rose-soft: light-dark(#fde6da, #3a2a20);
+      --gold: #e9b949;
+      --gold-soft: light-dark(#fbf0cf, #332c18);
       --radius: 20px;
-      --shadow: 0 1px 2px rgb(74 29 47 / .05), 0 10px 30px rgb(74 29 47 / .07);
+      --shadow: 0 1px 2px rgb(31 61 54 / .05), 0 10px 30px rgb(31 61 54 / .07);
     }
     :root[data-theme=light] { color-scheme: light }
     :root[data-theme=dark] { color-scheme: dark }
     * { box-sizing: border-box; min-width: 0 }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "DM Sans", system-ui, sans-serif; overflow-x: clip }
-    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0 }
+    h1, h2, h3 { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0 }
     p { margin: 0; max-width: 62ch }
     a { color: inherit }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 max(5vw, 16px) }
@@ -75,20 +75,20 @@
     /* Nav */
     nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--wine) 95%, transparent); backdrop-filter: blur(8px); color: #fff }
     nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; flex-wrap: wrap }
-    .brand { display: flex; align-items: center; gap: 10px; font: 700 20px Fraunces, serif; text-decoration: none }
+    .brand { display: flex; align-items: center; gap: 10px; font: 700 20px Fredoka, sans-serif; text-decoration: none }
     .brand svg { width: 26px; height: 26px; color: var(--gold) }
     .links { display: flex; gap: 4px; flex-wrap: wrap }
-    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #ecd3da }
+    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #d3e2dc }
     .links a:hover { background: var(--wine-2); color: #fff }
     .links a.on { background: #fff; color: var(--wine) }
 
     /* Hero */
     .hero { background: var(--wine); color: #fff; overflow: hidden }
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center }
-    .hero .tag { background: rgb(255 255 255 / .1); color: #f3c9d3 }
-    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 500 }
-    .hero h1 em { font-style: italic; color: #f3b7c5 }
-    .hero p { color: #ecd3da; font-size: 18px; margin-top: 18px }
+    .hero .tag { background: rgb(255 255 255 / .1); color: #ffd2bb }
+    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 600 }
+    .hero h1 em { font-style: normal; color: #ffb38a }
+    .hero p { color: #d3e2dc; font-size: 18px; margin-top: 18px }
     .hero .btn { margin-top: 28px; border: 0 }
     .art { width: 100%; max-width: 470px; justify-self: center; aspect-ratio: 400 / 360 }
     .art svg { width: 100%; height: 100%; display: block }
@@ -126,7 +126,7 @@
     .ring .track { stroke: var(--soft) }
     .ring .val { stroke: var(--rose); stroke-linecap: round; transition: stroke-dashoffset .5s ease }
     .ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
-    .ring .num b { font: 700 40px/1 Fraunces, serif }
+    .ring .num b { font: 700 40px/1 Fredoka, sans-serif }
     .ring .num small { font-size: 13px; color: var(--muted); margin-top: 4px }
     .tierline { display: grid; gap: 8px; margin: 16px 0 }
     .tl { display: flex; align-items: center; gap: 10px; font-size: 15px }
@@ -140,19 +140,19 @@
     /* Results */
     .quote { margin-top: 28px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--wine); color: #fff; display: flex; gap: 18px; align-items: flex-start }
     .quote svg { flex: none; width: 34px; height: 34px; color: var(--gold) }
-    .quote p { font: italic 500 clamp(19px, 2.4vw, 24px)/1.4 Fraunces, serif; max-width: 52ch }
+    .quote p { font: 500 clamp(19px, 2.4vw, 24px)/1.4 Fredoka, sans-serif; max-width: 52ch }
     .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px }
     .q { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--card) }
-    .q .ic { margin-bottom: 14px; background: var(--gold-soft); color: #9a7638 }
+    .q .ic { margin-bottom: 14px; background: var(--gold-soft); color: #8a6a12 }
     .q h3 { font: 600 17px "DM Sans", sans-serif; margin-bottom: 8px }
     .todo { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; padding: 3px 12px; border-radius: 99px; background: var(--soft); color: var(--muted) }
 
     /* Page header for inner pages */
     .phead { background: var(--wine); color: #fff; padding: clamp(36px, 5vw, 64px) 0 }
-    .phead h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 500 }
-    .phead h1 em { font-style: italic; color: #f3b7c5 }
-    .phead p { color: #ecd3da; font-size: 17px; margin-top: 12px }
-    .phead .tag { background: rgb(255 255 255 / .1); color: #f3c9d3 }
+    .phead h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 600 }
+    .phead h1 em { font-style: normal; color: #ffb38a }
+    .phead p { color: #d3e2dc; font-size: 17px; margin-top: 12px }
+    .phead .tag { background: rgb(255 255 255 / .1); color: #ffd2bb }
 
     /* Plans */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; scroll-snap-type: x mandatory }
@@ -163,7 +163,7 @@
     .tabs button b { font-weight: 600 }
     .tabs button small { font-size: 12px; color: var(--muted); white-space: nowrap; max-width: 11ch; overflow: hidden; text-overflow: ellipsis }
     .tabs button.on { background: var(--wine); border-color: var(--wine); color: #fff }
-    .tabs button.on small { color: #f3c9d3 }
+    .tabs button.on small { color: #ffd2bb }
     .tabs button .dot { width: 8px; height: 8px; border-radius: 50%; background: transparent }
     .tabs button.isdone .dot { background: var(--rose) }
     .planhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-bottom: 20px }
@@ -193,11 +193,11 @@
     .rgrid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start }
     .rform { display: grid; gap: 14px }
     .stat { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px }
-    .stat b { font-family: Fraunces, serif; font-size: 20px }
+    .stat b { font-family: Fredoka, sans-serif; font-size: 20px }
     .tiers { display: grid; gap: 12px }
     .tier { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card) }
     .tier .side { padding: 16px; display: grid; gap: 6px; align-content: start; background: var(--tc); color: var(--tt) }
-    .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 24px Fraunces, serif; background: var(--tc); color: var(--tt); flex: none }
+    .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 24px Fredoka, sans-serif; background: var(--tc); color: var(--tt); flex: none }
     .tier .side .badge { background: rgb(255 255 255 / .35) }
     .tier .side small { font-size: 13px; line-height: 1.35; font-weight: 500 }
     .tier .side .st { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: rgb(255 255 255 / .45); justify-self: start }
@@ -220,21 +220,21 @@
     /* History */
     .hstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px }
     .hs { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px }
-    .hs b { display: block; font: 700 clamp(28px, 4vw, 38px)/1.1 Fraunces, serif }
+    .hs b { display: block; font: 700 clamp(28px, 4vw, 38px)/1.1 Fredoka, sans-serif }
     .hs span { font-size: 14px; color: var(--muted) }
     .hgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px }
     .bars { display: flex; align-items: flex-end; gap: 8px; height: 220px; padding: 0 4px; border-bottom: 1px solid var(--line); overflow-x: auto; position: relative }
     .bar { flex: 1 0 34px; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px }
     .bar i { display: block; width: 100%; border-radius: 10px 10px 4px 4px; background: var(--rose-soft); min-height: 4px }
     .bar b { font-size: 14px; font-weight: 600 }
-    .bar.t-C i { background: #f0cdd3 } .bar.t-B i { background: #b791ab } .bar.t-A i { background: #c86f86 }
+    .bar.t-C i { background: #bfe0c8 } .bar.t-B i { background: #7fa6c9 } .bar.t-A i { background: #db6a3a }
     .bar.now i { background: transparent; border: 2px dashed var(--rose) }
     .blabels { display: flex; gap: 8px; padding: 6px 4px 0; overflow: hidden }
     .blabels span { flex: 1 0 34px; max-width: 64px; text-align: center; font-size: 12px; color: var(--muted); white-space: nowrap }
     .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: var(--muted) }
     .legend span { display: inline-flex; align-items: center; gap: 6px }
     .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block }
-    .big { font: 700 clamp(30px, 5vw, 44px)/1 Fraunces, serif; margin: 14px 0 4px }
+    .big { font: 700 clamp(30px, 5vw, 44px)/1 Fredoka, sans-serif; margin: 14px 0 4px }
     .big small { font: 600 16px "DM Sans", sans-serif; color: var(--rose); margin-left: 8px }
     table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 14px }
     th, td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left }
@@ -246,7 +246,7 @@
     .wk summary::-webkit-details-marker { display: none }
     .wk summary .when { flex: 1; font-weight: 600 }
     .wk summary .when small { display: block; font-weight: 400; color: var(--muted); font-size: 14px }
-    .wk summary .cnt { font: 700 22px Fraunces, serif }
+    .wk summary .cnt { font: 700 22px Fredoka, sans-serif }
     .wk .badges { display: flex; gap: 6px }
     .wk .badges .badge { width: 30px; height: 30px; font-size: 14px }
     .wk .chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s }
@@ -261,7 +261,7 @@
     .wd li span { color: var(--muted) }
     .wd p { margin-top: 6px; font-style: italic; color: var(--muted) }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--wine); color: #fff; padding: 12px 18px; border-radius: 99px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; z-index: 20; font-size: 15px; max-width: calc(100vw - 32px) }
-    .toast a { color: #f3c9d3; font-weight: 600; flex: none }
+    .toast a { color: #ffd2bb; font-weight: 600; flex: none }
     @media (max-width: 600px) { .toast { font-size: 14px; gap: 10px; padding: 10px 16px; width: max-content } .wk summary { gap: 10px; padding: 14px } .wk .badges .badge { width: 26px; height: 26px; font-size: 12px } }
 
     .goals { display: grid; gap: 10px; margin-top: 6px }
@@ -269,8 +269,8 @@
     .goal .badge { width: 34px; height: 34px; font-size: 15px }
     .goal input { text-align: center; padding: 8px }
     .goal span small { display: block; color: var(--muted); font-size: 12px }
-    .err { color: #b3304f; font-size: 13px; min-height: 18px; margin-top: 6px }
-    :root[data-theme=dark] .err { color: #f3a3b7 }
+    .err { color: #b83a2b; font-size: 13px; min-height: 18px; margin-top: 6px }
+    :root[data-theme=dark] .err { color: #ffa98a }
     .bk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 28px }
     .bk textarea { font: 13px/1.4 ui-monospace, Menlo, monospace; min-height: 120px }
     .bk .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px }
@@ -278,7 +278,7 @@
     @media (max-width: 900px) { .bk { grid-template-columns: minmax(0, 1fr) } }
 
     .hint { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold); font-size: 14px }
-    .hint svg { width: 18px; height: 18px; color: #9a7638; flex: none }
+    .hint svg { width: 18px; height: 18px; color: #8a6a12; flex: none }
     :root[data-theme=dark] .hint svg { color: var(--gold) }
     .hint span { flex: 1; min-width: 180px }
     .hint .btn { min-height: 38px; padding: 0 14px; font-size: 14px }
@@ -289,17 +289,17 @@
     a.hw:hover { border-color: var(--rose); transform: translateY(-2px) }
     .hw { transition: transform .2s, border-color .2s }
     .hw .bub { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 6px }
-    .hw:nth-child(3n+2) .bub { background: var(--gold-soft); color: #9a7638 }
-    .hw:nth-child(3n) .bub { background: #efe2ec; color: #8a5a7d }
-    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #3d2537; color: #d9b3cf }
+    .hw:nth-child(3n+2) .bub { background: var(--gold-soft); color: #8a6a12 }
+    .hw:nth-child(3n) .bub { background: #e1ebf5; color: #3f6a91 }
+    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #213242; color: #a9c6e0 }
     .hw .bub svg { width: 26px; height: 26px }
     .hw h3 { font-size: 21px }
     .hw p { color: var(--muted); font-size: 15px }
     .hw .go { font-size: 14px; font-weight: 600; color: var(--rose); margin-top: 4px }
     .hw .heart { position: absolute; top: 18px; right: 18px; width: 18px; height: 18px; color: var(--rose-soft) }
-    .cheer { margin-top: 28px; text-align: center; font: italic 500 clamp(20px, 3vw, 26px)/1.4 Fraunces, serif; color: var(--rose) }
+    .cheer { margin-top: 28px; text-align: center; font: 600 clamp(20px, 3vw, 26px)/1.4 Fredoka, sans-serif; color: var(--rose) }
     .cheer svg { width: 22px; height: 22px; vertical-align: -3px; margin: 0 6px }
-    .newhere { display: inline-block; margin-top: 14px; color: #f3c9d3; font-size: 15px; font-weight: 500 }
+    .newhere { display: inline-block; margin-top: 14px; color: #ffd2bb; font-size: 15px; font-weight: 500 }
     @media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
     @media (max-width: 560px) { .how { grid-template-columns: minmax(0, 1fr) } }
     @media (prefers-reduced-motion: reduce) { .hw { transition: none } a.hw:hover { transform: none } }
@@ -332,9 +332,9 @@
     .idea .btn { min-height: 40px; font-size: 14px; margin-top: 4px }
     .idea .btn[disabled] { opacity: .6; cursor: default; border-color: var(--line); color: var(--muted) }
 
-    footer { background: var(--wine); color: #ecd3da; padding: 28px 0; font-size: 15px }
+    footer { background: var(--wine); color: #d3e2dc; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-    footer strong { color: #fff; font: 500 19px Fraunces, serif }
+    footer strong { color: #fff; font: 500 19px Fredoka, sans-serif }
 
     @media (max-width: 900px) {
       .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -363,7 +363,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
     <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3-3 3 3-3 3M17 4L7 14M4 20l3-6 3 3z"/></symbol>
@@ -376,7 +376,7 @@
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
-    <symbol id="i-heartf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+    <symbol id="i-heartf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.8 2.2 7.4 10 10-7.8 2.6-9.4 5.2-10 10-.6-4.8-2.2-7.4-10-10 7.8-2.6 9.4-5.2 10-10z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -407,37 +407,37 @@
         </div>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 400 360">
-            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#3a1524"/>
-            <rect x="62" y="40" width="250" height="290" rx="24" fill="#3a1524"/>
-            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fdf6f4"/>
-            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#c86f86"/>
+            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#16302a"/>
+            <rect x="62" y="40" width="250" height="290" rx="24" fill="#16302a"/>
+            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fbfcfa"/>
+            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#db6a3a"/>
             <rect x="76" y="48" width="110" height="14" rx="7" fill="#fff" opacity=".9"/>
-            <circle cx="276" cy="55" r="9" fill="#f3c9d3"/>
+            <circle cx="276" cy="55" r="9" fill="#ffd2bb"/>
             <g id="row">
-              <circle cx="86" cy="112" r="12" fill="#c86f86"/>
+              <circle cx="86" cy="112" r="12" fill="#db6a3a"/>
               <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="110" y="106" width="150" height="12" rx="6" fill="#f0d6da"/>
+              <rect x="110" y="106" width="150" height="12" rx="6" fill="#dbe7e0"/>
             </g>
             <use href="#row" y="30"/>
             <use href="#row" y="60"/>
             <use href="#row" y="90"/>
-            <circle cx="86" cy="232" r="11" fill="none" stroke="#e3c3c8" stroke-width="2.5"/>
-            <rect x="110" y="226" width="120" height="12" rx="6" fill="#f6e8e8"/>
-            <circle cx="86" cy="262" r="11" fill="none" stroke="#e3c3c8" stroke-width="2.5"/>
-            <rect x="110" y="256" width="135" height="12" rx="6" fill="#f6e8e8"/>
-            <circle cx="86" cy="292" r="11" fill="none" stroke="#e3c3c8" stroke-width="2.5"/>
-            <rect x="110" y="286" width="100" height="12" rx="6" fill="#f6e8e8"/>
+            <circle cx="86" cy="232" r="11" fill="none" stroke="#c9d8cf" stroke-width="2.5"/>
+            <rect x="110" y="226" width="120" height="12" rx="6" fill="#ebf1ec"/>
+            <circle cx="86" cy="262" r="11" fill="none" stroke="#c9d8cf" stroke-width="2.5"/>
+            <rect x="110" y="256" width="135" height="12" rx="6" fill="#ebf1ec"/>
+            <circle cx="86" cy="292" r="11" fill="none" stroke="#c9d8cf" stroke-width="2.5"/>
+            <rect x="110" y="286" width="100" height="12" rx="6" fill="#ebf1ec"/>
             <g transform="translate(262 206)">
-              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#3a1524"/>
-              <rect x="6" y="50" width="98" height="70" rx="10" fill="#b48a52"/>
-              <rect x="2" y="46" width="98" height="70" rx="10" fill="#e2c28e"/>
-              <rect x="-4" y="30" width="110" height="24" rx="8" fill="#ecd3a5"/>
-              <rect x="44" y="30" width="16" height="86" fill="#c86f86"/>
-              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#c86f86"/>
-              <path d="M52 30l-14 22M52 30l14 22" stroke="#a9566b" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="52" cy="30" r="7" fill="#a9566b"/>
-              <path d="M120 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#e2c28e"/>
-              <circle cx="-12" cy="8" r="5" fill="#f3b7c5"/>
+              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#16302a"/>
+              <rect x="6" y="50" width="98" height="70" rx="10" fill="#c9962a"/>
+              <rect x="2" y="46" width="98" height="70" rx="10" fill="#f2c95a"/>
+              <rect x="-4" y="30" width="110" height="24" rx="8" fill="#f7da86"/>
+              <rect x="44" y="30" width="16" height="86" fill="#db6a3a"/>
+              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#db6a3a"/>
+              <path d="M52 30l-14 22M52 30l14 22" stroke="#b9552a" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="52" cy="30" r="7" fill="#b9552a"/>
+              <path d="M120 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f2c95a"/>
+              <circle cx="-12" cy="8" r="5" fill="#ffb38a"/>
               <circle cx="114" cy="2" r="3.5" fill="#fff"/>
             </g>
           </svg>
@@ -614,11 +614,11 @@
         <div class="panel">
           <div class="panel-head"><h3>My sizes</h3></div>
           <div class="prof">
-            <label class="field">Shopping for<select id="pFit"><option value="women's">Women's</option><option value="men's">Men's</option><option value="">Any</option></select></label>
+            <label class="field">Shopping for<select id="pFit"><option value="">Any</option><option value="women's">Women's</option><option value="men's">Men's</option></select></label>
             <div class="sizes">
               <label class="field">Tops<select id="pTop"></select></label>
               <label class="field">Bottoms<select id="pBottom"></select></label>
-              <label class="field">Sports bra<input id="pBra" placeholder="M or 34C"></label>
+              <label class="field">Sports bra (optional)<input id="pBra" placeholder="M or 34C"></label>
               <label class="field">Shoes (US)<select id="pShoe"></select></label>
             </div>
           </div>
@@ -706,9 +706,9 @@
             <div class="bars" id="bars"></div>
             <div class="blabels" id="blabels"></div>
             <div class="legend">
-              <span><i style="background:#f0cdd3"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
-              <span><i style="background:#b791ab"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
-              <span><i style="background:#c86f86"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
+              <span><i style="background:#bfe0c8"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
+              <span><i style="background:#7fa6c9"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
+              <span><i style="background:#db6a3a"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
               <span><i style="border:2px dashed var(--rose)"></i>This week so far</span>
             </div>
           </div>
@@ -766,10 +766,10 @@
       "Rest day": ["Easy walk", "Light stretching"]
     };
     const TIERS = [
-      { id: "S", c: "#c9a46a", t: "#3d2a0c" },
-      { id: "A", c: "#c86f86", t: "#ffffff" },
-      { id: "B", c: "#b791ab", t: "#2e1324" },
-      { id: "C", c: "#f0cdd3", t: "#4a1d2f" }
+      { id: "S", c: "#e9b949", t: "#3a2c05" },
+      { id: "A", c: "#db6a3a", t: "#ffffff" },
+      { id: "B", c: "#7fa6c9", t: "#13283c" },
+      { id: "C", c: "#bfe0c8", t: "#1f3d36" }
     ];
     const ex = (n, w) => ({ n, w, s: "", r: "" });
     const SAMPLE = [
@@ -796,7 +796,7 @@
           { id: uid(), name: "New running shoes", url: "", tier: "S", claimed: false }
         ],
         perfect: 0, unit: "lb", sel: 0, history: [], weekStart: "", goals: { C: 3, B: 5, A: 7, S: 4 }, lastBackup: "",
-        profile: { fit: "women's", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] }
+        profile: { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] }
       };
     }
     let state = fresh();
@@ -1137,13 +1137,14 @@
       { n: "Yoga mat", t: "B", i: "Pilates and yoga", q: "yoga mat", at: ["lulu", "target", "amazon"] },
       { n: "Pilates class pack", t: "A", i: "Pilates and yoga", q: "pilates class pack near me", at: ["google"] },
       { n: "At-home Pilates reformer", t: "S", i: "Pilates and yoga", q: "home pilates reformer", at: ["amazon", "target"] },
-      { n: "Claw clips and scrunchies", t: "C", i: "Gym outfits", q: "claw clips scrunchies", at: ["amazon", "target", "ulta"] },
-      { n: "High-waisted leggings", t: "B", i: "Gym outfits", q: "high waisted leggings", size: "bottom", fit: 1, at: ["lulu", "gymshark", "nike", "target"] },
+      { n: "Sweatbands and hair ties", t: "C", i: "Gym outfits", q: "sweatband headband set", at: ["amazon", "target", "nike"] },
+      { n: "Training shorts or leggings", t: "B", i: "Gym outfits", q: "training shorts", size: "bottom", fit: 1, at: ["lulu", "gymshark", "nike", "target"] },
+      { n: "Training tee", t: "B", i: "Gym outfits", q: "dri fit training t shirt", size: "top", fit: 1, at: ["nike", "lulu", "gymshark", "target"] },
       { n: "Sports bra", t: "B", i: "Gym outfits", q: "sports bra", size: "bra", fit: 1, at: ["lulu", "nike", "gymshark", "target"] },
       { n: "Matching workout set", t: "A", i: "Gym outfits", q: "matching workout set", size: "top", fit: 1, at: ["gymshark", "lulu", "amazon"] },
-      { n: "Cropped zip-up jacket", t: "A", i: "Gym outfits", q: "cropped zip up workout jacket", size: "top", fit: 1, at: ["lulu", "nike", "gymshark"] },
+      { n: "Zip-up training jacket", t: "A", i: "Gym outfits", q: "zip up training jacket", size: "top", fit: 1, at: ["lulu", "nike", "gymshark"] },
       { n: "Sheet mask set", t: "C", i: "Self-care", q: "sheet mask set", at: ["ulta", "target", "amazon"] },
-      { n: "Lip and skincare treat", t: "C", i: "Self-care", q: "lip mask", at: ["ulta", "target"] },
+      { n: "Skincare treat", t: "C", i: "Self-care", q: "skincare set", at: ["ulta", "target", "amazon"] },
       { n: "Body care gift set", t: "B", i: "Self-care", q: "body care gift set", at: ["ulta", "target"] },
       { n: "Massage or facial", t: "A", i: "Self-care", q: "massage spa near me", at: ["google"] },
       { n: "Full spa day", t: "S", i: "Self-care", q: "spa day near me", at: ["google"] },
@@ -1158,7 +1159,7 @@
       { n: "Insulated water bottle", t: "C", i: "Accessories", q: "insulated water bottle", at: ["target", "amazon", "dicks"] },
       { n: "Gym bag", t: "B", i: "Accessories", q: "gym bag", fit: 1, at: ["lulu", "nike", "target", "amazon"] },
       { n: "Belt bag", t: "B", i: "Accessories", q: "belt bag", at: ["lulu", "target", "amazon"] },
-      { n: "Designer gym tote", t: "S", i: "Accessories", q: "designer gym tote bag", at: ["google", "amazon"] }
+      { n: "Premium gym bag", t: "S", i: "Accessories", q: "premium gym duffel bag", at: ["google", "amazon"] }
     ];
     const SIZES = ["", "XXS", "XS", "S", "M", "L", "XL", "XXL", "1X", "2X", "3X"];
     const SHOES = [""].concat(Array.from({ length: 19 }, (_, k) => String(4 + k * 0.5)));
@@ -1166,7 +1167,7 @@
     fillSel($("pTop"), SIZES, "size"); fillSel($("pBottom"), SIZES, "size"); fillSel($("pShoe"), SHOES, "size");
     let ideaTier = "all";
     function P() {
-      const d = { fit: "women's", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] };
+      const d = { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] };
       if (!state.profile || typeof state.profile !== "object") state.profile = d;
       for (const k in d) if (state.profile[k] === undefined) state.profile[k] = d[k];
       return state.profile;
@@ -1196,7 +1197,7 @@
     function renderIdeas() {
       const p = P();
       $("ideaTier").innerHTML = ["all", "C", "B", "A", "S"].map(t => `<button type="button" data-it="${t}" aria-pressed="${ideaTier === t}">${t === "all" ? "All tiers" : t + " tier"}</button>`).join("");
-      let list = CATALOG.filter(it => !p.interests.length || p.interests.includes(it.i));
+      let list = CATALOG.filter(it => (!p.interests.length || p.interests.includes(it.i)) && !(it.size === "bra" && !p.bra));
       if (ideaTier !== "all") list = list.filter(it => it.t === ideaTier);
       const order = { C: 0, B: 1, A: 2, S: 3 };
       list.sort((a, b) => order[a.t] - order[b.t]);
