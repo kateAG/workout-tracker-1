@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in matcha green, warm cream, dusty terracotta and honey with soft rounded type and little sparkles: a cozy, cute, gender-neutral café feel.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and coral, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap">
   <style>
@@ -12,25 +12,25 @@
       VOICE: friendly and encouraging, cute but for everyone, like a sticker-covered training card
       IDEA: a weekly training card with sparkle stickers and a prize shelf
       PICTURE: hero drawing of a week card with ticks and a wrapped gift; live checklist, plan editor and tier list
-      COLOUR and TYPE: warm cream ground, matcha green, dusty terracotta accent, honey, sage and oat for tiers; Quicksand + Nunito
+      COLOUR and TYPE: pale sand ground, harbour blue, coral accent, sunny butter, sky and seafoam for tiers; Quicksand + Nunito
       LAYOUT: sticky nav for three pages; home (problem, solution, results), plans (day tabs + exercise table), rewards (add form + tier list)
     */
     :root {
       color-scheme: light dark;
-      --bg: light-dark(#faf8f2, #141711);
-      --card: light-dark(#ffffff, #1e2119);
-      --soft: light-dark(#f0ecdf, #272b21);
-      --ink: light-dark(#2f3527, #f1efe6);
-      --muted: light-dark(#6b705f, #b5b8a6);
-      --line: light-dark(#e6e0cf, #353a2d);
-      --wine: #5b7a4a;
-      --wine-2: #6c8c59;
-      --rose: #cc684f;
-      --rose-soft: light-dark(#f8e3da, #3b2721);
-      --gold: #e2ad4a;
-      --gold-soft: light-dark(#f7ecd2, #332b18);
+      --bg: light-dark(#fcf9ef, #121a21);
+      --card: light-dark(#ffffff, #172028);
+      --soft: light-dark(#eaf3f8, #1f2c36);
+      --ink: light-dark(#24394a, #eef4f8);
+      --muted: light-dark(#5f7383, #a9bccb);
+      --line: light-dark(#dde8ef, #2c3c4a);
+      --wine: #44708f;
+      --wine-2: #5583a1;
+      --rose: #d96f56;
+      --rose-soft: light-dark(#fbe5dd, #3a2722);
+      --gold: #f2cf63;
+      --gold-soft: light-dark(#fdf3d2, #332d17);
       --radius: 20px;
-      --shadow: 0 1px 2px rgb(60 70 40 / .05), 0 10px 30px rgb(60 70 40 / .07);
+      --shadow: 0 1px 2px rgb(36 57 74 / .05), 0 10px 30px rgb(36 57 74 / .07);
     }
     :root[data-theme=light] { color-scheme: light }
     :root[data-theme=dark] { color-scheme: dark }
@@ -78,17 +78,17 @@
     .brand { display: flex; align-items: center; gap: 10px; font: 700 20px Quicksand, sans-serif; text-decoration: none }
     .brand svg { width: 26px; height: 26px; color: var(--gold) }
     .links { display: flex; gap: 4px; flex-wrap: wrap }
-    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #eef3e6 }
+    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #e8f1f7 }
     .links a:hover { background: var(--wine-2); color: #fff }
     .links a.on { background: #fff; color: var(--wine) }
 
     /* Hero */
     .hero { background: var(--wine); color: #fff; overflow: hidden }
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center }
-    .hero .tag { background: rgb(255 255 255 / .1); color: #fde3c8 }
+    .hero .tag { background: rgb(255 255 255 / .1); color: #fff1c2 }
     .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 700 }
-    .hero h1 em { font-style: normal; color: #ffe7a8 }
-    .hero p { color: #eef3e6; font-size: 18px; margin-top: 18px }
+    .hero h1 em { font-style: normal; color: #ffe9a3 }
+    .hero p { color: #e8f1f7; font-size: 18px; margin-top: 18px }
     .hero .btn { margin-top: 28px; border: 0 }
     .art { width: 100%; max-width: 470px; justify-self: center; aspect-ratio: 400 / 360 }
     .art svg { width: 100%; height: 100%; display: block }
@@ -150,9 +150,9 @@
     /* Page header for inner pages */
     .phead { background: var(--wine); color: #fff; padding: clamp(36px, 5vw, 64px) 0 }
     .phead h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 700 }
-    .phead h1 em { font-style: normal; color: #ffe7a8 }
-    .phead p { color: #eef3e6; font-size: 17px; margin-top: 12px }
-    .phead .tag { background: rgb(255 255 255 / .1); color: #fde3c8 }
+    .phead h1 em { font-style: normal; color: #ffe9a3 }
+    .phead p { color: #e8f1f7; font-size: 17px; margin-top: 12px }
+    .phead .tag { background: rgb(255 255 255 / .1); color: #fff1c2 }
 
     /* Plans */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; scroll-snap-type: x mandatory }
@@ -163,7 +163,7 @@
     .tabs button b { font-weight: 600 }
     .tabs button small { font-size: 12px; color: var(--muted); white-space: nowrap; max-width: 11ch; overflow: hidden; text-overflow: ellipsis }
     .tabs button.on { background: var(--wine); border-color: var(--wine); color: #fff }
-    .tabs button.on small { color: #fde3c8 }
+    .tabs button.on small { color: #fff1c2 }
     .tabs button .dot { width: 8px; height: 8px; border-radius: 50%; background: transparent }
     .tabs button.isdone .dot { background: var(--rose) }
     .planhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-bottom: 20px }
@@ -227,7 +227,7 @@
     .bar { flex: 1 0 34px; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px }
     .bar i { display: block; width: 100%; border-radius: 10px 10px 4px 4px; background: var(--rose-soft); min-height: 4px }
     .bar b { font-size: 14px; font-weight: 600 }
-    .bar.t-C i { background: #e8dcc2 } .bar.t-B i { background: #a9c49a } .bar.t-A i { background: #cc684f }
+    .bar.t-C i { background: #bfe5dc } .bar.t-B i { background: #9cc9e3 } .bar.t-A i { background: #d96f56 }
     .bar.now i { background: transparent; border: 2px dashed var(--rose) }
     .blabels { display: flex; gap: 8px; padding: 6px 4px 0; overflow: hidden }
     .blabels span { flex: 1 0 34px; max-width: 64px; text-align: center; font-size: 12px; color: var(--muted); white-space: nowrap }
@@ -261,7 +261,7 @@
     .wd li span { color: var(--muted) }
     .wd p { margin-top: 6px; font-style: italic; color: var(--muted) }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--wine); color: #fff; padding: 12px 18px; border-radius: 99px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; z-index: 20; font-size: 15px; max-width: calc(100vw - 32px) }
-    .toast a { color: #fde3c8; font-weight: 600; flex: none }
+    .toast a { color: #fff1c2; font-weight: 600; flex: none }
     @media (max-width: 600px) { .toast { font-size: 14px; gap: 10px; padding: 10px 16px; width: max-content } .wk summary { gap: 10px; padding: 14px } .wk .badges .badge { width: 26px; height: 26px; font-size: 12px } }
 
     .goals { display: grid; gap: 10px; margin-top: 6px }
@@ -290,8 +290,8 @@
     .hw { transition: transform .2s, border-color .2s }
     .hw .bub { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 6px }
     .hw:nth-child(3n+2) .bub { background: var(--gold-soft); color: #8a6a12 }
-    .hw:nth-child(3n) .bub { background: light-dark(#e3ecd6, #2a3322); color: light-dark(#4f6b3f, #c3d6b0) }
-    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #2a3322; color: #c3d6b0 }
+    .hw:nth-child(3n) .bub { background: light-dark(#dceef4, #1f3340); color: light-dark(#2f6f86, #a9d3e4) }
+    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #1f3340; color: #a9d3e4 }
     .hw .bub svg { width: 26px; height: 26px }
     .hw h3 { font-size: 21px }
     .hw p { color: var(--muted); font-size: 15px }
@@ -299,7 +299,7 @@
     .hw .heart { position: absolute; top: 18px; right: 18px; width: 18px; height: 18px; color: var(--rose-soft) }
     .cheer { margin-top: 28px; text-align: center; font: 600 clamp(20px, 3vw, 26px)/1.4 Quicksand, sans-serif; color: var(--rose) }
     .cheer svg { width: 22px; height: 22px; vertical-align: -3px; margin: 0 6px }
-    .newhere { display: inline-block; margin-top: 14px; color: #fde3c8; font-size: 15px; font-weight: 500 }
+    .newhere { display: inline-block; margin-top: 14px; color: #fff1c2; font-size: 15px; font-weight: 500 }
     @media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
     @media (max-width: 560px) { .how { grid-template-columns: minmax(0, 1fr) } }
     @media (prefers-reduced-motion: reduce) { .hw { transition: none } a.hw:hover { transform: none } }
@@ -332,7 +332,7 @@
     .idea .btn { min-height: 40px; font-size: 14px; margin-top: 4px }
     .idea .btn[disabled] { opacity: .6; cursor: default; border-color: var(--line); color: var(--muted) }
 
-    footer { background: var(--wine); color: #eef3e6; padding: 28px 0; font-size: 15px }
+    footer { background: var(--wine); color: #e8f1f7; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
     footer strong { color: #fff; font: 500 19px Quicksand, sans-serif }
 
@@ -407,37 +407,37 @@
         </div>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 400 360">
-            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#46603a"/>
-            <rect x="62" y="40" width="250" height="290" rx="24" fill="#46603a"/>
-            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fffdf7"/>
-            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#cc684f"/>
+            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#355d78"/>
+            <rect x="62" y="40" width="250" height="290" rx="24" fill="#355d78"/>
+            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fffefa"/>
+            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#d96f56"/>
             <rect x="76" y="48" width="110" height="14" rx="7" fill="#fff" opacity=".9"/>
-            <circle cx="276" cy="55" r="9" fill="#fde3c8"/>
+            <circle cx="276" cy="55" r="9" fill="#fff1c2"/>
             <g id="row">
-              <circle cx="86" cy="112" r="12" fill="#cc684f"/>
+              <circle cx="86" cy="112" r="12" fill="#d96f56"/>
               <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="110" y="106" width="150" height="12" rx="6" fill="#e9e3d2"/>
+              <rect x="110" y="106" width="150" height="12" rx="6" fill="#dfeaf1"/>
             </g>
             <use href="#row" y="30"/>
             <use href="#row" y="60"/>
             <use href="#row" y="90"/>
-            <circle cx="86" cy="232" r="11" fill="none" stroke="#d7cfb8" stroke-width="2.5"/>
-            <rect x="110" y="226" width="120" height="12" rx="6" fill="#f2eee2"/>
-            <circle cx="86" cy="262" r="11" fill="none" stroke="#d7cfb8" stroke-width="2.5"/>
-            <rect x="110" y="256" width="135" height="12" rx="6" fill="#f2eee2"/>
-            <circle cx="86" cy="292" r="11" fill="none" stroke="#d7cfb8" stroke-width="2.5"/>
-            <rect x="110" y="286" width="100" height="12" rx="6" fill="#f2eee2"/>
+            <circle cx="86" cy="232" r="11" fill="none" stroke="#c4d7e3" stroke-width="2.5"/>
+            <rect x="110" y="226" width="120" height="12" rx="6" fill="#eef4f8"/>
+            <circle cx="86" cy="262" r="11" fill="none" stroke="#c4d7e3" stroke-width="2.5"/>
+            <rect x="110" y="256" width="135" height="12" rx="6" fill="#eef4f8"/>
+            <circle cx="86" cy="292" r="11" fill="none" stroke="#c4d7e3" stroke-width="2.5"/>
+            <rect x="110" y="286" width="100" height="12" rx="6" fill="#eef4f8"/>
             <g transform="translate(262 206)">
-              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#46603a"/>
+              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#355d78"/>
               <rect x="6" y="50" width="98" height="70" rx="10" fill="#c9962a"/>
               <rect x="2" y="46" width="98" height="70" rx="10" fill="#f2c95a"/>
               <rect x="-4" y="30" width="110" height="24" rx="8" fill="#f7da86"/>
-              <rect x="44" y="30" width="16" height="86" fill="#cc684f"/>
-              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#cc684f"/>
-              <path d="M52 30l-14 22M52 30l14 22" stroke="#a9523d" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="52" cy="30" r="7" fill="#a9523d"/>
+              <rect x="44" y="30" width="16" height="86" fill="#d96f56"/>
+              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#d96f56"/>
+              <path d="M52 30l-14 22M52 30l14 22" stroke="#b9573f" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="52" cy="30" r="7" fill="#b9573f"/>
               <path d="M120 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f2c95a"/>
-              <circle cx="-12" cy="8" r="5" fill="#ffe7a8"/>
+              <circle cx="-12" cy="8" r="5" fill="#ffe9a3"/>
               <circle cx="114" cy="2" r="3.5" fill="#fff"/>
             </g>
           </svg>
@@ -706,9 +706,9 @@
             <div class="bars" id="bars"></div>
             <div class="blabels" id="blabels"></div>
             <div class="legend">
-              <span><i style="background:#e8dcc2"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
-              <span><i style="background:#a9c49a"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
-              <span><i style="background:#cc684f"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
+              <span><i style="background:#bfe5dc"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
+              <span><i style="background:#9cc9e3"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
+              <span><i style="background:#d96f56"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
               <span><i style="border:2px dashed var(--rose)"></i>This week so far</span>
             </div>
           </div>
@@ -766,10 +766,10 @@
       "Rest day": ["Easy walk", "Light stretching"]
     };
     const TIERS = [
-      { id: "S", c: "#e2ad4a", t: "#3a2c05" },
-      { id: "A", c: "#cc684f", t: "#ffffff" },
-      { id: "B", c: "#a9c49a", t: "#263a1d" },
-      { id: "C", c: "#e8dcc2", t: "#4a3f26" }
+      { id: "S", c: "#f2cf63", t: "#3e3105" },
+      { id: "A", c: "#d96f56", t: "#ffffff" },
+      { id: "B", c: "#9cc9e3", t: "#18384d" },
+      { id: "C", c: "#bfe5dc", t: "#1f4a40" }
     ];
     const ex = (n, w) => ({ n, w, s: "", r: "" });
     const SAMPLE = [
