@@ -1119,7 +1119,6 @@
       lulu: { name: "lululemon", url: q => "https://shop.lululemon.com/search?Ntt=" + q },
       gymshark: { name: "Gymshark", url: q => "https://www.gymshark.com/search?q=" + q },
       dicks: { name: "Dick's", url: q => "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=" + q },
-      ulta: { name: "Ulta", url: q => "https://www.ulta.com/search?search=" + q },
       google: { name: "Google", url: q => "https://www.google.com/search?q=" + q }
     };
     const INTERESTS = ["Running", "Lifting", "Pilates and yoga", "Gym outfits", "Self-care", "Recovery", "Tech", "Accessories"];
@@ -1143,10 +1142,9 @@
       { n: "Sports bra", t: "B", i: "Gym outfits", q: "sports bra", size: "bra", fit: 1, at: ["lulu", "nike", "gymshark", "target"] },
       { n: "Matching workout set", t: "A", i: "Gym outfits", q: "matching workout set", size: "top", fit: 1, at: ["gymshark", "lulu", "amazon"] },
       { n: "Zip-up training jacket", t: "A", i: "Gym outfits", q: "zip up training jacket", size: "top", fit: 1, at: ["lulu", "nike", "gymshark"] },
-      { n: "Sheet mask set", t: "C", i: "Self-care", q: "sheet mask set", at: ["ulta", "target", "amazon"] },
-      { n: "Skincare treat", t: "C", i: "Self-care", q: "skincare set", at: ["ulta", "target", "amazon"] },
-      { n: "Body care gift set", t: "B", i: "Self-care", q: "body care gift set", at: ["ulta", "target"] },
-      { n: "Massage or facial", t: "A", i: "Self-care", q: "massage spa near me", at: ["google"] },
+      { n: "A new book", t: "C", i: "Self-care", q: "bestselling books", at: ["amazon", "target"] },
+      { n: "Recovery slides", t: "B", i: "Self-care", q: "recovery slides", size: "shoe", at: ["nike", "amazon", "target"] },
+      { n: "Massage", t: "A", i: "Self-care", q: "massage near me", at: ["google"] },
       { n: "Full spa day", t: "S", i: "Self-care", q: "spa day near me", at: ["google"] },
       { n: "Foam roller", t: "C", i: "Recovery", q: "foam roller", at: ["amazon", "target", "dicks"] },
       { n: "Compression socks", t: "B", i: "Recovery", q: "compression socks", size: "shoe", at: ["amazon", "nike", "target"] },
@@ -1170,6 +1168,7 @@
       const d = { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] };
       if (!state.profile || typeof state.profile !== "object") state.profile = d;
       for (const k in d) if (state.profile[k] === undefined) state.profile[k] = d[k];
+      state.profile.stores = state.profile.stores.filter(k => STORES[k]);
       return state.profile;
     }
     function ideaQuery(it) {
@@ -1182,7 +1181,7 @@
       let keys = it.at.slice();
       if (p.stores.length && !it.at.includes("google")) {
         const fav = p.stores.filter(k => it.at.includes(k));
-        const extra = p.stores.filter(k => !it.at.includes(k) && k !== "ulta" && k !== "google");
+        const extra = p.stores.filter(k => !it.at.includes(k) && k !== "google");
         keys = fav.length ? fav.concat(it.at.filter(k => !fav.includes(k))) : it.at.concat(extra.slice(0, 1));
       }
       return keys.slice(0, 3).map(k => ({ name: STORES[k].name, url: STORES[k].url(q) }));
