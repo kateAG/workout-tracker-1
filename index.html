@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and coral, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap">
   <style>
@@ -12,7 +12,7 @@
       VOICE: friendly and encouraging, cute but for everyone, like a sticker-covered training card
       IDEA: a weekly training card with sparkle stickers and a prize shelf
       PICTURE: hero drawing of a week card with ticks and a wrapped gift; live checklist, plan editor and tier list
-      COLOUR and TYPE: pale sand ground, harbour blue, coral accent, sunny butter, sky and seafoam for tiers; Quicksand + Nunito
+      COLOUR and TYPE: pale sand ground, harbour blue, seafoam teal accent, sunny butter, sky and sand for tiers; Quicksand + Nunito
       LAYOUT: sticky nav for three pages; home (problem, solution, results), plans (day tabs + exercise table), rewards (add form + tier list)
     */
     :root {
@@ -25,8 +25,8 @@
       --line: light-dark(#dde8ef, #2c3c4a);
       --wine: #44708f;
       --wine-2: #5583a1;
-      --rose: #d96f56;
-      --rose-soft: light-dark(#fbe5dd, #3a2722);
+      --rose: #2a8c88;
+      --rose-soft: light-dark(#dcf1ee, #173533);
       --gold: #f2cf63;
       --gold-soft: light-dark(#fdf3d2, #332d17);
       --radius: 20px;
@@ -227,7 +227,7 @@
     .bar { flex: 1 0 34px; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px }
     .bar i { display: block; width: 100%; border-radius: 10px 10px 4px 4px; background: var(--rose-soft); min-height: 4px }
     .bar b { font-size: 14px; font-weight: 600 }
-    .bar.t-C i { background: #bfe5dc } .bar.t-B i { background: #9cc9e3 } .bar.t-A i { background: #d96f56 }
+    .bar.t-C i { background: #f1e4c6 } .bar.t-B i { background: #9cc9e3 } .bar.t-A i { background: #2a8c88 }
     .bar.now i { background: transparent; border: 2px dashed var(--rose) }
     .blabels { display: flex; gap: 8px; padding: 6px 4px 0; overflow: hidden }
     .blabels span { flex: 1 0 34px; max-width: 64px; text-align: center; font-size: 12px; color: var(--muted); white-space: nowrap }
@@ -410,11 +410,11 @@
             <ellipse cx="200" cy="335" rx="150" ry="14" fill="#355d78"/>
             <rect x="62" y="40" width="250" height="290" rx="24" fill="#355d78"/>
             <rect x="52" y="28" width="250" height="290" rx="24" fill="#fffefa"/>
-            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#d96f56"/>
+            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#2a8c88"/>
             <rect x="76" y="48" width="110" height="14" rx="7" fill="#fff" opacity=".9"/>
             <circle cx="276" cy="55" r="9" fill="#fff1c2"/>
             <g id="row">
-              <circle cx="86" cy="112" r="12" fill="#d96f56"/>
+              <circle cx="86" cy="112" r="12" fill="#2a8c88"/>
               <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               <rect x="110" y="106" width="150" height="12" rx="6" fill="#dfeaf1"/>
             </g>
@@ -432,10 +432,10 @@
               <rect x="6" y="50" width="98" height="70" rx="10" fill="#c9962a"/>
               <rect x="2" y="46" width="98" height="70" rx="10" fill="#f2c95a"/>
               <rect x="-4" y="30" width="110" height="24" rx="8" fill="#f7da86"/>
-              <rect x="44" y="30" width="16" height="86" fill="#d96f56"/>
-              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#d96f56"/>
-              <path d="M52 30l-14 22M52 30l14 22" stroke="#b9573f" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="52" cy="30" r="7" fill="#b9573f"/>
+              <rect x="44" y="30" width="16" height="86" fill="#2a8c88"/>
+              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#2a8c88"/>
+              <path d="M52 30l-14 22M52 30l14 22" stroke="#1f6e6a" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="52" cy="30" r="7" fill="#1f6e6a"/>
               <path d="M120 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f2c95a"/>
               <circle cx="-12" cy="8" r="5" fill="#ffe9a3"/>
               <circle cx="114" cy="2" r="3.5" fill="#fff"/>
@@ -706,9 +706,9 @@
             <div class="bars" id="bars"></div>
             <div class="blabels" id="blabels"></div>
             <div class="legend">
-              <span><i style="background:#bfe5dc"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
+              <span><i style="background:#f1e4c6"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
               <span><i style="background:#9cc9e3"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
-              <span><i style="background:#d96f56"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
+              <span><i style="background:#2a8c88"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
               <span><i style="border:2px dashed var(--rose)"></i>This week so far</span>
             </div>
           </div>
@@ -767,9 +767,9 @@
     };
     const TIERS = [
       { id: "S", c: "#f2cf63", t: "#3e3105" },
-      { id: "A", c: "#d96f56", t: "#ffffff" },
+      { id: "A", c: "#2a8c88", t: "#ffffff" },
       { id: "B", c: "#9cc9e3", t: "#18384d" },
-      { id: "C", c: "#bfe5dc", t: "#1f4a40" }
+      { id: "C", c: "#f1e4c6", t: "#1f4a40" }
     ];
     const ex = (n, w) => ({ n, w, s: "", r: "" });
     const SAMPLE = [
