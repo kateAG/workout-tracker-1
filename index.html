@@ -4,39 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in forest green, soft sage, apricot and butter yellow with rounded, friendly type and little sparkles: cute and gender neutral.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in matcha green, warm cream, dusty terracotta and honey with soft rounded type and little sparkles: a cozy, cute, gender-neutral café feel.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap">
   <style>
     /*
       VOICE: friendly and encouraging, cute but for everyone, like a sticker-covered training card
       IDEA: a weekly training card with sparkle stickers and a prize shelf
       PICTURE: hero drawing of a week card with ticks and a wrapped gift; live checklist, plan editor and tier list
-      COLOUR and TYPE: sage-white ground, deep forest green, apricot accent, butter yellow and sky blue for tiers; Fredoka + DM Sans
+      COLOUR and TYPE: warm cream ground, matcha green, dusty terracotta accent, honey, sage and oat for tiers; Quicksand + Nunito
       LAYOUT: sticky nav for three pages; home (problem, solution, results), plans (day tabs + exercise table), rewards (add form + tier list)
     */
     :root {
       color-scheme: light dark;
-      --bg: light-dark(#f5f7f4, #111916);
-      --card: light-dark(#ffffff, #1a2421);
-      --soft: light-dark(#e9efe9, #22302b);
-      --ink: light-dark(#1d2e29, #eaf2ee);
-      --muted: light-dark(#5b6e68, #a3b8b0);
-      --line: light-dark(#dbe4dd, #2e3d38);
-      --wine: #1f3d36;
-      --wine-2: #2c5148;
-      --rose: #db6a3a;
-      --rose-soft: light-dark(#fde6da, #3a2a20);
-      --gold: #e9b949;
-      --gold-soft: light-dark(#fbf0cf, #332c18);
+      --bg: light-dark(#faf8f2, #141711);
+      --card: light-dark(#ffffff, #1e2119);
+      --soft: light-dark(#f0ecdf, #272b21);
+      --ink: light-dark(#2f3527, #f1efe6);
+      --muted: light-dark(#6b705f, #b5b8a6);
+      --line: light-dark(#e6e0cf, #353a2d);
+      --wine: #5b7a4a;
+      --wine-2: #6c8c59;
+      --rose: #cc684f;
+      --rose-soft: light-dark(#f8e3da, #3b2721);
+      --gold: #e2ad4a;
+      --gold-soft: light-dark(#f7ecd2, #332b18);
       --radius: 20px;
-      --shadow: 0 1px 2px rgb(31 61 54 / .05), 0 10px 30px rgb(31 61 54 / .07);
+      --shadow: 0 1px 2px rgb(60 70 40 / .05), 0 10px 30px rgb(60 70 40 / .07);
     }
     :root[data-theme=light] { color-scheme: light }
     :root[data-theme=dark] { color-scheme: dark }
     * { box-sizing: border-box; min-width: 0 }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "DM Sans", system-ui, sans-serif; overflow-x: clip }
-    h1, h2, h3 { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0 }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Nunito, system-ui, sans-serif; overflow-x: clip }
+    h1, h2, h3 { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0 }
     p { margin: 0; max-width: 62ch }
     a { color: inherit }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 max(5vw, 16px) }
@@ -54,7 +54,7 @@
     .panel-head span { font-size: 14px; color: var(--muted) }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px;
-      font: 600 15px "DM Sans", sans-serif; border-radius: 99px; border: 1px solid var(--line);
+      font: 600 15px Nunito, sans-serif; border-radius: 99px; border: 1px solid var(--line);
       background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none;
     }
     .btn:hover { border-color: var(--rose); color: var(--rose) }
@@ -75,20 +75,20 @@
     /* Nav */
     nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--wine) 95%, transparent); backdrop-filter: blur(8px); color: #fff }
     nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; flex-wrap: wrap }
-    .brand { display: flex; align-items: center; gap: 10px; font: 700 20px Fredoka, sans-serif; text-decoration: none }
+    .brand { display: flex; align-items: center; gap: 10px; font: 700 20px Quicksand, sans-serif; text-decoration: none }
     .brand svg { width: 26px; height: 26px; color: var(--gold) }
     .links { display: flex; gap: 4px; flex-wrap: wrap }
-    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #d3e2dc }
+    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #eef3e6 }
     .links a:hover { background: var(--wine-2); color: #fff }
     .links a.on { background: #fff; color: var(--wine) }
 
     /* Hero */
     .hero { background: var(--wine); color: #fff; overflow: hidden }
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center }
-    .hero .tag { background: rgb(255 255 255 / .1); color: #ffd2bb }
-    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 600 }
-    .hero h1 em { font-style: normal; color: #ffb38a }
-    .hero p { color: #d3e2dc; font-size: 18px; margin-top: 18px }
+    .hero .tag { background: rgb(255 255 255 / .1); color: #fde3c8 }
+    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 700 }
+    .hero h1 em { font-style: normal; color: #ffe7a8 }
+    .hero p { color: #eef3e6; font-size: 18px; margin-top: 18px }
     .hero .btn { margin-top: 28px; border: 0 }
     .art { width: 100%; max-width: 470px; justify-self: center; aspect-ratio: 400 / 360 }
     .art svg { width: 100%; height: 100%; display: block }
@@ -100,7 +100,7 @@
     a.step { text-decoration: none }
     .ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose) }
     .ic svg { width: 22px; height: 22px }
-    .step h3 { font: 600 17px "DM Sans", sans-serif; margin-bottom: 4px }
+    .step h3 { font: 600 17px Nunito, sans-serif; margin-bottom: 4px }
     .step p { font-size: 15px; color: var(--muted) }
 
     /* Home tracker */
@@ -108,7 +108,7 @@
     .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
     .day { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 14px 6px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--card) }
     .day input[type=checkbox] { position: absolute; opacity: 0; width: 1px; height: 1px }
-    .tick { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: 600 13px "DM Sans", sans-serif; color: var(--muted); background: var(--soft) }
+    .tick { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: 600 13px Nunito, sans-serif; color: var(--muted); background: var(--soft) }
     .tick svg { width: 20px; height: 20px; display: none }
     .day input:focus-visible + .tick { outline: 3px solid var(--rose); outline-offset: 2px }
     .day.done { background: var(--rose-soft); border-color: transparent }
@@ -126,7 +126,7 @@
     .ring .track { stroke: var(--soft) }
     .ring .val { stroke: var(--rose); stroke-linecap: round; transition: stroke-dashoffset .5s ease }
     .ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
-    .ring .num b { font: 700 40px/1 Fredoka, sans-serif }
+    .ring .num b { font: 700 40px/1 Quicksand, sans-serif }
     .ring .num small { font-size: 13px; color: var(--muted); margin-top: 4px }
     .tierline { display: grid; gap: 8px; margin: 16px 0 }
     .tl { display: flex; align-items: center; gap: 10px; font-size: 15px }
@@ -140,19 +140,19 @@
     /* Results */
     .quote { margin-top: 28px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--wine); color: #fff; display: flex; gap: 18px; align-items: flex-start }
     .quote svg { flex: none; width: 34px; height: 34px; color: var(--gold) }
-    .quote p { font: 500 clamp(19px, 2.4vw, 24px)/1.4 Fredoka, sans-serif; max-width: 52ch }
+    .quote p { font: 500 clamp(19px, 2.4vw, 24px)/1.4 Quicksand, sans-serif; max-width: 52ch }
     .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px }
     .q { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--card) }
     .q .ic { margin-bottom: 14px; background: var(--gold-soft); color: #8a6a12 }
-    .q h3 { font: 600 17px "DM Sans", sans-serif; margin-bottom: 8px }
+    .q h3 { font: 600 17px Nunito, sans-serif; margin-bottom: 8px }
     .todo { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; padding: 3px 12px; border-radius: 99px; background: var(--soft); color: var(--muted) }
 
     /* Page header for inner pages */
     .phead { background: var(--wine); color: #fff; padding: clamp(36px, 5vw, 64px) 0 }
-    .phead h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 600 }
-    .phead h1 em { font-style: normal; color: #ffb38a }
-    .phead p { color: #d3e2dc; font-size: 17px; margin-top: 12px }
-    .phead .tag { background: rgb(255 255 255 / .1); color: #ffd2bb }
+    .phead h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 700 }
+    .phead h1 em { font-style: normal; color: #ffe7a8 }
+    .phead p { color: #eef3e6; font-size: 17px; margin-top: 12px }
+    .phead .tag { background: rgb(255 255 255 / .1); color: #fde3c8 }
 
     /* Plans */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; scroll-snap-type: x mandatory }
@@ -163,7 +163,7 @@
     .tabs button b { font-weight: 600 }
     .tabs button small { font-size: 12px; color: var(--muted); white-space: nowrap; max-width: 11ch; overflow: hidden; text-overflow: ellipsis }
     .tabs button.on { background: var(--wine); border-color: var(--wine); color: #fff }
-    .tabs button.on small { color: #ffd2bb }
+    .tabs button.on small { color: #fde3c8 }
     .tabs button .dot { width: 8px; height: 8px; border-radius: 50%; background: transparent }
     .tabs button.isdone .dot { background: var(--rose) }
     .planhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-bottom: 20px }
@@ -193,11 +193,11 @@
     .rgrid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start }
     .rform { display: grid; gap: 14px }
     .stat { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px }
-    .stat b { font-family: Fredoka, sans-serif; font-size: 20px }
+    .stat b { font-family: Quicksand, sans-serif; font-size: 20px }
     .tiers { display: grid; gap: 12px }
     .tier { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card) }
     .tier .side { padding: 16px; display: grid; gap: 6px; align-content: start; background: var(--tc); color: var(--tt) }
-    .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 24px Fredoka, sans-serif; background: var(--tc); color: var(--tt); flex: none }
+    .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 24px Quicksand, sans-serif; background: var(--tc); color: var(--tt); flex: none }
     .tier .side .badge { background: rgb(255 255 255 / .35) }
     .tier .side small { font-size: 13px; line-height: 1.35; font-weight: 500 }
     .tier .side .st { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: rgb(255 255 255 / .45); justify-self: start }
@@ -220,22 +220,22 @@
     /* History */
     .hstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px }
     .hs { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px }
-    .hs b { display: block; font: 700 clamp(28px, 4vw, 38px)/1.1 Fredoka, sans-serif }
+    .hs b { display: block; font: 700 clamp(28px, 4vw, 38px)/1.1 Quicksand, sans-serif }
     .hs span { font-size: 14px; color: var(--muted) }
     .hgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px }
     .bars { display: flex; align-items: flex-end; gap: 8px; height: 220px; padding: 0 4px; border-bottom: 1px solid var(--line); overflow-x: auto; position: relative }
     .bar { flex: 1 0 34px; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px }
     .bar i { display: block; width: 100%; border-radius: 10px 10px 4px 4px; background: var(--rose-soft); min-height: 4px }
     .bar b { font-size: 14px; font-weight: 600 }
-    .bar.t-C i { background: #bfe0c8 } .bar.t-B i { background: #7fa6c9 } .bar.t-A i { background: #db6a3a }
+    .bar.t-C i { background: #e8dcc2 } .bar.t-B i { background: #a9c49a } .bar.t-A i { background: #cc684f }
     .bar.now i { background: transparent; border: 2px dashed var(--rose) }
     .blabels { display: flex; gap: 8px; padding: 6px 4px 0; overflow: hidden }
     .blabels span { flex: 1 0 34px; max-width: 64px; text-align: center; font-size: 12px; color: var(--muted); white-space: nowrap }
     .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: var(--muted) }
     .legend span { display: inline-flex; align-items: center; gap: 6px }
     .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block }
-    .big { font: 700 clamp(30px, 5vw, 44px)/1 Fredoka, sans-serif; margin: 14px 0 4px }
-    .big small { font: 600 16px "DM Sans", sans-serif; color: var(--rose); margin-left: 8px }
+    .big { font: 700 clamp(30px, 5vw, 44px)/1 Quicksand, sans-serif; margin: 14px 0 4px }
+    .big small { font: 600 16px Nunito, sans-serif; color: var(--rose); margin-left: 8px }
     table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 14px }
     th, td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left }
     th { font-size: 13px; color: var(--muted); font-weight: 600 }
@@ -246,7 +246,7 @@
     .wk summary::-webkit-details-marker { display: none }
     .wk summary .when { flex: 1; font-weight: 600 }
     .wk summary .when small { display: block; font-weight: 400; color: var(--muted); font-size: 14px }
-    .wk summary .cnt { font: 700 22px Fredoka, sans-serif }
+    .wk summary .cnt { font: 700 22px Quicksand, sans-serif }
     .wk .badges { display: flex; gap: 6px }
     .wk .badges .badge { width: 30px; height: 30px; font-size: 14px }
     .wk .chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s }
@@ -261,7 +261,7 @@
     .wd li span { color: var(--muted) }
     .wd p { margin-top: 6px; font-style: italic; color: var(--muted) }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--wine); color: #fff; padding: 12px 18px; border-radius: 99px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; z-index: 20; font-size: 15px; max-width: calc(100vw - 32px) }
-    .toast a { color: #ffd2bb; font-weight: 600; flex: none }
+    .toast a { color: #fde3c8; font-weight: 600; flex: none }
     @media (max-width: 600px) { .toast { font-size: 14px; gap: 10px; padding: 10px 16px; width: max-content } .wk summary { gap: 10px; padding: 14px } .wk .badges .badge { width: 26px; height: 26px; font-size: 12px } }
 
     .goals { display: grid; gap: 10px; margin-top: 6px }
@@ -290,16 +290,16 @@
     .hw { transition: transform .2s, border-color .2s }
     .hw .bub { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 6px }
     .hw:nth-child(3n+2) .bub { background: var(--gold-soft); color: #8a6a12 }
-    .hw:nth-child(3n) .bub { background: #e1ebf5; color: #3f6a91 }
-    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #213242; color: #a9c6e0 }
+    .hw:nth-child(3n) .bub { background: light-dark(#e3ecd6, #2a3322); color: light-dark(#4f6b3f, #c3d6b0) }
+    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #2a3322; color: #c3d6b0 }
     .hw .bub svg { width: 26px; height: 26px }
     .hw h3 { font-size: 21px }
     .hw p { color: var(--muted); font-size: 15px }
     .hw .go { font-size: 14px; font-weight: 600; color: var(--rose); margin-top: 4px }
     .hw .heart { position: absolute; top: 18px; right: 18px; width: 18px; height: 18px; color: var(--rose-soft) }
-    .cheer { margin-top: 28px; text-align: center; font: 600 clamp(20px, 3vw, 26px)/1.4 Fredoka, sans-serif; color: var(--rose) }
+    .cheer { margin-top: 28px; text-align: center; font: 600 clamp(20px, 3vw, 26px)/1.4 Quicksand, sans-serif; color: var(--rose) }
     .cheer svg { width: 22px; height: 22px; vertical-align: -3px; margin: 0 6px }
-    .newhere { display: inline-block; margin-top: 14px; color: #ffd2bb; font-size: 15px; font-weight: 500 }
+    .newhere { display: inline-block; margin-top: 14px; color: #fde3c8; font-size: 15px; font-weight: 500 }
     @media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
     @media (max-width: 560px) { .how { grid-template-columns: minmax(0, 1fr) } }
     @media (prefers-reduced-motion: reduce) { .hw { transition: none } a.hw:hover { transform: none } }
@@ -332,9 +332,9 @@
     .idea .btn { min-height: 40px; font-size: 14px; margin-top: 4px }
     .idea .btn[disabled] { opacity: .6; cursor: default; border-color: var(--line); color: var(--muted) }
 
-    footer { background: var(--wine); color: #d3e2dc; padding: 28px 0; font-size: 15px }
+    footer { background: var(--wine); color: #eef3e6; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-    footer strong { color: #fff; font: 500 19px Fredoka, sans-serif }
+    footer strong { color: #fff; font: 500 19px Quicksand, sans-serif }
 
     @media (max-width: 900px) {
       .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -407,37 +407,37 @@
         </div>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 400 360">
-            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#16302a"/>
-            <rect x="62" y="40" width="250" height="290" rx="24" fill="#16302a"/>
-            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fbfcfa"/>
-            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#db6a3a"/>
+            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#46603a"/>
+            <rect x="62" y="40" width="250" height="290" rx="24" fill="#46603a"/>
+            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fffdf7"/>
+            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#cc684f"/>
             <rect x="76" y="48" width="110" height="14" rx="7" fill="#fff" opacity=".9"/>
-            <circle cx="276" cy="55" r="9" fill="#ffd2bb"/>
+            <circle cx="276" cy="55" r="9" fill="#fde3c8"/>
             <g id="row">
-              <circle cx="86" cy="112" r="12" fill="#db6a3a"/>
+              <circle cx="86" cy="112" r="12" fill="#cc684f"/>
               <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="110" y="106" width="150" height="12" rx="6" fill="#dbe7e0"/>
+              <rect x="110" y="106" width="150" height="12" rx="6" fill="#e9e3d2"/>
             </g>
             <use href="#row" y="30"/>
             <use href="#row" y="60"/>
             <use href="#row" y="90"/>
-            <circle cx="86" cy="232" r="11" fill="none" stroke="#c9d8cf" stroke-width="2.5"/>
-            <rect x="110" y="226" width="120" height="12" rx="6" fill="#ebf1ec"/>
-            <circle cx="86" cy="262" r="11" fill="none" stroke="#c9d8cf" stroke-width="2.5"/>
-            <rect x="110" y="256" width="135" height="12" rx="6" fill="#ebf1ec"/>
-            <circle cx="86" cy="292" r="11" fill="none" stroke="#c9d8cf" stroke-width="2.5"/>
-            <rect x="110" y="286" width="100" height="12" rx="6" fill="#ebf1ec"/>
+            <circle cx="86" cy="232" r="11" fill="none" stroke="#d7cfb8" stroke-width="2.5"/>
+            <rect x="110" y="226" width="120" height="12" rx="6" fill="#f2eee2"/>
+            <circle cx="86" cy="262" r="11" fill="none" stroke="#d7cfb8" stroke-width="2.5"/>
+            <rect x="110" y="256" width="135" height="12" rx="6" fill="#f2eee2"/>
+            <circle cx="86" cy="292" r="11" fill="none" stroke="#d7cfb8" stroke-width="2.5"/>
+            <rect x="110" y="286" width="100" height="12" rx="6" fill="#f2eee2"/>
             <g transform="translate(262 206)">
-              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#16302a"/>
+              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#46603a"/>
               <rect x="6" y="50" width="98" height="70" rx="10" fill="#c9962a"/>
               <rect x="2" y="46" width="98" height="70" rx="10" fill="#f2c95a"/>
               <rect x="-4" y="30" width="110" height="24" rx="8" fill="#f7da86"/>
-              <rect x="44" y="30" width="16" height="86" fill="#db6a3a"/>
-              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#db6a3a"/>
-              <path d="M52 30l-14 22M52 30l14 22" stroke="#b9552a" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="52" cy="30" r="7" fill="#b9552a"/>
+              <rect x="44" y="30" width="16" height="86" fill="#cc684f"/>
+              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#cc684f"/>
+              <path d="M52 30l-14 22M52 30l14 22" stroke="#a9523d" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="52" cy="30" r="7" fill="#a9523d"/>
               <path d="M120 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f2c95a"/>
-              <circle cx="-12" cy="8" r="5" fill="#ffb38a"/>
+              <circle cx="-12" cy="8" r="5" fill="#ffe7a8"/>
               <circle cx="114" cy="2" r="3.5" fill="#fff"/>
             </g>
           </svg>
@@ -706,9 +706,9 @@
             <div class="bars" id="bars"></div>
             <div class="blabels" id="blabels"></div>
             <div class="legend">
-              <span><i style="background:#bfe0c8"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
-              <span><i style="background:#7fa6c9"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
-              <span><i style="background:#db6a3a"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
+              <span><i style="background:#e8dcc2"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
+              <span><i style="background:#a9c49a"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
+              <span><i style="background:#cc684f"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
               <span><i style="border:2px dashed var(--rose)"></i>This week so far</span>
             </div>
           </div>
@@ -766,10 +766,10 @@
       "Rest day": ["Easy walk", "Light stretching"]
     };
     const TIERS = [
-      { id: "S", c: "#e9b949", t: "#3a2c05" },
-      { id: "A", c: "#db6a3a", t: "#ffffff" },
-      { id: "B", c: "#7fa6c9", t: "#13283c" },
-      { id: "C", c: "#bfe0c8", t: "#1f3d36" }
+      { id: "S", c: "#e2ad4a", t: "#3a2c05" },
+      { id: "A", c: "#cc684f", t: "#ffffff" },
+      { id: "B", c: "#a9c49a", t: "#263a1d" },
+      { id: "C", c: "#e8dcc2", t: "#4a3f26" }
     ];
     const ex = (n, w) => ({ n, w, s: "", r: "" });
     const SAMPLE = [
