@@ -4,67 +4,1338 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #1f2937;
-      background: #f9fafb;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+    /*
+      VOICE: friendly and encouraging, cute but for everyone, like a sticker-covered training card
+      IDEA: a weekly training card with sparkle stickers and a prize shelf
+      PICTURE: hero drawing of a week card with ticks and a wrapped gift; live checklist, plan editor and tier list
+      COLOUR and TYPE: pale sand ground, harbour blue, seafoam teal accent, sunny butter, sky and sand for tiers; Quicksand + Nunito
+      LAYOUT: sticky nav for three pages; home (problem, solution, results), plans (day tabs + exercise table), rewards (add form + tier list)
+    */
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fcf9ef, #121a21);
+      --card: light-dark(#ffffff, #172028);
+      --soft: light-dark(#eaf3f8, #1f2c36);
+      --ink: light-dark(#24394a, #eef4f8);
+      --muted: light-dark(#5f7383, #a9bccb);
+      --line: light-dark(#dde8ef, #2c3c4a);
+      --wine: #44708f;
+      --wine-2: #5583a1;
+      --rose: #2a8c88;
+      --rose-soft: light-dark(#dcf1ee, #173533);
+      --gold: #f2cf63;
+      --gold-soft: light-dark(#fdf3d2, #332d17);
+      --radius: 20px;
+      --shadow: 0 1px 2px rgb(36 57 74 / .05), 0 10px 30px rgb(36 57 74 / .07);
     }
-    header {
-      background: #111827;
-      color: #fff;
-      padding: 1rem 2rem;
+    :root[data-theme=light] { color-scheme: light }
+    :root[data-theme=dark] { color-scheme: dark }
+    * { box-sizing: border-box; min-width: 0 }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Nunito, system-ui, sans-serif; overflow-x: clip }
+    h1, h2, h3 { font-family: Quicksand, system-ui, sans-serif; font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0 }
+    p { margin: 0; max-width: 62ch }
+    a { color: inherit }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 max(5vw, 16px) }
+    .band { padding: clamp(44px, 6vw, 88px) 0 }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px;
+      padding: 6px 14px; border-radius: 99px; background: var(--rose-soft); color: var(--rose); margin-bottom: 16px;
     }
-    header h1 { font-size: 1.25rem; }
-    main {
-      flex: 1;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 4rem 2rem;
-      text-align: center;
+    .tag svg { width: 16px; height: 16px }
+    .h2 { font-size: clamp(30px, 4.4vw, 44px) }
+    .lead { font-size: 18px; color: var(--muted); margin-top: 14px }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 26px); box-shadow: var(--shadow) }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; flex-wrap: wrap }
+    .panel-head h3 { font-size: 22px }
+    .panel-head span { font-size: 14px; color: var(--muted) }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px;
+      font: 600 15px Nunito, sans-serif; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none;
     }
-    main h2 { font-size: 2.25rem; margin-bottom: 1rem; }
-    main p { font-size: 1.125rem; color: #4b5563; margin-bottom: 2rem; }
-    .button {
-      display: inline-block;
-      background: #2563eb;
-      color: #fff;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
+    .btn:hover { border-color: var(--rose); color: var(--rose) }
+    .btn.primary { background: var(--rose); border-color: var(--rose); color: #fff }
+    .btn.primary:hover { filter: brightness(1.05); color: #fff }
+    .btn svg { width: 18px; height: 18px }
+    input, select, textarea {
+      font: inherit; font-size: 16px; color: var(--ink); background: var(--card);
+      border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%;
     }
-    .button:hover { background: #1d4ed8; }
-    footer {
-      background: #111827;
-      color: #d1d5db;
-      text-align: center;
-      padding: 1.25rem;
-      font-size: 0.9rem;
+    textarea { min-height: 90px; resize: vertical }
+    input:focus, select:focus, textarea:focus { border-color: var(--rose) }
+    :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px }
+    .field { display: grid; gap: 6px; font-size: 14px; font-weight: 500 }
+    .note { font-size: 13px; color: var(--muted) }
+    [hidden] { display: none !important }
+
+    /* Nav */
+    nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--wine) 95%, transparent); backdrop-filter: blur(8px); color: #fff }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; flex-wrap: wrap }
+    .brand { display: flex; align-items: center; gap: 10px; font: 700 20px Quicksand, sans-serif; text-decoration: none }
+    .brand svg { width: 26px; height: 26px; color: var(--gold) }
+    .links { display: flex; gap: 4px; flex-wrap: wrap }
+    .links a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 9px 14px; border-radius: 99px; color: #e8f1f7 }
+    .links a:hover { background: var(--wine-2); color: #fff }
+    .links a.on { background: #fff; color: var(--wine) }
+
+    /* Hero */
+    .hero { background: var(--wine); color: #fff; overflow: hidden }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center }
+    .hero .tag { background: rgb(255 255 255 / .1); color: #fff1c2 }
+    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 700 }
+    .hero h1 em { font-style: normal; color: #ffe9a3 }
+    .hero p { color: #e8f1f7; font-size: 18px; margin-top: 18px }
+    .hero .btn { margin-top: 28px; border: 0 }
+    .art { width: 100%; max-width: 470px; justify-self: center; aspect-ratio: 400 / 360 }
+    .art svg { width: 100%; height: 100%; display: block }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 }
+    .step { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card) }
+    .step:hover { border-color: var(--rose) }
+    a.step { text-decoration: none }
+    .ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose) }
+    .ic svg { width: 22px; height: 22px }
+    .step h3 { font: 600 17px Nunito, sans-serif; margin-bottom: 4px }
+    .step p { font-size: 15px; color: var(--muted) }
+
+    /* Home tracker */
+    .tracker { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start }
+    .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+    .day { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 14px 6px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--card) }
+    .day input[type=checkbox] { position: absolute; opacity: 0; width: 1px; height: 1px }
+    .tick { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: 600 13px Nunito, sans-serif; color: var(--muted); background: var(--soft) }
+    .tick svg { width: 20px; height: 20px; display: none }
+    .day input:focus-visible + .tick { outline: 3px solid var(--rose); outline-offset: 2px }
+    .day.done { background: var(--rose-soft); border-color: transparent }
+    .day.done .tick { background: var(--rose); color: #fff }
+    .day.done .tick svg { display: block }
+    .day.done .tick span { display: none }
+    .day .info { flex: 1; display: grid; line-height: 1.3 }
+    .day .info b { font-weight: 600 }
+    .day .info small { color: var(--muted); font-size: 14px }
+    .day a { font-size: 14px; color: var(--rose); font-weight: 600; text-decoration: none; padding: 8px; flex: none }
+
+    .ring { position: relative; width: 170px; height: 170px; margin: 4px auto 8px }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg) }
+    .ring circle { fill: none; stroke-width: 12 }
+    .ring .track { stroke: var(--soft) }
+    .ring .val { stroke: var(--rose); stroke-linecap: round; transition: stroke-dashoffset .5s ease }
+    .ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center }
+    .ring .num b { font: 700 40px/1 Quicksand, sans-serif }
+    .ring .num small { font-size: 13px; color: var(--muted); margin-top: 4px }
+    .tierline { display: grid; gap: 8px; margin: 16px 0 }
+    .tl { display: flex; align-items: center; gap: 10px; font-size: 15px }
+    .tl .badge { width: 34px; height: 34px; font-size: 15px }
+    .tl.locked { color: var(--muted) }
+    .tl.locked .badge { opacity: .45 }
+    .tl span { flex: 1 }
+    .tl em { font-style: normal; font-size: 13px; font-weight: 600 }
+    .full { width: 100%; margin-top: 8px }
+
+    /* Results */
+    .quote { margin-top: 28px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--wine); color: #fff; display: flex; gap: 18px; align-items: flex-start }
+    .quote svg { flex: none; width: 34px; height: 34px; color: var(--gold) }
+    .quote p { font: 500 clamp(19px, 2.4vw, 24px)/1.4 Quicksand, sans-serif; max-width: 52ch }
+    .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px }
+    .q { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--card) }
+    .q .ic { margin-bottom: 14px; background: var(--gold-soft); color: #8a6a12 }
+    .q h3 { font: 600 17px Nunito, sans-serif; margin-bottom: 8px }
+    .todo { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; padding: 3px 12px; border-radius: 99px; background: var(--soft); color: var(--muted) }
+
+    /* Page header for inner pages */
+    .phead { background: var(--wine); color: #fff; padding: clamp(36px, 5vw, 64px) 0 }
+    .phead h1 { font-size: clamp(32px, 5vw, 50px); font-weight: 700 }
+    .phead h1 em { font-style: normal; color: #ffe9a3 }
+    .phead p { color: #e8f1f7; font-size: 17px; margin-top: 12px }
+    .phead .tag { background: rgb(255 255 255 / .1); color: #fff1c2 }
+
+    /* Plans */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; scroll-snap-type: x mandatory }
+    .tabs button {
+      flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 2px; min-width: 92px; padding: 10px 14px;
+      border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font: inherit;
     }
+    .tabs button b { font-weight: 600 }
+    .tabs button small { font-size: 12px; color: var(--muted); white-space: nowrap; max-width: 11ch; overflow: hidden; text-overflow: ellipsis }
+    .tabs button.on { background: var(--wine); border-color: var(--wine); color: #fff }
+    .tabs button.on small { color: #fff1c2 }
+    .tabs button .dot { width: 8px; height: 8px; border-radius: 50%; background: transparent }
+    .tabs button.isdone .dot { background: var(--rose) }
+    .planhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; margin-bottom: 20px }
+    .donebtn.on { background: var(--rose); border-color: var(--rose); color: #fff }
+    .ex-head, .ex { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, .8fr) 44px; gap: 10px; align-items: center }
+    .ex-head { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 4px 8px }
+    .ex-list { display: grid; gap: 10px }
+    .ex { padding: 10px; border-radius: 14px; background: var(--soft) }
+    .ex input { background: var(--card) }
+    .wt { display: flex; align-items: center; gap: 6px }
+    .wt span { font-size: 14px; color: var(--muted); flex: none }
+    .x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center }
+    .x:hover { background: var(--rose-soft); color: var(--rose) }
+    .x svg { width: 18px; height: 18px }
+    .ex .lbl { display: none }
+    .addrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center }
+    .empty { padding: 24px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 14px }
+    .plangrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start }
+    .ideas { display: flex; flex-wrap: wrap; gap: 8px }
+    .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 8px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer }
+    .chip:hover { border-color: var(--rose); color: var(--rose) }
+    .unit { display: flex; gap: 6px; margin-top: 6px }
+    .unit button { flex: 1 }
+    .unit .on { background: var(--wine); border-color: var(--wine); color: #fff }
+
+    /* Rewards */
+    .rgrid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start }
+    .rform { display: grid; gap: 14px }
+    .stat { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px }
+    .stat b { font-family: Quicksand, sans-serif; font-size: 20px }
+    .tiers { display: grid; gap: 12px }
+    .tier { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card) }
+    .tier .side { padding: 16px; display: grid; gap: 6px; align-content: start; background: var(--tc); color: var(--tt) }
+    .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 24px Quicksand, sans-serif; background: var(--tc); color: var(--tt); flex: none }
+    .tier .side .badge { background: rgb(255 255 255 / .35) }
+    .tier .side small { font-size: 13px; line-height: 1.35; font-weight: 500 }
+    .tier .side .st { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: rgb(255 255 255 / .45); justify-self: start }
+    .tier .items { padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; min-height: 96px }
+    .tier .items .empty { flex: 1; padding: 14px; font-size: 14px; align-self: stretch; display: grid; place-items: center }
+    .rw { display: grid; gap: 8px; width: 230px; max-width: 100%; padding: 12px; border-radius: 14px; background: var(--soft); border: 1px solid transparent }
+    .rw.open { background: var(--gold-soft); border-color: var(--gold) }
+    .rw.claimed { opacity: .6 }
+    .rw.claimed .rn { text-decoration: line-through }
+    .rw .top { display: flex; align-items: flex-start; gap: 6px }
+    .rw .rn { flex: 1; font-weight: 600; line-height: 1.3; padding-top: 10px; overflow-wrap: anywhere }
+    .rw .rn a { color: var(--rose) }
+    .rw .lock { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center }
+    .rw .lock svg { width: 14px; height: 14px }
+    .rw .bot { display: flex; gap: 8px; align-items: center }
+    .rw select { min-height: 40px; padding: 6px 8px; font-size: 14px; flex: 1 }
+    .rw label { display: flex; gap: 6px; align-items: center; font-size: 14px; flex: none; cursor: pointer }
+    .rw input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: var(--rose) }
+
+    /* History */
+    .hstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px }
+    .hs { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px }
+    .hs b { display: block; font: 700 clamp(28px, 4vw, 38px)/1.1 Quicksand, sans-serif }
+    .hs span { font-size: 14px; color: var(--muted) }
+    .hgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px }
+    .bars { display: flex; align-items: flex-end; gap: 8px; height: 220px; padding: 0 4px; border-bottom: 1px solid var(--line); overflow-x: auto; position: relative }
+    .bar { flex: 1 0 34px; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px }
+    .bar i { display: block; width: 100%; border-radius: 10px 10px 4px 4px; background: var(--rose-soft); min-height: 4px }
+    .bar b { font-size: 14px; font-weight: 600 }
+    .bar.t-C i { background: #f1e4c6 } .bar.t-B i { background: #9cc9e3 } .bar.t-A i { background: #2a8c88 }
+    .bar.now i { background: transparent; border: 2px dashed var(--rose) }
+    .blabels { display: flex; gap: 8px; padding: 6px 4px 0; overflow: hidden }
+    .blabels span { flex: 1 0 34px; max-width: 64px; text-align: center; font-size: 12px; color: var(--muted); white-space: nowrap }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: var(--muted) }
+    .legend span { display: inline-flex; align-items: center; gap: 6px }
+    .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block }
+    .big { font: 700 clamp(30px, 5vw, 44px)/1 Quicksand, sans-serif; margin: 14px 0 4px }
+    .big small { font: 600 16px Nunito, sans-serif; color: var(--rose); margin-left: 8px }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 14px }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left }
+    th { font-size: 13px; color: var(--muted); font-weight: 600 }
+    td.n, th.n { text-align: right; white-space: nowrap }
+    .weeks { display: grid; gap: 12px }
+    .wk { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden }
+    .wk summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 16px 18px }
+    .wk summary::-webkit-details-marker { display: none }
+    .wk summary .when { flex: 1; font-weight: 600 }
+    .wk summary .when small { display: block; font-weight: 400; color: var(--muted); font-size: 14px }
+    .wk summary .cnt { font: 700 22px Quicksand, sans-serif }
+    .wk .badges { display: flex; gap: 6px }
+    .wk .badges .badge { width: 30px; height: 30px; font-size: 14px }
+    .wk .chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s }
+    .wk[open] .chev { transform: rotate(90deg) }
+    .wk .body { padding: 0 18px 18px; border-top: 1px solid var(--line) }
+    .wkdays { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 14px }
+    .wd { padding: 12px; border-radius: 14px; background: var(--soft); font-size: 14px }
+    .wd.off { opacity: .55 }
+    .wd h4 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px }
+    .wd h4 em { font-style: normal; font-weight: 500; color: var(--muted); font-size: 13px }
+    .wd ul { margin: 0; padding-left: 18px }
+    .wd li span { color: var(--muted) }
+    .wd p { margin-top: 6px; font-style: italic; color: var(--muted) }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--wine); color: #fff; padding: 12px 18px; border-radius: 99px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: center; z-index: 20; font-size: 15px; max-width: calc(100vw - 32px) }
+    .toast a { color: #fff1c2; font-weight: 600; flex: none }
+    @media (max-width: 600px) { .toast { font-size: 14px; gap: 10px; padding: 10px 16px; width: max-content } .wk summary { gap: 10px; padding: 14px } .wk .badges .badge { width: 26px; height: 26px; font-size: 12px } }
+
+    .goals { display: grid; gap: 10px; margin-top: 6px }
+    .goal { display: grid; grid-template-columns: auto minmax(0, 1fr) 72px; gap: 12px; align-items: center; font-size: 14px }
+    .goal .badge { width: 34px; height: 34px; font-size: 15px }
+    .goal input { text-align: center; padding: 8px }
+    .goal span small { display: block; color: var(--muted); font-size: 12px }
+    .err { color: #b83a2b; font-size: 13px; min-height: 18px; margin-top: 6px }
+    :root[data-theme=dark] .err { color: #ffa98a }
+    .bk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 28px }
+    .bk textarea { font: 13px/1.4 ui-monospace, Menlo, monospace; min-height: 120px }
+    .bk .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px }
+    .ok { color: var(--rose); font-weight: 600; font-size: 14px }
+    @media (max-width: 900px) { .bk { grid-template-columns: minmax(0, 1fr) } }
+
+    .hint { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold); font-size: 14px }
+    .hint svg { width: 18px; height: 18px; color: #8a6a12; flex: none }
+    :root[data-theme=dark] .hint svg { color: var(--gold) }
+    .hint span { flex: 1; min-width: 180px }
+    .hint .btn { min-height: 38px; padding: 0 14px; font-size: 14px }
+
+    /* How to use */
+    .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+    .hw { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; text-decoration: none; display: grid; gap: 8px; align-content: start }
+    a.hw:hover { border-color: var(--rose); transform: translateY(-2px) }
+    .hw { transition: transform .2s, border-color .2s }
+    .hw .bub { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 6px }
+    .hw:nth-child(3n+2) .bub { background: var(--gold-soft); color: #8a6a12 }
+    .hw:nth-child(3n) .bub { background: light-dark(#dceef4, #1f3340); color: light-dark(#2f6f86, #a9d3e4) }
+    :root[data-theme=dark] .hw:nth-child(3n) .bub { background: #1f3340; color: #a9d3e4 }
+    .hw .bub svg { width: 26px; height: 26px }
+    .hw h3 { font-size: 21px }
+    .hw p { color: var(--muted); font-size: 15px }
+    .hw .go { font-size: 14px; font-weight: 600; color: var(--rose); margin-top: 4px }
+    .hw .heart { position: absolute; top: 18px; right: 18px; width: 18px; height: 18px; color: var(--rose-soft) }
+    .cheer { margin-top: 28px; text-align: center; font: 600 clamp(20px, 3vw, 26px)/1.4 Quicksand, sans-serif; color: var(--rose) }
+    .cheer svg { width: 22px; height: 22px; vertical-align: -3px; margin: 0 6px }
+    .newhere { display: inline-block; margin-top: 14px; color: #fff1c2; font-size: 15px; font-weight: 500 }
+    @media (max-width: 900px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+    @media (max-width: 560px) { .how { grid-template-columns: minmax(0, 1fr) } }
+    @media (prefers-reduced-motion: reduce) { .hw { transition: none } a.hw:hover { transform: none } }
+
+    /* Profile + ideas */
+    .prof { display: grid; gap: 14px; align-content: start }
+    .profgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start }
+    .pfoot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap }
+    .psum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 26px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font-size: 15px }
+    .psum span { color: var(--muted) }
+    .psum b { font-weight: 600 }
+    .psum a { margin-left: auto; color: var(--rose); font-weight: 600; text-decoration: none; padding: 6px 0 }
+    @media (max-width: 760px) { .profgrid { grid-template-columns: minmax(0, 1fr) } .psum a { margin-left: 0 } }
+    .sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+    .pick { display: flex; flex-wrap: wrap; gap: 8px }
+    .pick button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 8px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer }
+    .pick button[aria-pressed=true] { background: var(--rose); border-color: var(--rose); color: #fff }
+    .lbl2 { font-size: 14px; font-weight: 500; margin-bottom: 6px }
+    .ideahead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px }
+    .ideahead .pick button { min-height: 36px; padding: 6px 12px }
+    .igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px }
+    .idea { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 8px; align-content: start }
+    .idea .top { display: flex; gap: 10px; align-items: center }
+    .idea .badge { width: 32px; height: 32px; font-size: 14px }
+    .idea h4 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3 }
+    .idea .meta { font-size: 13px; color: var(--muted) }
+    .idea .shops { display: flex; flex-wrap: wrap; gap: 6px }
+    .idea .shops a { font-size: 13px; font-weight: 600; color: var(--rose); padding: 6px 10px; border-radius: 99px; background: var(--rose-soft); text-decoration: none }
+    .idea .shops a:hover { text-decoration: underline }
+    .idea .btn { min-height: 40px; font-size: 14px; margin-top: 4px }
+    .idea .btn[disabled] { opacity: .6; cursor: default; border-color: var(--line); color: var(--muted) }
+
+    footer { background: var(--wine); color: #e8f1f7; padding: 28px 0; font-size: 15px }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
+    footer strong { color: #fff; font: 500 19px Quicksand, sans-serif }
+
+    @media (max-width: 900px) {
+      .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .hero .wrap, .tracker, .plangrid, .rgrid, .hgrid { grid-template-columns: minmax(0, 1fr) }
+      .steps, .qs { grid-template-columns: minmax(0, 1fr) }
+      .art { max-width: 360px }
+    }
+    @media (max-width: 640px) {
+      .planhead { grid-template-columns: minmax(0, 1fr) }
+      .ex-head { display: none }
+      .ex { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px; }
+      .ex .name { grid-column: 1 / -1 }
+      .ex .lbl { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 2px }
+      .tier { grid-template-columns: minmax(0, 1fr) }
+      .tier .side { grid-template-columns: auto minmax(0, 1fr); align-items: center }
+      .tier .side .st { grid-column: 2 }
+      .rw { width: 100% }
+      .links { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 8px }
+      .links a { padding: 8px 10px; font-size: 14px; flex: none }
+    }
+    @media (prefers-reduced-motion: reduce) { .ring .val { transition: none } }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Workout Tracker</h1>
-  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3-3 3 3-3 3M17 4L7 14M4 20l3-6 3 3z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 2-3 4h3v7zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 2-3 4h3v7z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 32 32"><rect x="1" y="11" width="5" height="10" rx="1.5" fill="currentColor"/><rect x="6" y="8" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="11" y="14.5" width="10" height="3" fill="currentColor"/><rect x="21" y="8" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="26" y="11" width="5" height="10" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
+    <symbol id="i-heartf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.8 2.2 7.4 10 10-7.8 2.6-9.4 5.2-10 10-.6-4.8-2.2-7.4-10-10 7.8-2.6 9.4-5.2 10-10z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
 
-  <main>
-    <h2>Track your workouts. See your progress.</h2>
-    <p>Log your exercises, sets, and reps, and watch yourself get stronger over time.</p>
-    <a href="#" class="button">Get Started</a>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#"><svg><use href="#i-db"/></svg>Workout Tracker</a>
+      <div class="links">
+        <a href="#" data-nav="home">Home</a>
+        <a href="#plans" data-nav="plans">My plans</a>
+        <a href="#rewards" data-nav="rewards">Rewards</a>
+        <a href="#history" data-nav="history">History</a>
+        <a href="#profile" data-nav="profile">My profile</a>
+        <a href="#how" data-nav="how">How to use</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HOME ============ -->
+  <main data-page="home">
+    <header class="hero band">
+      <div class="wrap">
+        <div>
+          <span class="tag"><svg><use href="#i-heart"/></svg>The problem</span>
+          <h1>It's hard to stay <em>motivated</em> in the gym.</h1>
+          <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip one day, then another.</p>
+          <a class="btn primary" href="#solution-anchor" id="toSolution">See the solution <svg><use href="#i-arrow"/></svg></a><br>
+          <a class="newhere" href="#how">New here? See how to use it</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 360">
+            <ellipse cx="200" cy="335" rx="150" ry="14" fill="#355d78"/>
+            <rect x="62" y="40" width="250" height="290" rx="24" fill="#355d78"/>
+            <rect x="52" y="28" width="250" height="290" rx="24" fill="#fffefa"/>
+            <path d="M52 52a24 24 0 0 1 24-24h202a24 24 0 0 1 24 24v32H52z" fill="#2a8c88"/>
+            <rect x="76" y="48" width="110" height="14" rx="7" fill="#fff" opacity=".9"/>
+            <circle cx="276" cy="55" r="9" fill="#fff1c2"/>
+            <g id="row">
+              <circle cx="86" cy="112" r="12" fill="#2a8c88"/>
+              <path d="M80 112l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="110" y="106" width="150" height="12" rx="6" fill="#dfeaf1"/>
+            </g>
+            <use href="#row" y="30"/>
+            <use href="#row" y="60"/>
+            <use href="#row" y="90"/>
+            <circle cx="86" cy="232" r="11" fill="none" stroke="#c4d7e3" stroke-width="2.5"/>
+            <rect x="110" y="226" width="120" height="12" rx="6" fill="#eef4f8"/>
+            <circle cx="86" cy="262" r="11" fill="none" stroke="#c4d7e3" stroke-width="2.5"/>
+            <rect x="110" y="256" width="135" height="12" rx="6" fill="#eef4f8"/>
+            <circle cx="86" cy="292" r="11" fill="none" stroke="#c4d7e3" stroke-width="2.5"/>
+            <rect x="110" y="286" width="100" height="12" rx="6" fill="#eef4f8"/>
+            <g transform="translate(262 206)">
+              <ellipse cx="55" cy="122" rx="58" ry="10" fill="#355d78"/>
+              <rect x="6" y="50" width="98" height="70" rx="10" fill="#c9962a"/>
+              <rect x="2" y="46" width="98" height="70" rx="10" fill="#f2c95a"/>
+              <rect x="-4" y="30" width="110" height="24" rx="8" fill="#f7da86"/>
+              <rect x="44" y="30" width="16" height="86" fill="#2a8c88"/>
+              <path d="M52 30c-12-24-40-22-34-4 4 10 22 8 34 4zm0 0c12-24 40-22 34-4-4 10-22 8-34 4z" fill="#2a8c88"/>
+              <path d="M52 30l-14 22M52 30l14 22" stroke="#1f6e6a" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="52" cy="30" r="7" fill="#1f6e6a"/>
+              <path d="M120 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f2c95a"/>
+              <circle cx="-12" cy="8" r="5" fill="#ffe9a3"/>
+              <circle cx="114" cy="2" r="3.5" fill="#fff"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" id="solution-anchor">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-check"/></svg>The solution</span>
+        <h2 class="h2">A weekly checklist that pays you back</h2>
+        <p class="lead">A website that works like a checklist for your workout plan, for all seven days of the week. Complete enough workouts and you unlock a reward, like a link to something you've been wanting to buy.</p>
+
+        <div class="steps">
+          <a class="step" href="#plans">
+            <div class="ic"><svg><use href="#i-cal"/></svg></div>
+            <div><h3>Plan your week</h3><p>Build each day's workout with exercises, weights, sets and reps.</p></div>
+          </a>
+          <div class="step">
+            <div class="ic"><svg><use href="#i-check"/></svg></div>
+            <div><h3>Check it off</h3><p>Tick each day as you finish and watch the ring fill.</p></div>
+          </div>
+          <a class="step" href="#rewards">
+            <div class="ic"><svg><use href="#i-gift"/></svg></div>
+            <div><h3>Earn your rewards</h3><p>Each tier unlocks as you hit more workouts.</p></div>
+          </a>
+        </div>
+
+        <div class="tracker">
+          <div class="panel">
+            <div class="panel-head"><h3>This week</h3><span>Tap the circle when you're done</span></div>
+            <ul class="days" id="homeDays"></ul>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Your progress</h3></div>
+            <div class="ring">
+              <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="val" id="arc" cx="60" cy="60" r="50"/></svg>
+              <div class="num"><b id="count">0/7</b><small>this week</small></div>
+            </div>
+            <div class="tierline" id="tierline"></div>
+            <a class="btn primary full" href="#rewards">See my rewards <svg><use href="#i-arrow"/></svg></a>
+            <button class="btn full" id="newWeek" type="button">Start a new week</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="background:var(--soft)">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-chart"/></svg>Did it work?</span>
+        <h2 class="h2">Rewards build habits</h2>
+        <div class="quote">
+          <svg><use href="#i-quote"/></svg>
+          <div><p>Rewards are effective in habit building, and tracking your workouts with an actual reward at the end works.</p>
+          <a class="btn" href="#history" style="margin-top:16px;border:0">See my workout history <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="qs">
+          <div class="q"><div class="ic"><svg><use href="#i-user"/></svg></div><h3>How it was used, and by whom</h3><span class="todo">To be filled in after testing</span></div>
+          <div class="q"><div class="ic"><svg><use href="#i-chart"/></svg></div><h3>Did it fix the problem? How do you know?</h3><span class="todo">To be filled in after testing</span></div>
+          <div class="q"><div class="ic"><svg><use href="#i-tool"/></svg></div><h3>What you changed after testing</h3><span class="todo">To be filled in after testing</span></div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- ============ PLANS ============ -->
+  <main data-page="plans" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-cal"/></svg>My plans</span>
+        <h1>Plan each day, <em>your way</em></h1>
+        <p>Pick the type of workout for each day, list your exercises and weights, and fill in your sets and reps as you go.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Days of the week"></div>
+        <div class="plangrid">
+          <div class="panel">
+            <div class="planhead">
+              <label class="field">Day<input id="dayName" readonly tabindex="-1" style="background:var(--soft)"></label>
+              <label class="field">Type of workout<select id="focus"></select></label>
+              <button class="btn donebtn" id="doneBtn" type="button"><svg><use href="#i-check"/></svg><span>Mark done</span></button>
+            </div>
+            <div class="ex-head"><span>Exercise</span><span>Weight</span><span>Sets</span><span>Reps</span><span></span></div>
+            <div class="ex-list" id="exList"></div>
+            <div class="addrow">
+              <button class="btn primary" id="addEx" type="button"><svg><use href="#i-plus"/></svg>Add exercise</button>
+              <span class="note">Leave sets and reps blank until you've tested them.</span>
+            </div>
+            <label class="field" style="margin-top:20px">Notes for this day<textarea id="dayNotes" placeholder="How did it feel? Anything to change next time?"></textarea></label>
+          </div>
+
+          <aside class="panel">
+            <div class="panel-head"><h3>Quick add</h3></div>
+            <p class="note" style="margin-bottom:12px">Ideas for <b id="ideaFor"></b>. Tap one to add it.</p>
+            <div class="ideas" id="ideas"></div>
+            <div class="field" style="margin-top:22px">Weight unit
+              <div class="unit"><button class="btn" data-unit="lb" type="button">lb</button><button class="btn" data-unit="kg" type="button">kg</button></div>
+            </div>
+            <p class="note" style="margin-top:18px">The starting plan is a sample. Change anything to make it yours.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ REWARDS ============ -->
+  <main data-page="rewards" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-gift"/></svg>Rewards</span>
+        <h1>Treat yourself, <em>tier by tier</em></h1>
+        <p>Add things you've been wanting and place them in a tier. The harder the tier, the bigger the treat.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap rgrid">
+        <div class="panel">
+          <div class="panel-head"><h3>Add a reward</h3></div>
+          <form class="rform" id="rform">
+            <label class="field">What is it?<input id="rName" required placeholder="New leggings"></label>
+            <label class="field">Link to it<input id="rUrl" type="url" placeholder="https://…"></label>
+            <label class="field">Tier<select id="rTier"></select></label>
+            <button class="btn primary" type="submit"><svg><use href="#i-plus"/></svg>Add to tier list</button>
+          </form>
+          <div style="margin-top:22px">
+            <div class="stat"><span>Workouts this week</span><b id="sWeek">0</b></div>
+            <div class="stat"><span>A-tier weeks</span><b id="sPerfect">0</b></div>
+            <div class="stat"><span>Rewards claimed</span><b id="sClaimed">0</b></div>
+          </div>
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
+            <div class="panel-head" style="margin-bottom:8px"><h3>Tier goals</h3></div>
+            <p class="note" style="margin-bottom:12px">Too hard or too easy? Change how many workouts each tier needs.</p>
+            <div class="goals" id="goals"></div>
+            <div class="err" id="goalErr" role="alert"></div>
+            <button class="btn" type="button" id="goalReset" style="width:100%">Reset to 3, 5, 7 and 4</button>
+          </div>
+        </div>
+        <div>
+          <div class="panel-head"><h3 style="font-size:26px">Tier list</h3><span>Unlocked rewards show their link</span></div>
+          <div class="tiers" id="tiers"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="background:var(--soft);padding-top:clamp(36px,5vw,64px)">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-heart"/></svg>Ideas for you</span>
+        <h2 class="h2">Reward ideas that fit you</h2>
+        <p class="lead">Ideas for each tier with shopping links already set to your size.</p>
+        <div class="psum" id="psum"></div>
+        <div class="ideahead">
+          <h3 style="font-size:22px" id="ideaTitle">Ideas</h3>
+          <div class="pick" id="ideaTier" aria-label="Filter by tier"></div>
+        </div>
+        <div class="igrid" id="igrid"></div>
+        <p class="note" style="margin-top:14px">Shop links open a search on that store's website, so results show what's in stock right now.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PROFILE ============ -->
+  <main data-page="profile" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-user"/></svg>My profile</span>
+        <h1>All about <em>you</em></h1>
+        <p>Add your sizes and what you're into. Your reward ideas on the Rewards page will match them.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap profgrid">
+        <div class="panel">
+          <div class="panel-head"><h3>My sizes</h3></div>
+          <div class="prof">
+            <label class="field">Shopping for<select id="pFit"><option value="">Any</option><option value="women's">Women's</option><option value="men's">Men's</option></select></label>
+            <div class="sizes">
+              <label class="field">Tops<select id="pTop"></select></label>
+              <label class="field">Bottoms<select id="pBottom"></select></label>
+              <label class="field">Sports bra (optional)<input id="pBra" placeholder="M or 34C"></label>
+              <label class="field">Shoes (US)<select id="pShoe"></select></label>
+            </div>
+          </div>
+        </div>
+        <div class="panel prof">
+          <div><div class="panel-head" style="margin-bottom:10px"><h3>I'm into</h3></div><div class="pick" id="pInt"></div></div>
+          <div><div class="panel-head" style="margin:8px 0 10px"><h3>Favourite stores</h3></div><div class="pick" id="pStores"></div></div>
+        </div>
+        <div class="pfoot">
+          <p class="note">Your profile stays private in this browser and is included in your backup.</p>
+          <a class="btn primary" href="#rewards" id="seeIdeas">See my reward ideas <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ HOW TO USE ============ -->
+  <main data-page="how" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-heart"/></svg>How to use</span>
+        <h1>Hi there! Here's <em>how it works</em></h1>
+        <p>Six little steps. That's it.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="how">
+          <a class="hw" href="#plans"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-cal"/></svg></div>
+            <h3>Plan your week</h3>
+            <p>On <b>My plans</b>, pick a workout type for each day and add your exercises and weights. Fill in sets and reps once you've tried them.</p>
+            <span class="go">Go to My plans →</span></a>
+          <a class="hw" href="#"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-check"/></svg></div>
+            <h3>Check it off</h3>
+            <p>Finished a workout? Tap its circle on <b>Home</b> and watch your ring fill up.</p>
+            <span class="go">Go to Home →</span></a>
+          <a class="hw" href="#rewards"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-gift"/></svg></div>
+            <h3>Pick your treats</h3>
+            <p>On <b>Rewards</b>, add things you've been wanting and put them in a tier. Bigger treats go in harder tiers.</p>
+            <span class="go">Go to Rewards →</span></a>
+          <a class="hw" href="#"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-clock"/></svg></div>
+            <h3>Start a new week</h3>
+            <p>At the end of the week, press <b>Start a new week</b> on Home. Your week is saved to History and you start fresh.</p>
+            <span class="go">Go to Home →</span></a>
+          <a class="hw" href="#plans"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-up"/></svg></div>
+            <h3>Go up when ready</h3>
+            <p>After two weeks of hitting your sets and reps at the same weight, a <b>Ready to go up</b> hint shows a new weight to try.</p>
+            <span class="go">Go to My plans →</span></a>
+          <a class="hw" href="#history"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-save"/></svg></div>
+            <h3>Back it up</h3>
+            <p>Everything saves in this browser only. Every so often, tap <b>Copy backup</b> at the bottom of History and keep it somewhere safe.</p>
+            <span class="go">Go to History →</span></a>
+        </div>
+        <p class="cheer"><svg><use href="#i-heartf"/></svg>Small steps, every week. You've got this.<svg><use href="#i-heartf"/></svg></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ HISTORY ============ -->
+  <main data-page="history" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-clock"/></svg>History</span>
+        <h1>Look how far <em>you've come</em></h1>
+        <p>Every time you start a new week, the week you just finished is saved here: the days you trained, the tiers you unlocked and the weights, sets and reps you logged.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="hstats">
+          <div class="hs"><b id="hWeeks">0</b><span>Weeks logged</span></div>
+          <div class="hs"><b id="hTotal">0</b><span>Workouts finished</span></div>
+          <div class="hs"><b id="hAvg">0</b><span>Average per week</span></div>
+          <div class="hs"><b id="hStreak">0</b><span>Weeks in a row with 3+ workouts</span></div>
+        </div>
+        <div class="hgrid">
+          <div class="panel">
+            <div class="panel-head"><h3>Workouts per week</h3><span id="hBest"></span></div>
+            <div class="bars" id="bars"></div>
+            <div class="blabels" id="blabels"></div>
+            <div class="legend">
+              <span><i style="background:#f1e4c6"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
+              <span><i style="background:#9cc9e3"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
+              <span><i style="background:#2a8c88"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
+              <span><i style="border:2px dashed var(--rose)"></i>This week so far</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Strength progress</h3></div>
+            <label class="field">Exercise<select id="hEx"></select></label>
+            <div id="hExOut"></div>
+          </div>
+        </div>
+        <div class="panel-head" style="margin-top:12px"><h3 style="font-size:26px">Past weeks</h3><span>Newest first. Tap a week to see the details</span></div>
+        <div class="weeks" id="weeks"></div>
+
+        <div class="panel-head" style="margin-top:40px"><h3 style="font-size:26px">Backup and restore</h3><span id="lastBk">Last backup: never</span></div>
+        <p class="note">Your data is saved only in this browser. Copy a backup now and then and keep it somewhere safe, like your notes app or an email to yourself.</p>
+        <div class="bk">
+          <div class="panel">
+            <h3 style="font-size:20px;margin-bottom:6px">Make a backup</h3>
+            <p class="note" style="margin-bottom:12px">Copies your plans, rewards, tier goals and history.</p>
+            <textarea id="bkOut" readonly aria-label="Backup text"></textarea>
+            <div class="row"><button class="btn primary" type="button" id="bkCopy">Copy backup</button><span class="ok" id="bkMsg" role="status"></span></div>
+          </div>
+          <div class="panel">
+            <h3 style="font-size:20px;margin-bottom:6px">Restore a backup</h3>
+            <p class="note" style="margin-bottom:12px">Paste a backup here. This replaces everything currently saved.</p>
+            <textarea id="bkIn" aria-label="Paste backup text" placeholder="Paste your backup here"></textarea>
+            <div class="row"><button class="btn" type="button" id="bkRestore">Restore</button><span class="ok" id="rsMsg" role="status"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
   <footer>
-    <p>&copy; <span id="year">2026</span> Kate Guier</p>
+    <div class="wrap">
+      <strong>Kate Guier</strong>
+      <span>&copy; <span id="year">2026</span> Workout Tracker</span>
+    </div>
   </footer>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+  {
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const TYPES = ["Upper body", "Lower body", "Glutes", "Full body", "Cardio", "Core", "Pilates or yoga", "Mobility and stretching", "Rest day"];
+    const IDEAS = {
+      "Upper body": ["Dumbbell bench press", "Lat pulldown", "Seated cable row", "Shoulder press", "Lateral raise", "Bicep curl", "Tricep pushdown"],
+      "Lower body": ["Goblet squat", "Leg press", "Romanian deadlift", "Walking lunges", "Leg curl", "Leg extension", "Calf raise"],
+      "Glutes": ["Hip thrust", "Glute bridge", "Cable kickback", "Bulgarian split squat", "Hip abduction", "Step-ups", "Sumo deadlift"],
+      "Full body": ["Deadlift", "Kettlebell swing", "Thrusters", "Push-ups", "Renegade row", "Burpees", "Farmer's carry"],
+      "Cardio": ["Incline treadmill walk", "Stair climber", "Cycling", "Rowing machine", "Elliptical", "Jump rope"],
+      "Core": ["Plank", "Dead bug", "Cable crunch", "Russian twist", "Hanging knee raise", "Side plank", "Bird dog"],
+      "Pilates or yoga": ["Mat Pilates", "Reformer Pilates", "Vinyasa flow", "Hundred", "Leg circles", "Roll-up"],
+      "Mobility and stretching": ["Foam rolling", "Hip flexor stretch", "Hamstring stretch", "Cat-cow", "Thoracic rotations"],
+      "Rest day": ["Easy walk", "Light stretching"]
+    };
+    const TIERS = [
+      { id: "S", c: "#f2cf63", t: "#3e3105" },
+      { id: "A", c: "#2a8c88", t: "#ffffff" },
+      { id: "B", c: "#9cc9e3", t: "#18384d" },
+      { id: "C", c: "#f1e4c6", t: "#1f4a40" }
+    ];
+    const ex = (n, w) => ({ n, w, s: "", r: "" });
+    const SAMPLE = [
+      { focus: "Upper body", ex: [ex("Dumbbell bench press", "25"), ex("Seated cable row", "50"), ex("Shoulder press", "15"), ex("Bicep curl", "15")] },
+      { focus: "Cardio", ex: [ex("Incline treadmill walk", ""), ex("Stair climber", "")] },
+      { focus: "Glutes", ex: [ex("Hip thrust", "95"), ex("Romanian deadlift", "30"), ex("Bulgarian split squat", "15"), ex("Hip abduction", "70")] },
+      { focus: "Mobility and stretching", ex: [ex("Foam rolling", ""), ex("Hip flexor stretch", "")] },
+      { focus: "Full body", ex: [ex("Deadlift", "95"), ex("Kettlebell swing", "25"), ex("Push-ups", ""), ex("Farmer's carry", "30")] },
+      { focus: "Pilates or yoga", ex: [ex("Mat Pilates", "")] },
+      { focus: "Core", ex: [ex("Cable crunch", "40"), ex("Russian twist", "10"), ex("Dead bug", ""), ex("Side plank", "")] }
+    ];
+    const KEY = "workout-tracker-v2";
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const $ = id => document.getElementById(id);
+
+    function fresh() {
+      return {
+        days: SAMPLE.map(d => ({ focus: d.focus, ex: d.ex.map(e => ({ ...e })), done: false, notes: "" })),
+        rewards: [
+          { id: uid(), name: "Iced coffee treat", url: "", tier: "C", claimed: false },
+          { id: uid(), name: "New gym leggings", url: "", tier: "B", claimed: false },
+          { id: uid(), name: "Pilates class pack", url: "", tier: "A", claimed: false },
+          { id: uid(), name: "New running shoes", url: "", tier: "S", claimed: false }
+        ],
+        perfect: 0, unit: "lb", sel: 0, history: [], weekStart: "", goals: { C: 3, B: 5, A: 7, S: 4 }, lastBackup: "",
+        profile: { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] }
+      };
+    }
+    let state = fresh();
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && Array.isArray(saved.days)) state = Object.assign(state, saved);
+      else {
+        const old = JSON.parse(localStorage.getItem("workout-tracker-v1"));
+        if (old) {
+          (old.done || []).forEach((d, i) => { if (state.days[i]) state.days[i].done = !!d; });
+          if (old.rname) state.rewards.unshift({ id: uid(), name: old.rname, url: old.rurl || "", tier: "B", claimed: false });
+        }
+      }
+    } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+    const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const fmt = iso => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
+    const fmtY = iso => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
+    if (!Array.isArray(state.history)) state.history = [];
+    if (!state.weekStart) { state.weekStart = today(); save(); }
+
+    const doneCount = () => state.days.filter(d => d.done).length;
+    const DEF_GOALS = { C: 3, B: 5, A: 7, S: 4 };
+    const fixGoals = () => {
+      const g = state.goals && typeof state.goals === "object" ? state.goals : {};
+      state.goals = Object.fromEntries(Object.keys(DEF_GOALS).map(k => [k, Number.isInteger(+g[k]) && +g[k] > 0 ? +g[k] : DEF_GOALS[k]]));
+    };
+    fixGoals();
+    const G = () => state.goals;
+    const needText = id => {
+      const n = G()[id];
+      if (id === "S") return `${n} A-tier week${n === 1 ? "" : "s"}`;
+      return n === 7 ? "7 workouts in a week" : `${n}+ workout${n === 1 ? "" : "s"} in a week`;
+    };
+    const unlocked = id => id === "S" ? state.perfect >= G().S : doneCount() >= G()[id];
+    const tierProgress = id => {
+      if (id === "S") return `${Math.min(state.perfect, G().S)}/${G().S} weeks`;
+      const need = G()[id];
+      return `${Math.min(doneCount(), need)}/${need}`;
+    };
+    const tierOf = n => n >= G().A ? "A" : n >= G().B ? "B" : n >= G().C ? "C" : "";
+
+    /* ---------- Router ---------- */
+    function route() {
+      const h = location.hash.replace("#", "");
+      const page = ["plans", "rewards", "history", "how", "profile"].includes(h) ? h : "home";
+      document.querySelectorAll("[data-page]").forEach(m => { m.hidden = m.dataset.page !== page; });
+      document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
+      if (page === "plans") renderPlans();
+      if (page === "rewards") renderRewards();
+      if (page === "home") renderHome();
+      if (page === "history") renderHistory();
+      if (page === "profile") renderProfile();
+      if (page !== "home") $("toast").hidden = true;
+      if (h !== "solution-anchor") window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", route);
+    $("toSolution").addEventListener("click", e => {
+      e.preventDefault();
+      $("solution-anchor").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+
+    /* ---------- Home ---------- */
+    const CIRC = 2 * Math.PI * 50;
+    $("arc").style.strokeDasharray = CIRC;
+    function renderHome() {
+      $("homeDays").innerHTML = state.days.map((d, i) => `
+        <li class="day ${d.done ? "done" : ""}">
+          <input type="checkbox" id="hchk-${i}" data-i="${i}" ${d.done ? "checked" : ""} aria-label="${DAYS[i]} done">
+          <label class="tick" for="hchk-${i}"><span>${DAYS[i].slice(0, 3)}</span><svg><use href="#i-check"/></svg></label>
+          <div class="info"><b>${DAYS[i]}</b><small>${esc(d.focus)} · ${d.ex.length} exercise${d.ex.length === 1 ? "" : "s"}</small></div>
+          <a href="#plans" data-open="${i}">View</a>
+        </li>`).join("");
+      const n = doneCount();
+      $("count").textContent = `${n}/7`;
+      $("arc").style.strokeDashoffset = CIRC * (1 - n / 7);
+      $("tierline").innerHTML = TIERS.slice().reverse().map(t => {
+        const ok = unlocked(t.id);
+        return `<div class="tl ${ok ? "" : "locked"}"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div>
+          <span>${needText(t.id)}</span><em>${ok ? "Unlocked" : tierProgress(t.id)}</em></div>`;
+      }).join("");
+    }
+    $("homeDays").addEventListener("change", e => {
+      const i = +e.target.dataset.i;
+      if (Number.isInteger(i)) { state.days[i].done = e.target.checked; save(); renderHome(); }
+    });
+    $("homeDays").addEventListener("click", e => {
+      const a = e.target.closest("[data-open]");
+      if (a) { state.sel = +a.dataset.open; save(); }
+    });
+    let undoSnap = null, toastTimer = 0;
+    $("newWeek").addEventListener("click", () => {
+      undoSnap = JSON.stringify(state);
+      const n = doneCount();
+      const tiers = TIERS.filter(t => t.id !== "S" && unlocked(t.id)).map(t => t.id);
+      state.history.push({
+        id: uid(), start: state.weekStart || today(), end: today(), count: n, perfect: n >= G().A, tiers,
+        days: state.days.map(d => ({ focus: d.focus, done: d.done, notes: d.notes || "", ex: d.ex.filter(e => e.n.trim()).map(e => ({ ...e })) })),
+        unit: state.unit
+      });
+      if (n >= G().A) state.perfect++;
+      state.days.forEach(d => { d.done = false; });
+      state.weekStart = today();
+      save(); renderHome();
+      const t = $("toast");
+      t.innerHTML = `Week saved. <a href="#history">View</a> <a href="#" id="undoWeek">Undo</a>`;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 7000);
+    });
+    $("toast").addEventListener("click", e => {
+      if (e.target.id === "undoWeek") {
+        e.preventDefault();
+        if (undoSnap) { state = JSON.parse(undoSnap); undoSnap = null; save(); route(); }
+      }
+      $("toast").hidden = true;
+    });
+
+    /* ---------- History ---------- */
+    function renderHistory() {
+      const H = state.history;
+      const total = H.reduce((a, w) => a + w.count, 0);
+      $("hWeeks").textContent = H.length;
+      $("hTotal").textContent = total;
+      $("hAvg").textContent = H.length ? (total / H.length).toFixed(1) : "0";
+      let streak = 0;
+      for (let i = H.length - 1; i >= 0 && H[i].count >= 3; i--) streak++;
+      $("hStreak").textContent = streak;
+      const best = H.reduce((a, w) => Math.max(a, w.count), 0);
+      $("hBest").textContent = H.length ? `Best week: ${best} of 7` : "";
+
+      const cols = H.slice(-12).map(w => ({ n: w.count, label: fmt(w.start), now: false }));
+      cols.push({ n: doneCount(), label: "Now", now: true });
+      ["C", "B", "A"].forEach(k => { $("lg" + k).textContent = G()[k]; });
+      $("bars").innerHTML = cols.map(c => `<div class="bar ${c.now ? "now" : "t-" + tierOf(c.n)}" title="${esc(c.label)}: ${c.n} workouts">
+        <b>${c.n}</b><i style="height:${Math.max(2, c.n / 7 * 100 * 0.82)}%"></i></div>`).join("");
+      $("blabels").innerHTML = cols.map(c => `<span>${esc(c.label)}</span>`).join("");
+
+      // exercise list from history + current plan
+      const names = new Map();
+      [...H.flatMap(w => w.days.flatMap(d => d.ex)), ...state.days.flatMap(d => d.ex)].forEach(e => {
+        const k = e.n.trim(); if (k && !names.has(k.toLowerCase())) names.set(k.toLowerCase(), k);
+      });
+      const sel = $("hEx"), prev = sel.value;
+      sel.innerHTML = [...names.values()].sort().map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+      if (prev && names.has(prev.toLowerCase())) sel.value = names.get(prev.toLowerCase());
+      renderExProgress();
+
+      renderBackup();
+      $("weeks").innerHTML = H.length ? H.slice().reverse().map(w => `
+        <details class="wk" data-w="${esc(w.id)}">
+          <summary>
+            <div class="when">${esc(fmtY(w.start))}${w.end && w.end !== w.start ? " – " + esc(fmtY(w.end)) : ""}<small>${w.count === 7 ? "Perfect week" : w.perfect ? "A-tier week" : (w.tiers || []).includes("B") ? "Great week" : (w.tiers || []).includes("C") ? "Good week" : "Keep going"}</small></div>
+            <div class="badges">${TIERS.filter(t => (w.tiers || []).includes(t.id)).map(t => `<div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div>`).join("")}</div>
+            <div class="cnt">${w.count}/7</div>
+            <svg class="chev"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="body">
+            <div class="wkdays">${w.days.map((d, i) => `
+              <div class="wd ${d.done ? "" : "off"}">
+                <h4>${DAYS[i]} <em>${d.done ? "Done" : "Skipped"}</em></h4>
+                <div class="note" style="margin-bottom:6px">${esc(d.focus)}</div>
+                ${d.ex.length ? `<ul>${d.ex.map(e => `<li>${esc(e.n)} <span>${[e.w ? esc(e.w) + " " + esc(w.unit || "lb") : "", e.s || e.r ? `${esc(e.s || "–")} × ${esc(e.r || "–")}` : ""].filter(Boolean).join(" · ")}</span></li>`).join("")}</ul>` : ""}
+                ${d.notes ? `<p>${esc(d.notes)}</p>` : ""}
+              </div>`).join("")}</div>
+            <button class="btn" type="button" data-delweek style="margin-top:14px">Delete this week</button>
+          </div>
+        </details>`).join("")
+        : `<div class="empty">No weeks saved yet. When you press <b>Start a new week</b> on the Home page, the week you just finished is saved here.</div>`;
+    }
+    function renderExProgress() {
+      const name = $("hEx").value;
+      if (!name) { $("hExOut").innerHTML = `<p class="note" style="margin-top:12px">Add exercises on My plans to track them here.</p>`; return; }
+      const key = name.toLowerCase();
+      const rows = [];
+      state.history.forEach(w => w.days.forEach(d => d.ex.forEach(e => {
+        if (e.n.trim().toLowerCase() === key && d.done) rows.push({ when: fmt(w.start), w: e.w, s: e.s, r: e.r, u: w.unit || "lb" });
+      })));
+      state.days.forEach(d => d.ex.forEach(e => {
+        if (e.n.trim().toLowerCase() === key) rows.push({ when: "Now", w: e.w, s: e.s, r: e.r, u: state.unit });
+      }));
+      const nums = rows.map(r => parseFloat(r.w)).filter(n => !isNaN(n));
+      let big = "";
+      if (nums.length) {
+        const diff = nums[nums.length - 1] - nums[0];
+        big = `<div class="big">${nums[nums.length - 1]} ${esc(rows[rows.length - 1].u)}${nums.length > 1 ? `<small>${diff >= 0 ? "+" : ""}${+diff.toFixed(1)} since first log</small>` : ""}</div><p class="note">Latest weight</p>`;
+      }
+      $("hExOut").innerHTML = big + (rows.length ? `<div class="scroll"><table><thead><tr><th>Week</th><th class="n">Weight</th><th class="n">Sets</th><th class="n">Reps</th></tr></thead><tbody>
+        ${rows.slice(-8).reverse().map(r => `<tr><td>${esc(r.when)}</td><td class="n">${r.w ? esc(r.w) + " " + esc(r.u) : "–"}</td><td class="n">${esc(r.s) || "–"}</td><td class="n">${esc(r.r) || "–"}</td></tr>`).join("")}
+        </tbody></table></div>` : `<p class="note" style="margin-top:12px">No logs yet for this exercise.</p>`);
+    }
+    $("hEx").addEventListener("change", renderExProgress);
+    $("weeks").addEventListener("click", e => {
+      if (!e.target.closest("[data-delweek]")) return;
+      const id = e.target.closest("[data-w]").dataset.w;
+      const w = state.history.find(x => x.id === id);
+      if (w && w.perfect) state.perfect = Math.max(0, state.perfect - 1);
+      state.history = state.history.filter(x => x.id !== id);
+      save(); renderHistory();
+    });
+
+    /* ---------- Plans ---------- */
+    $("focus").innerHTML = TYPES.map(t => `<option>${esc(t)}</option>`).join("");
+    function renderTabs() {
+      $("tabs").innerHTML = state.days.map((d, i) => `
+        <button type="button" role="tab" data-tab="${i}" aria-selected="${i === state.sel}" class="${i === state.sel ? "on" : ""} ${d.done ? "isdone" : ""}">
+          <b>${DAYS[i].slice(0, 3)}</b><small>${esc(d.focus)}</small><span class="dot"></span>
+        </button>`).join("");
+    }
+    function renderPlans() {
+      const d = state.days[state.sel];
+      renderTabs();
+      $("dayName").value = DAYS[state.sel];
+      if (!TYPES.includes(d.focus)) d.focus = TYPES[0];
+      $("focus").value = d.focus;
+      $("doneBtn").classList.toggle("on", d.done);
+      $("doneBtn").querySelector("span").textContent = d.done ? "Done" : "Mark done";
+      $("dayNotes").value = d.notes || "";
+      $("ideaFor").textContent = d.focus.toLowerCase();
+      $("ideas").innerHTML = (IDEAS[d.focus] || []).map(n => `<button class="chip" type="button" data-idea="${esc(n)}">+ ${esc(n)}</button>`).join("");
+      document.querySelectorAll("[data-unit]").forEach(b => b.classList.toggle("on", b.dataset.unit === state.unit));
+      renderEx();
+    }
+    function readyHint(e) {
+      const key = e.n.trim().toLowerCase(), cur = parseFloat(e.w);
+      if (!key || isNaN(cur) || cur <= 0) return null;
+      const logs = [];
+      state.history.forEach(w => {
+        if ((w.unit || "lb") !== state.unit) return;
+        w.days.forEach(d => { if (d.done) d.ex.forEach(x => { if (x.n.trim().toLowerCase() === key) logs.push(x); }); });
+      });
+      const last = logs.slice(-2);
+      if (last.length < 2) return null;
+      const hit = last.every(x => parseFloat(x.w) === cur && String(x.s).trim() && String(x.r).trim());
+      if (!hit) return null;
+      const step = state.unit === "kg" ? (cur < 25 ? 2.5 : 5) : (cur < 50 ? 5 : 10);
+      return { next: +(cur + step).toFixed(1), sets: last[1].s, reps: last[1].r };
+    }
+    function renderEx() {
+      const d = state.days[state.sel];
+      $("exList").innerHTML = d.ex.length ? d.ex.map((e, j) => `
+        <div class="ex" data-j="${j}">
+          <div class="name"><span class="lbl">Exercise</span><input data-k="n" value="${esc(e.n)}" placeholder="Exercise name" aria-label="Exercise ${j + 1} name"></div>
+          <div><span class="lbl">Weight</span><div class="wt"><input data-k="w" inputmode="decimal" value="${esc(e.w)}" placeholder="—" aria-label="Weight"><span>${state.unit}</span></div></div>
+          <div><span class="lbl">Sets</span><input data-k="s" inputmode="numeric" value="${esc(e.s)}" placeholder="—" aria-label="Sets"></div>
+          <div><span class="lbl">Reps</span><input data-k="r" value="${esc(e.r)}" placeholder="—" aria-label="Reps"></div>
+          <button class="x" type="button" data-del="${j}" aria-label="Remove exercise"><svg><use href="#i-x"/></svg></button>
+          ${(h => h ? `<div class="hint"><svg><use href="#i-up"/></svg><span><b>Ready to go up!</b> You did ${esc(h.sets)} × ${esc(h.reps)} at ${esc(e.w)} ${state.unit} two weeks in a row. Try ${h.next} ${state.unit}.</span><button class="btn" type="button" data-up="${j}" data-next="${h.next}">Use ${h.next} ${state.unit}</button></div>` : "")(readyHint(e))}
+        </div>`).join("") : `<div class="empty">No exercises yet. Add one below or tap an idea.</div>`;
+    }
+    $("tabs").addEventListener("click", e => {
+      const b = e.target.closest("[data-tab]");
+      if (b) { state.sel = +b.dataset.tab; save(); renderPlans(); }
+    });
+    $("focus").addEventListener("change", e => { state.days[state.sel].focus = e.target.value; save(); renderPlans(); });
+    $("doneBtn").addEventListener("click", () => { const d = state.days[state.sel]; d.done = !d.done; save(); renderPlans(); });
+    $("dayNotes").addEventListener("input", e => { state.days[state.sel].notes = e.target.value; save(); });
+    $("exList").addEventListener("input", e => {
+      const row = e.target.closest("[data-j]"), k = e.target.dataset.k;
+      if (row && k) { state.days[state.sel].ex[+row.dataset.j][k] = e.target.value; save(); }
+    });
+    $("exList").addEventListener("click", e => {
+      const up = e.target.closest("[data-up]");
+      if (up) { state.days[state.sel].ex[+up.dataset.up].w = up.dataset.next; save(); renderEx(); return; }
+      const b = e.target.closest("[data-del]");
+      if (b) { state.days[state.sel].ex.splice(+b.dataset.del, 1); save(); renderEx(); }
+    });
+    $("addEx").addEventListener("click", () => {
+      state.days[state.sel].ex.push(ex("", "")); save(); renderEx();
+      const inputs = $("exList").querySelectorAll('[data-k="n"]');
+      inputs[inputs.length - 1].focus();
+    });
+    $("ideas").addEventListener("click", e => {
+      const b = e.target.closest("[data-idea]");
+      if (b) { state.days[state.sel].ex.push(ex(b.dataset.idea, "")); save(); renderEx(); }
+    });
+    document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { state.unit = b.dataset.unit; save(); renderPlans(); }));
+    $("tabs").addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      state.sel = (state.sel + (e.key === "ArrowRight" ? 1 : 6)) % 7; save(); renderPlans();
+      const b = $("tabs").querySelector(`[data-tab="${state.sel}"]`); b.focus(); b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+
+    /* ---------- Rewards ---------- */
+    function renderTierOptions() {
+      const v = $("rTier").value || "C";
+      $("rTier").innerHTML = TIERS.map(t => `<option value="${t.id}">${t.id} tier · ${needText(t.id)}</option>`).join("");
+      $("rTier").value = v;
+    }
+    function renderGoals() {
+      $("goals").innerHTML = TIERS.slice().reverse().map(t => `
+        <label class="goal"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div>
+          <span>${t.id === "S" ? "A-tier weeks" : "Workouts"}<small>${t.id === "S" ? "in total" : "per week, out of 7"}</small></span>
+          <input type="number" inputmode="numeric" min="1" max="${t.id === "S" ? 52 : 7}" data-goal="${t.id}" value="${G()[t.id]}" aria-label="${t.id} tier goal"></label>`).join("");
+    }
+    $("goals").addEventListener("change", e => {
+      const k = e.target.dataset.goal;
+      if (!k) return;
+      const max = k === "S" ? 52 : 7;
+      let v = Math.round(+e.target.value);
+      if (!(v >= 1)) v = 1;
+      if (v > max) v = max;
+      const next = { ...G(), [k]: v };
+      if (!(next.C < next.B && next.B < next.A)) {
+        $("goalErr").textContent = "Each tier needs more workouts than the one below it: C, then B, then A.";
+        e.target.value = G()[k];
+        return;
+      }
+      $("goalErr").textContent = "";
+      state.goals = next; save(); renderGoals(); renderTierOptions(); renderRewards();
+    });
+    $("goalReset").addEventListener("click", () => {
+      state.goals = { ...DEF_GOALS }; $("goalErr").textContent = ""; save(); renderGoals(); renderTierOptions(); renderRewards();
+    });
+    /* ---------- Profile + reward ideas ---------- */
+    const STORES = {
+      amazon: { name: "Amazon", url: q => "https://www.amazon.com/s?k=" + q },
+      target: { name: "Target", url: q => "https://www.target.com/s?searchTerm=" + q },
+      nike: { name: "Nike", url: q => "https://www.nike.com/w?q=" + q },
+      lulu: { name: "lululemon", url: q => "https://shop.lululemon.com/search?Ntt=" + q },
+      gymshark: { name: "Gymshark", url: q => "https://www.gymshark.com/search?q=" + q },
+      dicks: { name: "Dick's", url: q => "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=" + q },
+      ulta: { name: "Ulta", url: q => "https://www.ulta.com/search?search=" + q },
+      google: { name: "Google", url: q => "https://www.google.com/search?q=" + q }
+    };
+    const INTERESTS = ["Running", "Lifting", "Pilates and yoga", "Gym outfits", "Self-care", "Recovery", "Tech", "Accessories"];
+    // size: which profile size to add to the search; fit: add women's/men's; at: stores that make sense
+    const CATALOG = [
+      { n: "Running socks", t: "C", i: "Running", q: "running socks", size: "shoe", at: ["amazon", "nike", "target"] },
+      { n: "Running shorts", t: "B", i: "Running", q: "running shorts", size: "bottom", fit: 1, at: ["nike", "lulu", "target", "gymshark"] },
+      { n: "Running shoes", t: "A", i: "Running", q: "running shoes", size: "shoe", fit: 1, at: ["nike", "dicks", "amazon"] },
+      { n: "GPS running watch", t: "S", i: "Running", q: "gps running watch", at: ["amazon", "target", "dicks"] },
+      { n: "Lifting straps", t: "C", i: "Lifting", q: "lifting straps", at: ["amazon", "gymshark"] },
+      { n: "Weightlifting belt", t: "B", i: "Lifting", q: "weightlifting belt", at: ["amazon", "gymshark", "dicks"] },
+      { n: "Lifting shoes", t: "A", i: "Lifting", q: "weightlifting shoes", size: "shoe", fit: 1, at: ["nike", "dicks", "amazon"] },
+      { n: "Adjustable dumbbells", t: "S", i: "Lifting", q: "adjustable dumbbells", at: ["amazon", "dicks", "target"] },
+      { n: "Grip socks", t: "C", i: "Pilates and yoga", q: "pilates grip socks", size: "shoe", at: ["amazon", "target"] },
+      { n: "Yoga mat", t: "B", i: "Pilates and yoga", q: "yoga mat", at: ["lulu", "target", "amazon"] },
+      { n: "Pilates class pack", t: "A", i: "Pilates and yoga", q: "pilates class pack near me", at: ["google"] },
+      { n: "At-home Pilates reformer", t: "S", i: "Pilates and yoga", q: "home pilates reformer", at: ["amazon", "target"] },
+      { n: "Sweatbands and hair ties", t: "C", i: "Gym outfits", q: "sweatband headband set", at: ["amazon", "target", "nike"] },
+      { n: "Training shorts or leggings", t: "B", i: "Gym outfits", q: "training shorts", size: "bottom", fit: 1, at: ["lulu", "gymshark", "nike", "target"] },
+      { n: "Training tee", t: "B", i: "Gym outfits", q: "dri fit training t shirt", size: "top", fit: 1, at: ["nike", "lulu", "gymshark", "target"] },
+      { n: "Sports bra", t: "B", i: "Gym outfits", q: "sports bra", size: "bra", fit: 1, at: ["lulu", "nike", "gymshark", "target"] },
+      { n: "Matching workout set", t: "A", i: "Gym outfits", q: "matching workout set", size: "top", fit: 1, at: ["gymshark", "lulu", "amazon"] },
+      { n: "Zip-up training jacket", t: "A", i: "Gym outfits", q: "zip up training jacket", size: "top", fit: 1, at: ["lulu", "nike", "gymshark"] },
+      { n: "Sheet mask set", t: "C", i: "Self-care", q: "sheet mask set", at: ["ulta", "target", "amazon"] },
+      { n: "Skincare treat", t: "C", i: "Self-care", q: "skincare set", at: ["ulta", "target", "amazon"] },
+      { n: "Body care gift set", t: "B", i: "Self-care", q: "body care gift set", at: ["ulta", "target"] },
+      { n: "Massage or facial", t: "A", i: "Self-care", q: "massage spa near me", at: ["google"] },
+      { n: "Full spa day", t: "S", i: "Self-care", q: "spa day near me", at: ["google"] },
+      { n: "Foam roller", t: "C", i: "Recovery", q: "foam roller", at: ["amazon", "target", "dicks"] },
+      { n: "Compression socks", t: "B", i: "Recovery", q: "compression socks", size: "shoe", at: ["amazon", "nike", "target"] },
+      { n: "Massage gun", t: "A", i: "Recovery", q: "massage gun", at: ["amazon", "target", "dicks"] },
+      { n: "Compression recovery boots", t: "S", i: "Recovery", q: "compression recovery boots", at: ["amazon", "dicks"] },
+      { n: "Phone armband", t: "C", i: "Tech", q: "running phone armband", at: ["amazon", "target"] },
+      { n: "Smart water bottle", t: "B", i: "Tech", q: "smart water bottle", at: ["amazon", "target"] },
+      { n: "Wireless sport earbuds", t: "A", i: "Tech", q: "wireless sport earbuds", at: ["amazon", "target"] },
+      { n: "Smartwatch", t: "S", i: "Tech", q: "fitness smartwatch", at: ["amazon", "target"] },
+      { n: "Insulated water bottle", t: "C", i: "Accessories", q: "insulated water bottle", at: ["target", "amazon", "dicks"] },
+      { n: "Gym bag", t: "B", i: "Accessories", q: "gym bag", fit: 1, at: ["lulu", "nike", "target", "amazon"] },
+      { n: "Belt bag", t: "B", i: "Accessories", q: "belt bag", at: ["lulu", "target", "amazon"] },
+      { n: "Premium gym bag", t: "S", i: "Accessories", q: "premium gym duffel bag", at: ["google", "amazon"] }
+    ];
+    const SIZES = ["", "XXS", "XS", "S", "M", "L", "XL", "XXL", "1X", "2X", "3X"];
+    const SHOES = [""].concat(Array.from({ length: 19 }, (_, k) => String(4 + k * 0.5)));
+    const fillSel = (el, list, word) => { el.innerHTML = list.map(v => `<option value="${v}">${v || "Pick " + word}</option>`).join(""); };
+    fillSel($("pTop"), SIZES, "size"); fillSel($("pBottom"), SIZES, "size"); fillSel($("pShoe"), SHOES, "size");
+    let ideaTier = "all";
+    function P() {
+      const d = { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] };
+      if (!state.profile || typeof state.profile !== "object") state.profile = d;
+      for (const k in d) if (state.profile[k] === undefined) state.profile[k] = d[k];
+      return state.profile;
+    }
+    function ideaQuery(it) {
+      const p = P();
+      const sz = it.size && p[it.size] ? (it.size === "shoe" ? ` size ${p.shoe}` : ` size ${p[it.size]}`) : "";
+      return `${it.fit && p.fit ? p.fit + " " : ""}${it.q}${sz}`.trim();
+    }
+    function ideaLinks(it) {
+      const p = P(), q = encodeURIComponent(ideaQuery(it)).replace(/%20/g, "+");
+      let keys = it.at.slice();
+      if (p.stores.length && !it.at.includes("google")) {
+        const fav = p.stores.filter(k => it.at.includes(k));
+        const extra = p.stores.filter(k => !it.at.includes(k) && k !== "ulta" && k !== "google");
+        keys = fav.length ? fav.concat(it.at.filter(k => !fav.includes(k))) : it.at.concat(extra.slice(0, 1));
+      }
+      return keys.slice(0, 3).map(k => ({ name: STORES[k].name, url: STORES[k].url(q) }));
+    }
+    function renderProfile() {
+      const p = P();
+      $("pFit").value = p.fit; $("pTop").value = p.top; $("pBottom").value = p.bottom; $("pBra").value = p.bra; $("pShoe").value = p.shoe;
+      $("pInt").innerHTML = INTERESTS.map(i => `<button type="button" data-int="${esc(i)}" aria-pressed="${p.interests.includes(i)}">${esc(i)}</button>`).join("");
+      $("pStores").innerHTML = Object.entries(STORES).filter(([k]) => k !== "google").map(([k, v]) => `<button type="button" data-store="${k}" aria-pressed="${p.stores.includes(k)}">${esc(v.name)}</button>`).join("");
+      renderIdeas();
+    }
+    function renderIdeas() {
+      const p = P();
+      $("ideaTier").innerHTML = ["all", "C", "B", "A", "S"].map(t => `<button type="button" data-it="${t}" aria-pressed="${ideaTier === t}">${t === "all" ? "All tiers" : t + " tier"}</button>`).join("");
+      let list = CATALOG.filter(it => (!p.interests.length || p.interests.includes(it.i)) && !(it.size === "bra" && !p.bra));
+      if (ideaTier !== "all") list = list.filter(it => it.t === ideaTier);
+      const order = { C: 0, B: 1, A: 2, S: 3 };
+      list.sort((a, b) => order[a.t] - order[b.t]);
+      $("ideaTitle").textContent = p.interests.length ? "Picked for you" : "Popular ideas";
+      const bits = [["Tops", p.top], ["Bottoms", p.bottom], ["Sports bra", p.bra], ["Shoes", p.shoe]].filter(x => x[1]).map(x => `<em style="font-style:normal;white-space:nowrap"><span>${x[0]}</span> <b>${esc(x[1])}</b></em>`);
+      $("psum").innerHTML = (bits.length || p.interests.length)
+        ? `${bits.join(" · ")}${p.interests.length ? `${bits.length ? " · " : ""}<span>Into</span> <b>${esc(p.interests.join(", "))}</b>` : ""}<a href="#profile">Edit my profile →</a>`
+        : `<span>Add your sizes and interests to get ideas that fit you.</span><a href="#profile">Set up my profile →</a>`;
+      const have = new Set(state.rewards.map(r => r.name.toLowerCase()));
+      $("igrid").innerHTML = list.length ? list.map(it => {
+        const t = TIERS.find(x => x.id === it.t);
+        const sizeNote = it.size ? (p[it.size] ? `Size ${esc(p[it.size])}` : `Add your ${it.size === "shoe" ? "shoe" : it.size === "bra" ? "sports bra" : it.size === "top" ? "top" : "bottoms"} size for a better match`) : "One size";
+        return `<div class="idea">
+          <div class="top"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div><h4>${esc(it.n)}</h4></div>
+          <div class="meta">${esc(it.i)} · ${sizeNote}</div>
+          <div class="shops">${ideaLinks(it).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">Shop ${esc(l.name)}</a>`).join("")}</div>
+          ${have.has(it.n.toLowerCase()) ? `<button class="btn" type="button" disabled>Added to ${t.id} tier</button>` : `<button class="btn" type="button" data-addidea="${esc(it.n)}"><svg><use href="#i-plus"/></svg>Add to ${t.id} tier</button>`}
+        </div>`;
+      }).join("") : `<div class="empty">No ideas for this tier yet. Try another tier or pick more interests.</div>`;
+    }
+    ["pFit", "pTop", "pBottom", "pShoe"].forEach(id => $(id).addEventListener("change", e => {
+      P()[{ pFit: "fit", pTop: "top", pBottom: "bottom", pShoe: "shoe" }[id]] = e.target.value; save(); renderIdeas();
+    }));
+    $("pBra").addEventListener("input", e => { P().bra = e.target.value.trim(); save(); renderIdeas(); });
+    $("pInt").addEventListener("click", e => {
+      const b = e.target.closest("[data-int]"); if (!b) return;
+      const p = P(), v = b.dataset.int;
+      p.interests = p.interests.includes(v) ? p.interests.filter(x => x !== v) : p.interests.concat(v);
+      save(); renderProfile();
+    });
+    $("pStores").addEventListener("click", e => {
+      const b = e.target.closest("[data-store]"); if (!b) return;
+      const p = P(), v = b.dataset.store;
+      p.stores = p.stores.includes(v) ? p.stores.filter(x => x !== v) : p.stores.concat(v);
+      save(); renderProfile();
+    });
+    $("ideaTier").addEventListener("click", e => {
+      const b = e.target.closest("[data-it]"); if (b) { ideaTier = b.dataset.it; renderIdeas(); }
+    });
+    $("igrid").addEventListener("click", e => {
+      const b = e.target.closest("[data-addidea]"); if (!b) return;
+      const it = CATALOG.find(x => x.n === b.dataset.addidea); if (!it) return;
+      state.rewards.push({ id: uid(), name: it.n, url: ideaLinks(it)[0].url, tier: it.t, claimed: false });
+      save(); renderRewards();
+    });
+
+    function renderRewards() {
+      if (!$("goals").contains(document.activeElement)) renderGoals();
+      renderTierOptions();
+      $("sWeek").textContent = doneCount();
+      $("sPerfect").textContent = state.perfect;
+      $("sClaimed").textContent = state.rewards.filter(r => r.claimed).length;
+      renderIdeas();
+      $("tiers").innerHTML = TIERS.map(t => {
+        const ok = unlocked(t.id);
+        const items = state.rewards.filter(r => r.tier === t.id);
+        return `<div class="tier" style="--tc:${t.c};--tt:${t.t}">
+          <div class="side"><div class="badge">${t.id}</div><small>${needText(t.id)}</small><span class="st">${ok ? "Unlocked" : tierProgress(t.id)}</span></div>
+          <div class="items">${items.length ? items.map(r => {
+            const link = ok && /^https?:\/\//i.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name);
+            return `<div class="rw ${ok ? "open" : ""} ${r.claimed ? "claimed" : ""}" data-id="${esc(r.id)}">
+              <div class="top"><div class="rn">${link}</div><button class="x" type="button" data-rdel aria-label="Remove ${esc(r.name)}"><svg><use href="#i-x"/></svg></button></div>
+              ${ok ? "" : `<div class="lock"><svg><use href="#i-lock"/></svg>Locked</div>`}
+              <div class="bot">
+                <select data-move aria-label="Move to tier">${TIERS.map(o => `<option value="${o.id}" ${o.id === r.tier ? "selected" : ""}>${o.id} tier</option>`).join("")}</select>
+                ${ok ? `<label><input type="checkbox" data-claim ${r.claimed ? "checked" : ""}>Claimed</label>` : ""}
+              </div>
+            </div>`;
+          }).join("") : `<div class="empty">No rewards in this tier yet</div>`}</div>
+        </div>`;
+      }).join("");
+    }
+    $("rform").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("rName").value.trim();
+      if (!name) return;
+      state.rewards.push({ id: uid(), name, url: $("rUrl").value.trim(), tier: $("rTier").value, claimed: false });
+      $("rName").value = ""; $("rUrl").value = "";
+      save(); renderRewards();
+    });
+    const findR = el => state.rewards.find(r => r.id === el.closest("[data-id]")?.dataset.id);
+    $("tiers").addEventListener("click", e => {
+      if (!e.target.closest("[data-rdel]")) return;
+      const r = findR(e.target);
+      state.rewards = state.rewards.filter(x => x !== r); save(); renderRewards();
+    });
+    $("tiers").addEventListener("change", e => {
+      const r = findR(e.target);
+      if (!r) return;
+      if (e.target.matches("[data-move]")) r.tier = e.target.value;
+      if (e.target.matches("[data-claim]")) r.claimed = e.target.checked;
+      save(); renderRewards();
+    });
+
+    /* ---------- Backup ---------- */
+    function renderBackup() {
+      $("bkOut").value = JSON.stringify({ app: "workout-tracker", version: 2, saved: today(), data: state });
+      $("lastBk").textContent = "Last backup: " + (state.lastBackup ? fmtY(state.lastBackup) : "never");
+    }
+    $("bkCopy").addEventListener("click", async () => {
+      renderBackup();
+      const box = $("bkOut");
+      let ok = false;
+      try { await navigator.clipboard.writeText(box.value); ok = true; } catch (e) {}
+      if (!ok) { box.focus(); box.select(); }
+      state.lastBackup = today(); save(); renderBackup();
+      $("bkMsg").textContent = ok ? "Copied. Paste it somewhere safe." : "Selected. Press Ctrl+C (or Cmd+C) to copy.";
+    });
+    let restoreArmed = false;
+    $("bkIn").addEventListener("input", () => { restoreArmed = false; $("bkRestore").textContent = "Restore"; $("rsMsg").textContent = ""; });
+    $("bkRestore").addEventListener("click", () => {
+      let data;
+      try {
+        const parsed = JSON.parse($("bkIn").value.trim());
+        data = parsed && parsed.data ? parsed.data : parsed;
+        if (!data || !Array.isArray(data.days) || data.days.length !== 7 || !Array.isArray(data.rewards)) throw 0;
+      } catch (e) {
+        $("rsMsg").textContent = "That doesn't look like a Workout Tracker backup.";
+        return;
+      }
+      if (!restoreArmed) {
+        restoreArmed = true;
+        $("bkRestore").textContent = "Tap again to replace my data";
+        $("rsMsg").textContent = "";
+        return;
+      }
+      state = Object.assign(fresh(), data);
+      if (!Array.isArray(state.history)) state.history = [];
+      fixGoals();
+      save();
+      restoreArmed = false; $("bkRestore").textContent = "Restore"; $("bkIn").value = "";
+      renderHistory();
+      $("rsMsg").textContent = "Restored.";
+    });
+
+    $("year").textContent = new Date().getFullYear();
+    route();
+  }
   </script>
 </body>
 </html>
