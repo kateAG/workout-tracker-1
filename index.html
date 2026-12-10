@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Optional personal record tracking with PR rewards can be switched on or off. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap">
   <style>
@@ -332,6 +332,55 @@
     .idea .btn { min-height: 40px; font-size: 14px; margin-top: 4px }
     .idea .btn[disabled] { opacity: .6; cursor: default; border-color: var(--line); color: var(--muted) }
 
+    /* Switches + PRs */
+    .sw { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line) }
+    .sw:first-of-type { border-top: 0 }
+    .sw b { font-weight: 600; display: block }
+    .sw small { color: var(--muted); font-size: 13px }
+    .switch { flex: none; position: relative; width: 56px; height: 32px; border-radius: 99px; border: 0; background: var(--line); cursor: pointer; transition: background .2s }
+    .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .2); transition: transform .2s }
+    .switch[aria-checked=true] { background: var(--rose) }
+    .switch[aria-checked=true]::after { transform: translateX(24px) }
+    .switch:disabled { opacity: .45; cursor: default }
+    .prgrid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start }
+    .prform { display: grid; gap: 12px }
+    .prform .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px }
+    .prcount { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: var(--gold-soft); margin-bottom: 16px }
+    .prcount b { font: 700 36px/1 Quicksand, sans-serif }
+    .prcount svg { width: 30px; height: 30px; color: var(--gold); flex: none }
+    .exs { display: grid; gap: 12px }
+    .exc { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px }
+    .exc .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap }
+    .exc h4 { margin: 0; font: 700 18px Quicksand, sans-serif }
+    .exc .best { font: 700 22px Quicksand, sans-serif; color: var(--rose) }
+    .exc ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px }
+    .exc li { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 6px 8px; border-radius: 10px; background: var(--soft) }
+    .exc li span { flex: 1; min-width: 0 }
+    .exc li em { font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--gold); color: #3e3105; flex: none }
+    .exc li .x { width: 36px; height: 36px }
+    .prr { display: grid; gap: 10px; margin-top: 12px }
+    .prr .rw { width: 100% }
+    .offmsg { text-align: center; padding: clamp(28px, 5vw, 56px) 20px }
+    .offmsg h3 { font-size: 24px; margin-bottom: 8px }
+    .offmsg p { margin: 0 auto 18px; color: var(--muted) }
+    .homepr { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--gold-soft); margin-bottom: 12px; font-size: 15px }
+    .homepr a { color: var(--rose); font-weight: 600; text-decoration: none }
+    @media (max-width: 900px) { .prgrid { grid-template-columns: minmax(0, 1fr) } }
+    @media (max-width: 640px) { #prrForm { grid-template-columns: minmax(0, 1fr) !important } }
+    @media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none } }
+
+    .tks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+    .tk { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: grid; gap: 10px; align-content: start }
+    .tk .bub { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 4px }
+    .tk:nth-child(2) .bub { background: var(--gold-soft); color: #8a6a12 }
+    .tk:nth-child(3) .bub { background: light-dark(#dceef4, #1f3340); color: light-dark(#2f6f86, #a9d3e4) }
+    .tk .bub svg { width: 26px; height: 26px }
+    .tk h3 { font-size: 22px }
+    .tk p { color: var(--muted) }
+    .tk .todo { justify-self: start }
+    .back { display: inline-flex; margin-top: 28px }
+    @media (max-width: 900px) { .tks { grid-template-columns: minmax(0, 1fr) } }
+
     footer { background: var(--wine); color: #e8f1f7; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
     footer strong { color: #fff; font: 500 19px Quicksand, sans-serif }
@@ -377,6 +426,10 @@
     <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
     <symbol id="i-heartf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.8 2.2 7.4 10 10-7.8 2.6-9.4 5.2-10 10-.6-4.8-2.2-7.4-10-10 7.8-2.6 9.4-5.2 10-10z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M8 12l1.5 1.5L11 12"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -388,6 +441,7 @@
         <a href="#plans" data-nav="plans">My plans</a>
         <a href="#rewards" data-nav="rewards">Rewards</a>
         <a href="#history" data-nav="history">History</a>
+        <a href="#prs" data-nav="prs" id="navPR" hidden>PRs</a>
         <a href="#profile" data-nav="profile">My profile</a>
         <a href="#how" data-nav="how">How to use</a>
       </div>
@@ -403,7 +457,8 @@
           <h1>It's hard to stay <em>motivated</em> in the gym.</h1>
           <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip one day, then another.</p>
           <a class="btn primary" href="#solution-anchor" id="toSolution">See the solution <svg><use href="#i-arrow"/></svg></a><br>
-          <a class="newhere" href="#how">New here? See how to use it</a>
+          <a class="newhere" href="#how">New here? See how to use it</a><br>
+          <a class="newhere" href="#takeaways" style="margin-top:8px">Read my takeaways</a>
         </div>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 400 360">
@@ -478,6 +533,7 @@
               <div class="num"><b id="count">0/7</b><small>this week</small></div>
             </div>
             <div class="tierline" id="tierline"></div>
+            <div class="homepr" id="homePR" hidden></div>
             <a class="btn primary full" href="#rewards">See my rewards <svg><use href="#i-arrow"/></svg></a>
             <button class="btn full" id="newWeek" type="button">Start a new week</button>
           </div>
@@ -627,6 +683,10 @@
           <div><div class="panel-head" style="margin-bottom:10px"><h3>I'm into</h3></div><div class="pick" id="pInt"></div></div>
           <div><div class="panel-head" style="margin:8px 0 10px"><h3>Favourite stores</h3></div><div class="pick" id="pStores"></div></div>
         </div>
+        <div class="panel" style="grid-column:1/-1">
+          <div class="panel-head" style="margin-bottom:4px"><h3>Optional features</h3><span>Turn these on or off any time</span></div>
+          <div class="switches" data-switches></div>
+        </div>
         <div class="pfoot">
           <p class="note">Your profile stays private in this browser and is included in your backup.</p>
           <a class="btn primary" href="#rewards" id="seeIdeas">See my reward ideas <svg><use href="#i-arrow"/></svg></a>
@@ -641,7 +701,7 @@
       <div class="wrap">
         <span class="tag"><svg><use href="#i-heart"/></svg>How to use</span>
         <h1>Hi there! Here's <em>how it works</em></h1>
-        <p>Six little steps. That's it.</p>
+        <p>Six little steps, plus one optional extra.</p>
       </div>
     </header>
     <section class="band">
@@ -677,8 +737,103 @@
             <h3>Back it up</h3>
             <p>Everything saves in this browser only. Every so often, tap <b>Copy backup</b> at the bottom of History and keep it somewhere safe.</p>
             <span class="go">Go to History →</span></a>
+          <a class="hw" href="#profile"><svg class="heart"><use href="#i-heartf"/></svg>
+            <div class="bub"><svg><use href="#i-trophy"/></svg></div>
+            <h3>PRs (optional)</h3>
+            <p>Want more? Turn on <b>PR tracking</b> in My profile to log personal bests and earn bonus PR rewards. Turn it off any time.</p>
+            <span class="go">Go to My profile →</span></a>
         </div>
         <p class="cheer"><svg><use href="#i-heartf"/></svg>Small steps, every week. You've got this.<svg><use href="#i-heartf"/></svg></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TAKEAWAYS ============ -->
+  <main data-page="takeaways" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-bulb"/></svg>Takeaways</span>
+        <h1>What I <em>took away</em></h1>
+        <p>A few reflections from making this project.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="tks">
+          <div class="tk">
+            <div class="bub"><svg><use href="#i-bulb"/></svg></div>
+            <h3>What did this make you think?</h3>
+            <span class="todo">To be filled in</span>
+          </div>
+          <div class="tk">
+            <div class="bub"><svg><use href="#i-book"/></svg></div>
+            <h3>The biggest lesson</h3>
+            <span class="todo">To be filled in</span>
+          </div>
+          <div class="tk">
+            <div class="bub"><svg><use href="#i-mountain"/></svg></div>
+            <h3>The hardest part</h3>
+            <span class="todo">To be filled in</span>
+          </div>
+        </div>
+        <a class="btn back" href="#">← Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PRS ============ -->
+  <main data-page="prs" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-trophy"/></svg>Personal records</span>
+        <h1>Your <em>personal bests</em></h1>
+        <p>Log your PRs, see your best lift for each exercise, and earn extra rewards for beating them.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="panel" style="margin-bottom:20px">
+          <div class="panel-head" style="margin-bottom:4px"><h3>Settings</h3><span>Optional. Turn off any time; your PRs are kept.</span></div>
+          <div class="switches" data-switches></div>
+        </div>
+        <div id="prOff" class="panel offmsg" hidden>
+          <h3>PR tracking is off</h3>
+          <p>Turn it on above to log personal records and earn PR rewards.</p>
+        </div>
+        <div id="prOn" class="prgrid">
+          <div class="panel">
+            <div class="prcount"><svg><use href="#i-trophy"/></svg><div><b id="prNum">0</b><div class="note">personal records</div></div></div>
+            <div class="panel-head" style="margin-bottom:10px"><h3>Log a PR</h3></div>
+            <form class="prform" id="prForm">
+              <label class="field">Exercise<input id="prEx" list="prExList" required placeholder="Hip thrust"></label>
+              <datalist id="prExList"></datalist>
+              <div class="two">
+                <label class="field"><span>Weight (<b class="prUnit" style="font-weight:500">lb</b>)</span><input id="prW" inputmode="decimal" required placeholder="135"></label>
+                <label class="field">Reps (optional)<input id="prR" inputmode="numeric" placeholder="5"></label>
+              </div>
+              <label class="field">Date<input id="prD" type="date"></label>
+              <label class="field">Note (optional)<input id="prN" placeholder="Felt strong!"></label>
+              <button class="btn primary" type="submit"><svg><use href="#i-plus"/></svg>Add PR</button>
+              <div class="ok" id="prMsg" role="status"></div>
+            </form>
+          </div>
+          <div>
+            <div id="prRewardsBox">
+              <div class="panel-head"><h3 style="font-size:24px">PR rewards</h3><span>Unlock by your total number of PRs</span></div>
+              <div class="panel" style="margin-bottom:24px">
+                <form class="prform" id="prrForm" style="grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr) auto;align-items:end">
+                  <label class="field">Reward<input id="prrName" required placeholder="New lifting straps"></label>
+                  <label class="field">Link (optional)<input id="prrUrl" type="url" placeholder="https://…"></label>
+                  <label class="field">PRs needed<input id="prrNeed" type="number" min="1" max="999" value="3" required></label>
+                  <button class="btn primary" type="submit">Add</button>
+                </form>
+                <div class="prr" id="prrList"></div>
+              </div>
+            </div>
+            <div class="panel-head"><h3 style="font-size:24px">Best lifts</h3><span>Heaviest first in each exercise</span></div>
+            <div class="exs" id="exs"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -726,7 +881,7 @@
         <div class="bk">
           <div class="panel">
             <h3 style="font-size:20px;margin-bottom:6px">Make a backup</h3>
-            <p class="note" style="margin-bottom:12px">Copies your plans, rewards, tier goals and history.</p>
+            <p class="note" style="margin-bottom:12px">Copies your plans, rewards, tier goals, history, profile and PRs.</p>
             <textarea id="bkOut" readonly aria-label="Backup text"></textarea>
             <div class="row"><button class="btn primary" type="button" id="bkCopy">Copy backup</button><span class="ok" id="bkMsg" role="status"></span></div>
           </div>
@@ -796,7 +951,8 @@
           { id: uid(), name: "New running shoes", url: "", tier: "S", claimed: false }
         ],
         perfect: 0, unit: "lb", sel: 0, history: [], weekStart: "", goals: { C: 3, B: 5, A: 7, S: 4 }, lastBackup: "",
-        profile: { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] }
+        profile: { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] },
+        prOn: false, prRewardsOn: true, prs: [], prRewards: []
       };
     }
     let state = fresh();
@@ -842,7 +998,7 @@
     /* ---------- Router ---------- */
     function route() {
       const h = location.hash.replace("#", "");
-      const page = ["plans", "rewards", "history", "how", "profile"].includes(h) ? h : "home";
+      const page = ["plans", "rewards", "history", "how", "profile", "prs", "takeaways"].includes(h) ? h : "home";
       document.querySelectorAll("[data-page]").forEach(m => { m.hidden = m.dataset.page !== page; });
       document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
       if (page === "plans") renderPlans();
@@ -850,6 +1006,8 @@
       if (page === "home") renderHome();
       if (page === "history") renderHistory();
       if (page === "profile") renderProfile();
+      if (page === "prs") renderPRs();
+      renderSwitches();
       if (page !== "home") $("toast").hidden = true;
       if (h !== "solution-anchor") window.scrollTo(0, 0);
     }
@@ -873,6 +1031,12 @@
       const n = doneCount();
       $("count").textContent = `${n}/7`;
       $("arc").style.strokeDashoffset = CIRC * (1 - n / 7);
+      const hp = $("homePR");
+      hp.hidden = !state.prOn;
+      if (state.prOn) {
+        const st = prStats();
+        hp.innerHTML = `<span><b>${st.count}</b> personal record${st.count === 1 ? "" : "s"}</span><a href="#prs">Log a PR →</a>`;
+      }
       $("tierline").innerHTML = TIERS.slice().reverse().map(t => {
         const ok = unlocked(t.id);
         return `<div class="tl ${ok ? "" : "locked"}"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div>
@@ -1119,7 +1283,6 @@
       lulu: { name: "lululemon", url: q => "https://shop.lululemon.com/search?Ntt=" + q },
       gymshark: { name: "Gymshark", url: q => "https://www.gymshark.com/search?q=" + q },
       dicks: { name: "Dick's", url: q => "https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm=" + q },
-      ulta: { name: "Ulta", url: q => "https://www.ulta.com/search?search=" + q },
       google: { name: "Google", url: q => "https://www.google.com/search?q=" + q }
     };
     const INTERESTS = ["Running", "Lifting", "Pilates and yoga", "Gym outfits", "Self-care", "Recovery", "Tech", "Accessories"];
@@ -1143,10 +1306,9 @@
       { n: "Sports bra", t: "B", i: "Gym outfits", q: "sports bra", size: "bra", fit: 1, at: ["lulu", "nike", "gymshark", "target"] },
       { n: "Matching workout set", t: "A", i: "Gym outfits", q: "matching workout set", size: "top", fit: 1, at: ["gymshark", "lulu", "amazon"] },
       { n: "Zip-up training jacket", t: "A", i: "Gym outfits", q: "zip up training jacket", size: "top", fit: 1, at: ["lulu", "nike", "gymshark"] },
-      { n: "Sheet mask set", t: "C", i: "Self-care", q: "sheet mask set", at: ["ulta", "target", "amazon"] },
-      { n: "Skincare treat", t: "C", i: "Self-care", q: "skincare set", at: ["ulta", "target", "amazon"] },
-      { n: "Body care gift set", t: "B", i: "Self-care", q: "body care gift set", at: ["ulta", "target"] },
-      { n: "Massage or facial", t: "A", i: "Self-care", q: "massage spa near me", at: ["google"] },
+      { n: "A new book", t: "C", i: "Self-care", q: "bestselling books", at: ["amazon", "target"] },
+      { n: "Recovery slides", t: "B", i: "Self-care", q: "recovery slides", size: "shoe", at: ["nike", "amazon", "target"] },
+      { n: "Massage", t: "A", i: "Self-care", q: "massage near me", at: ["google"] },
       { n: "Full spa day", t: "S", i: "Self-care", q: "spa day near me", at: ["google"] },
       { n: "Foam roller", t: "C", i: "Recovery", q: "foam roller", at: ["amazon", "target", "dicks"] },
       { n: "Compression socks", t: "B", i: "Recovery", q: "compression socks", size: "shoe", at: ["amazon", "nike", "target"] },
@@ -1170,6 +1332,7 @@
       const d = { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] };
       if (!state.profile || typeof state.profile !== "object") state.profile = d;
       for (const k in d) if (state.profile[k] === undefined) state.profile[k] = d[k];
+      state.profile.stores = state.profile.stores.filter(k => STORES[k]);
       return state.profile;
     }
     function ideaQuery(it) {
@@ -1182,7 +1345,7 @@
       let keys = it.at.slice();
       if (p.stores.length && !it.at.includes("google")) {
         const fav = p.stores.filter(k => it.at.includes(k));
-        const extra = p.stores.filter(k => !it.at.includes(k) && k !== "ulta" && k !== "google");
+        const extra = p.stores.filter(k => !it.at.includes(k) && k !== "google");
         keys = fav.length ? fav.concat(it.at.filter(k => !fav.includes(k))) : it.at.concat(extra.slice(0, 1));
       }
       return keys.slice(0, 3).map(k => ({ name: STORES[k].name, url: STORES[k].url(q) }));
@@ -1290,6 +1453,113 @@
       if (e.target.matches("[data-move]")) r.tier = e.target.value;
       if (e.target.matches("[data-claim]")) r.claimed = e.target.checked;
       save(); renderRewards();
+    });
+
+    /* ---------- PRs (optional) ---------- */
+    if (!Array.isArray(state.prs)) state.prs = [];
+    if (!Array.isArray(state.prRewards)) state.prRewards = [];
+    if (typeof state.prOn !== "boolean") state.prOn = false;
+    if (typeof state.prRewardsOn !== "boolean") state.prRewardsOn = true;
+    // A log counts as a PR when it beats every earlier log of that exercise (same unit).
+    function prStats() {
+      const sorted = state.prs.map((p, i) => ({ ...p, i })).sort((a, b) => (a.date || "").localeCompare(b.date || "") || a.i - b.i);
+      const best = {}, flags = {};
+      let count = 0;
+      sorted.forEach(p => {
+        const k = p.ex.trim().toLowerCase() + "|" + p.unit, w = parseFloat(p.w);
+        if (isNaN(w)) return;
+        if (best[k] === undefined || w > best[k]) { best[k] = w; flags[p.id] = true; count++; }
+      });
+      return { count, flags };
+    }
+    function renderSwitches() {
+      const html = `
+        <div class="sw"><div><b>PR tracking</b><small>Log personal records on a PRs page</small></div>
+          <button class="switch" type="button" role="switch" data-sw="prOn" aria-checked="${state.prOn}" aria-label="PR tracking"></button></div>
+        <div class="sw"><div><b>PR rewards</b><small>Earn extra rewards for hitting PRs${state.prOn ? "" : " (turn on PR tracking first)"}</small></div>
+          <button class="switch" type="button" role="switch" data-sw="prRewardsOn" aria-checked="${state.prOn && state.prRewardsOn}" ${state.prOn ? "" : "disabled"} aria-label="PR rewards"></button></div>`;
+      document.querySelectorAll("[data-switches]").forEach(el => { el.innerHTML = html; });
+      $("navPR").hidden = !state.prOn;
+    }
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-sw]");
+      if (!b || b.disabled) return;
+      state[b.dataset.sw] = !state[b.dataset.sw];
+      save(); renderSwitches();
+      if (!$("homeDays").closest("main").hidden) renderHome();
+      if (!document.querySelector('[data-page="prs"]').hidden) renderPRs();
+    });
+    function renderPRs() {
+      $("prOff").hidden = state.prOn;
+      $("prOn").hidden = !state.prOn;
+      if (!state.prOn) return;
+      document.querySelectorAll(".prUnit").forEach(el => { el.textContent = state.unit; });
+      if (!$("prD").value) $("prD").value = today();
+      const names = new Set();
+      state.days.forEach(d => d.ex.forEach(e => e.n.trim() && names.add(e.n.trim())));
+      state.prs.forEach(p => names.add(p.ex));
+      $("prExList").innerHTML = [...names].sort().map(n => `<option value="${esc(n)}">`).join("");
+      const st = prStats();
+      $("prNum").textContent = st.count;
+
+      // best lifts grouped by exercise
+      const groups = {};
+      state.prs.forEach(p => { const k = p.ex.trim().toLowerCase(); (groups[k] = groups[k] || { name: p.ex.trim(), items: [] }).items.push(p); });
+      const gl = Object.values(groups).sort((a, b) => a.name.localeCompare(b.name));
+      $("exs").innerHTML = gl.length ? gl.map(g => {
+        const items = g.items.slice().sort((a, b) => parseFloat(b.w) - parseFloat(a.w) || (b.date || "").localeCompare(a.date || ""));
+        const top = items[0];
+        return `<div class="exc"><div class="hd"><h4>${esc(g.name)}</h4><span class="best">${esc(top.w)} ${esc(top.unit)}${top.reps ? ` × ${esc(top.reps)}` : ""}</span></div>
+          <ul>${items.map(p => `<li data-pr="${esc(p.id)}"><span>${esc(p.w)} ${esc(p.unit)}${p.reps ? ` × ${esc(p.reps)}` : ""} · ${esc(fmtY(p.date))}${p.note ? ` · ${esc(p.note)}` : ""}</span>${st.flags[p.id] ? "<em>PR</em>" : ""}<button class="x" type="button" data-prdel aria-label="Delete this entry"><svg><use href="#i-x"/></svg></button></li>`).join("")}</ul></div>`;
+      }).join("") : `<div class="empty">No PRs yet. Log your first one and it will show up here.</div>`;
+
+      // PR rewards
+      $("prRewardsBox").hidden = !state.prRewardsOn;
+      const rs = state.prRewards.slice().sort((a, b) => a.need - b.need);
+      $("prrList").innerHTML = rs.length ? rs.map(r => {
+        const ok = st.count >= r.need;
+        const name = ok && /^https?:\/\//i.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name);
+        return `<div class="rw ${ok ? "open" : ""} ${r.claimed ? "claimed" : ""}" data-prr="${esc(r.id)}">
+          <div class="top"><div class="rn">${name}</div><button class="x" type="button" data-prrdel aria-label="Remove ${esc(r.name)}"><svg><use href="#i-x"/></svg></button></div>
+          <div class="bot"><span class="lock">${ok ? "Unlocked" : `<svg><use href="#i-lock"/></svg>${Math.min(st.count, r.need)}/${r.need} PRs`}</span>
+          ${ok ? `<label style="margin-left:auto"><input type="checkbox" data-prrclaim ${r.claimed ? "checked" : ""}>Claimed</label>` : ""}</div>
+        </div>`;
+      }).join("") : `<p class="note" style="margin-top:6px">No PR rewards yet. Add one above, like a treat for your first 3 PRs.</p>`;
+    }
+    $("prForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const ex = $("prEx").value.trim(), w = $("prW").value.trim();
+      if (!ex || isNaN(parseFloat(w))) { $("prMsg").textContent = "Add an exercise and a weight."; return; }
+      const before = prStats().count;
+      state.prs.push({ id: uid(), ex, w: String(parseFloat(w)), unit: state.unit, reps: $("prR").value.trim(), date: $("prD").value || today(), note: $("prN").value.trim() });
+      save();
+      const after = prStats().count;
+      $("prMsg").textContent = after > before ? `New PR! ${ex} ${parseFloat(w)} ${state.unit}` : "Logged. Not heavier than your best yet, keep going!";
+      $("prW").value = ""; $("prR").value = ""; $("prN").value = "";
+      renderPRs();
+    });
+    $("exs").addEventListener("click", e => {
+      if (!e.target.closest("[data-prdel]")) return;
+      const id = e.target.closest("[data-pr]").dataset.pr;
+      state.prs = state.prs.filter(p => p.id !== id); save(); renderPRs();
+    });
+    $("prrForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("prrName").value.trim(), need = Math.max(1, Math.round(+$("prrNeed").value || 1));
+      if (!name) return;
+      state.prRewards.push({ id: uid(), name, url: $("prrUrl").value.trim(), need, claimed: false });
+      $("prrName").value = ""; $("prrUrl").value = "";
+      save(); renderPRs();
+    });
+    $("prrList").addEventListener("click", e => {
+      if (!e.target.closest("[data-prrdel]")) return;
+      const id = e.target.closest("[data-prr]").dataset.prr;
+      state.prRewards = state.prRewards.filter(r => r.id !== id); save(); renderPRs();
+    });
+    $("prrList").addEventListener("change", e => {
+      if (!e.target.matches("[data-prrclaim]")) return;
+      const r = state.prRewards.find(x => x.id === e.target.closest("[data-prr]").dataset.prr);
+      if (r) { r.claimed = e.target.checked; save(); renderPRs(); }
     });
 
     /* ---------- Backup ---------- */
