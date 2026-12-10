@@ -369,6 +369,18 @@
     @media (max-width: 640px) { #prrForm { grid-template-columns: minmax(0, 1fr) !important } }
     @media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none } }
 
+    .tks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+    .tk { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: grid; gap: 10px; align-content: start }
+    .tk .bub { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--rose); margin-bottom: 4px }
+    .tk:nth-child(2) .bub { background: var(--gold-soft); color: #8a6a12 }
+    .tk:nth-child(3) .bub { background: light-dark(#dceef4, #1f3340); color: light-dark(#2f6f86, #a9d3e4) }
+    .tk .bub svg { width: 26px; height: 26px }
+    .tk h3 { font-size: 22px }
+    .tk p { color: var(--muted) }
+    .tk .todo { justify-self: start }
+    .back { display: inline-flex; margin-top: 28px }
+    @media (max-width: 900px) { .tks { grid-template-columns: minmax(0, 1fr) } }
+
     footer { background: var(--wine); color: #e8f1f7; padding: 28px 0; font-size: 15px }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
     footer strong { color: #fff; font: 500 19px Quicksand, sans-serif }
@@ -415,6 +427,9 @@
     <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
     <symbol id="i-heartf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.8 2.2 7.4 10 10-7.8 2.6-9.4 5.2-10 10-.6-4.8-2.2-7.4-10-10 7.8-2.6 9.4-5.2 10-10z"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M8 12l1.5 1.5L11 12"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -442,7 +457,8 @@
           <h1>It's hard to stay <em>motivated</em> in the gym.</h1>
           <p>Sticking to a specific workout plan week after week takes more than good intentions. Without something to aim for, it's easy to skip one day, then another.</p>
           <a class="btn primary" href="#solution-anchor" id="toSolution">See the solution <svg><use href="#i-arrow"/></svg></a><br>
-          <a class="newhere" href="#how">New here? See how to use it</a>
+          <a class="newhere" href="#how">New here? See how to use it</a><br>
+          <a class="newhere" href="#takeaways" style="margin-top:8px">Read my takeaways</a>
         </div>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 400 360">
@@ -732,6 +748,39 @@
     </section>
   </main>
 
+  <!-- ============ TAKEAWAYS ============ -->
+  <main data-page="takeaways" hidden>
+    <header class="phead">
+      <div class="wrap">
+        <span class="tag"><svg><use href="#i-bulb"/></svg>Takeaways</span>
+        <h1>What I <em>took away</em></h1>
+        <p>A few reflections from making this project.</p>
+      </div>
+    </header>
+    <section class="band">
+      <div class="wrap">
+        <div class="tks">
+          <div class="tk">
+            <div class="bub"><svg><use href="#i-bulb"/></svg></div>
+            <h3>What did this make you think?</h3>
+            <span class="todo">To be filled in</span>
+          </div>
+          <div class="tk">
+            <div class="bub"><svg><use href="#i-book"/></svg></div>
+            <h3>The biggest lesson</h3>
+            <span class="todo">To be filled in</span>
+          </div>
+          <div class="tk">
+            <div class="bub"><svg><use href="#i-mountain"/></svg></div>
+            <h3>The hardest part</h3>
+            <span class="todo">To be filled in</span>
+          </div>
+        </div>
+        <a class="btn back" href="#">← Back to home</a>
+      </div>
+    </section>
+  </main>
+
   <!-- ============ PRS ============ -->
   <main data-page="prs" hidden>
     <header class="phead">
@@ -949,7 +998,7 @@
     /* ---------- Router ---------- */
     function route() {
       const h = location.hash.replace("#", "");
-      const page = ["plans", "rewards", "history", "how", "profile", "prs"].includes(h) ? h : "home";
+      const page = ["plans", "rewards", "history", "how", "profile", "prs", "takeaways"].includes(h) ? h : "home";
       document.querySelectorAll("[data-page]").forEach(m => { m.hidden = m.dataset.page !== page; });
       document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === page));
       if (page === "plans") renderPlans();
