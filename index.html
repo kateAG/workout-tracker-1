@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps; a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Optional personal record tracking with PR rewards can be switched on or off. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem, solution and results with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps (or miles or flights and time for cardio); a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Optional personal record tracking with PR rewards can be switched on or off. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap">
   <style>
@@ -179,6 +179,8 @@
     .x:hover { background: var(--rose-soft); color: var(--rose) }
     .x svg { width: 18px; height: 18px }
     .ex .lbl { display: none }
+    .ex .span2 { grid-column: span 2 }
+    .ex-list.mixed .lbl { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 2px }
     .addrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center }
     .empty { padding: 24px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 14px }
     .plangrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start }
@@ -578,11 +580,11 @@
               <label class="field">Type of workout<select id="focus"></select></label>
               <button class="btn donebtn" id="doneBtn" type="button"><svg><use href="#i-check"/></svg><span>Mark done</span></button>
             </div>
-            <div class="ex-head"><span>Exercise</span><span>Weight</span><span>Sets</span><span>Reps</span><span></span></div>
+            <div class="ex-head" id="exHead"></div>
             <div class="ex-list" id="exList"></div>
             <div class="addrow">
               <button class="btn primary" id="addEx" type="button"><svg><use href="#i-plus"/></svg>Add exercise</button>
-              <span class="note">Leave sets and reps blank until you've tested them.</span>
+              <span class="note">Leave sets, reps, miles and time blank until you've tested them.</span>
             </div>
             <label class="field" style="margin-top:20px">Notes for this day<textarea id="dayNotes" placeholder="How did it feel? Anything to change next time?"></textarea></label>
           </div>
@@ -927,6 +929,10 @@
       { id: "C", c: "#f1e4c6", t: "#1f4a40" }
     ];
     const ex = (n, w) => ({ n, w, s: "", r: "" });
+    // Cardio: anything on a Cardio day, or a name that is clearly cardio. Stairs are measured in flights.
+    const CARDIO_RE = /treadmill|stair|step(per| mill)|cycl|bike|rowing|elliptical|jump rope|\brun|jog|walk|hike|hiking|swim|sprint|cardio/i;
+    const isCardio = (e, focus) => focus === "Cardio" || CARDIO_RE.test(e.n || "");
+    const distUnit = e => /stair|step(per| mill)/i.test(e.n || "") ? "flights" : "mi";
     const SAMPLE = [
       { focus: "Upper body", ex: [ex("Dumbbell bench press", "25"), ex("Seated cable row", "50"), ex("Shoulder press", "15"), ex("Bicep curl", "15")] },
       { focus: "Cardio", ex: [ex("Incline treadmill walk", ""), ex("Stair climber", "")] },
@@ -1123,7 +1129,7 @@
               <div class="wd ${d.done ? "" : "off"}">
                 <h4>${DAYS[i]} <em>${d.done ? "Done" : "Skipped"}</em></h4>
                 <div class="note" style="margin-bottom:6px">${esc(d.focus)}</div>
-                ${d.ex.length ? `<ul>${d.ex.map(e => `<li>${esc(e.n)} <span>${[e.w ? esc(e.w) + " " + esc(w.unit || "lb") : "", e.s || e.r ? `${esc(e.s || "–")} × ${esc(e.r || "–")}` : ""].filter(Boolean).join(" · ")}</span></li>`).join("")}</ul>` : ""}
+                ${d.ex.length ? `<ul>${d.ex.map(e => `<li>${esc(e.n)} <span>${(isCardio(e, d.focus) ? [e.d ? esc(e.d) + " " + distUnit(e) : "", e.t ? esc(e.t) : ""] : [e.w ? esc(e.w) + " " + esc(w.unit || "lb") : "", e.s || e.r ? `${esc(e.s || "–")} × ${esc(e.r || "–")}` : ""]).filter(Boolean).join(" · ")}</span></li>`).join("")}</ul>` : ""}
                 ${d.notes ? `<p>${esc(d.notes)}</p>` : ""}
               </div>`).join("")}</div>
             <button class="btn" type="button" data-delweek style="margin-top:14px">Delete this week</button>
@@ -1136,12 +1142,22 @@
       if (!name) { $("hExOut").innerHTML = `<p class="note" style="margin-top:12px">Add exercises on My plans to track them here.</p>`; return; }
       const key = name.toLowerCase();
       const rows = [];
+      let cardio = false;
       state.history.forEach(w => w.days.forEach(d => d.ex.forEach(e => {
-        if (e.n.trim().toLowerCase() === key && d.done) rows.push({ when: fmt(w.start), w: e.w, s: e.s, r: e.r, u: w.unit || "lb" });
+        if (e.n.trim().toLowerCase() === key && d.done) { cardio = cardio || isCardio(e, d.focus); rows.push({ when: fmt(w.start), w: e.w, s: e.s, r: e.r, d: e.d, t: e.t, u: w.unit || "lb", du: distUnit(e) }); }
       })));
       state.days.forEach(d => d.ex.forEach(e => {
-        if (e.n.trim().toLowerCase() === key) rows.push({ when: "Now", w: e.w, s: e.s, r: e.r, u: state.unit });
+        if (e.n.trim().toLowerCase() === key) { cardio = cardio || isCardio(e, d.focus); rows.push({ when: "Now", w: e.w, s: e.s, r: e.r, d: e.d, t: e.t, u: state.unit, du: distUnit(e) }); }
       }));
+      if (cardio) {
+        const ds = rows.map(r => parseFloat(r.d)).filter(n => !isNaN(n));
+        const last = rows[rows.length - 1];
+        const big = ds.length ? `<div class="big">${ds[ds.length - 1]} ${esc(last.du)}${ds.length > 1 ? `<small>${ds[ds.length - 1] - ds[0] >= 0 ? "+" : ""}${+(ds[ds.length - 1] - ds[0]).toFixed(2)} since first log</small>` : ""}</div><p class="note">Latest distance</p>` : "";
+        $("hExOut").innerHTML = big + (rows.length ? `<div class="scroll"><table><thead><tr><th>Week</th><th class="n">${last.du === "flights" ? "Flights" : "Miles"}</th><th class="n">Time</th></tr></thead><tbody>
+          ${rows.slice(-8).reverse().map(r => `<tr><td>${esc(r.when)}</td><td class="n">${r.d ? esc(r.d) + " " + esc(r.du) : "–"}</td><td class="n">${esc(r.t) || "–"}</td></tr>`).join("")}
+          </tbody></table></div>` : `<p class="note" style="margin-top:12px">No logs yet for this exercise.</p>`);
+        return;
+      }
       const nums = rows.map(r => parseFloat(r.w)).filter(n => !isNaN(n));
       let big = "";
       if (nums.length) {
@@ -1185,6 +1201,7 @@
       renderEx();
     }
     function readyHint(e) {
+      if (isCardio(e, state.days[state.sel].focus)) return null;
       const key = e.n.trim().toLowerCase(), cur = parseFloat(e.w);
       if (!key || isNaN(cur) || cur <= 0) return null;
       const logs = [];
@@ -1201,7 +1218,18 @@
     }
     function renderEx() {
       const d = state.days[state.sel];
-      $("exList").innerHTML = d.ex.length ? d.ex.map((e, j) => `
+      const kinds = d.ex.map(e => isCardio(e, d.focus));
+      const allC = kinds.length && kinds.every(Boolean), noneC = !kinds.some(Boolean);
+      $("exList").classList.toggle("mixed", !allC && !noneC);
+      $("exHead").hidden = !allC && !noneC;
+      $("exHead").innerHTML = allC ? "<span>Exercise</span><span>Miles / flights</span><span>Time</span><span></span><span></span>" : "<span>Exercise</span><span>Weight</span><span>Sets</span><span>Reps</span><span></span>";
+      $("exList").innerHTML = d.ex.length ? d.ex.map((e, j) => kinds[j] ? `
+        <div class="ex" data-j="${j}">
+          <div class="name"><span class="lbl">Exercise</span><input data-k="n" value="${esc(e.n)}" placeholder="Exercise name" aria-label="Exercise ${j + 1} name"></div>
+          <div><span class="lbl">${distUnit(e) === "flights" ? "Flights" : "Miles"}</span><div class="wt"><input data-k="d" inputmode="decimal" value="${esc(e.d)}" placeholder="—" aria-label="${distUnit(e) === "flights" ? "Flights" : "Miles"}"><span>${distUnit(e)}</span></div></div>
+          <div class="span2"><span class="lbl">Time</span><input data-k="t" value="${esc(e.t)}" placeholder="e.g. 30 min" aria-label="Time"></div>
+          <button class="x" type="button" data-del="${j}" aria-label="Remove exercise"><svg><use href="#i-x"/></svg></button>
+        </div>` : `
         <div class="ex" data-j="${j}">
           <div class="name"><span class="lbl">Exercise</span><input data-k="n" value="${esc(e.n)}" placeholder="Exercise name" aria-label="Exercise ${j + 1} name"></div>
           <div><span class="lbl">Weight</span><div class="wt"><input data-k="w" inputmode="decimal" value="${esc(e.w)}" placeholder="—" aria-label="Weight"><span>${state.unit}</span></div></div>
@@ -1218,6 +1246,9 @@
     $("focus").addEventListener("change", e => { state.days[state.sel].focus = e.target.value; save(); renderPlans(); });
     $("doneBtn").addEventListener("click", () => { const d = state.days[state.sel]; d.done = !d.done; save(); renderPlans(); });
     $("dayNotes").addEventListener("input", e => { state.days[state.sel].notes = e.target.value; save(); });
+    $("exList").addEventListener("change", e => {
+      if (e.target.dataset.k === "n") renderEx();
+    });
     $("exList").addEventListener("input", e => {
       const row = e.target.closest("[data-j]"), k = e.target.dataset.k;
       if (row && k) { state.days[state.sel].ex[+row.dataset.j][k] = e.target.value; save(); }
