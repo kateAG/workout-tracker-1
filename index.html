@@ -523,7 +523,7 @@
           </div>
           <a class="step" href="#rewards">
             <div class="ic"><svg><use href="#i-gift"/></svg></div>
-            <div><h3>Earn your rewards</h3><p>Each tier unlocks as you hit more workouts.</p></div>
+            <div><h3>Earn your rewards</h3><p>C is a full week. B, A and S build on your C-tier weeks.</p></div>
           </a>
         </div>
 
@@ -628,15 +628,16 @@
           </form>
           <div style="margin-top:22px">
             <div class="stat"><span>Workouts this week</span><b id="sWeek">0</b></div>
-            <div class="stat"><span>A-tier weeks</span><b id="sPerfect">0</b></div>
+            <div class="stat"><span>C-tier weeks</span><b id="sPerfect">0</b></div>
+            <div class="stat"><span>Best streak (weeks)</span><b id="sStreak">0</b></div>
             <div class="stat"><span>Rewards claimed</span><b id="sClaimed">0</b></div>
           </div>
           <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
             <div class="panel-head" style="margin-bottom:8px"><h3>Tier goals</h3></div>
-            <p class="note" style="margin-bottom:12px">Too hard or too easy? Change how many workouts each tier needs.</p>
+            <p class="note" style="margin-bottom:12px">Too hard or too easy? Change what each tier needs. A and S count months in a row of C-tier weeks.</p>
             <div class="goals" id="goals"></div>
             <div class="err" id="goalErr" role="alert"></div>
-            <button class="btn" type="button" id="goalReset" style="width:100%">Reset to 3, 5, 7 and 4</button>
+            <button class="btn" type="button" id="goalReset" style="width:100%">Reset to the defaults</button>
           </div>
         </div>
         <div>
@@ -859,7 +860,7 @@
           <div class="hs"><b id="hWeeks">0</b><span>Weeks logged</span></div>
           <div class="hs"><b id="hTotal">0</b><span>Workouts finished</span></div>
           <div class="hs"><b id="hAvg">0</b><span>Average per week</span></div>
-          <div class="hs"><b id="hStreak">0</b><span>Weeks in a row with 3+ workouts</span></div>
+          <div class="hs"><b id="hStreak">0</b><span>C-tier weeks in a row</span></div>
         </div>
         <div class="hgrid">
           <div class="panel">
@@ -867,9 +868,8 @@
             <div class="bars" id="bars"></div>
             <div class="blabels" id="blabels"></div>
             <div class="legend">
-              <span><i style="background:#f1e4c6"></i>C tier (<b id="lgC" style="font-weight:500">3</b>+)</span>
-              <span><i style="background:#9cc9e3"></i>B tier (<b id="lgB" style="font-weight:500">5</b>+)</span>
-              <span><i style="background:#2a8c88"></i>A tier (<b id="lgA" style="font-weight:500">7</b>+)</span>
+              <span><i style="background:#f1e4c6"></i>C-tier week (<b id="lgC" style="font-weight:500">7</b>+)</span>
+              <span><i style="background:var(--rose-soft)"></i>Under the C goal</span>
               <span><i style="border:2px dashed var(--rose)"></i>This week so far</span>
             </div>
           </div>
@@ -1006,25 +1006,41 @@
     if (!state.weekStart) { state.weekStart = today(); save(); }
 
     const doneCount = () => state.days.filter(d => d.done).length;
-    const DEF_GOALS = { C: 3, B: 5, A: 7, S: 4 };
+    // C: workouts in one week. B: C-tier weeks in total. A and S: months in a row of C-tier weeks.
+    const DEF_GOALS = { C: 7, B: 4, A: 3, S: 6 };
+    const GOAL_MAX = { C: 7, B: 52, A: 24, S: 36 };
     const fixGoals = () => {
+      if (state.tierV !== 2) { state.goals = { ...DEF_GOALS }; state.tierV = 2; }
       const g = state.goals && typeof state.goals === "object" ? state.goals : {};
       state.goals = Object.fromEntries(Object.keys(DEF_GOALS).map(k => [k, Number.isInteger(+g[k]) && +g[k] > 0 ? +g[k] : DEF_GOALS[k]]));
     };
     fixGoals();
     const G = () => state.goals;
+    const monthsToWeeks = m => Math.round(m * 52 / 12);
+    const isCWeek = n => n >= G().C;
+    // C-tier weeks: saved weeks that hit the C goal, plus this week once it does
+    const weekRuns = () => {
+      const list = state.history.map(w => isCWeek(w.count));
+      if (isCWeek(doneCount())) list.push(true);
+      let total = 0, run = 0, best = 0;
+      list.forEach(ok => { if (ok) { total++; run++; best = Math.max(best, run); } else run = 0; });
+      return { total, run, best };
+    };
+    const needWeeks = id => id === "B" ? G().B : monthsToWeeks(G()[id]);
     const needText = id => {
       const n = G()[id];
-      if (id === "S") return `${n} A-tier week${n === 1 ? "" : "s"}`;
-      return n === 7 ? "7 workouts in a week" : `${n}+ workout${n === 1 ? "" : "s"} in a week`;
+      if (id === "C") return n === 7 ? "7 workouts in a week" : `${n}+ workout${n === 1 ? "" : "s"} in a week`;
+      if (id === "B") return `${n} C-tier week${n === 1 ? "" : "s"}`;
+      return `${n} month${n === 1 ? "" : "s"} straight (${needWeeks(id)} C-tier weeks in a row)`;
     };
-    const unlocked = id => id === "S" ? state.perfect >= G().S : doneCount() >= G()[id];
+    const tierHave = id => id === "C" ? doneCount() : id === "B" ? weekRuns().total : weekRuns().best;
+    const unlocked = id => tierHave(id) >= (id === "C" ? G().C : needWeeks(id));
     const tierProgress = id => {
-      if (id === "S") return `${Math.min(state.perfect, G().S)}/${G().S} weeks`;
-      const need = G()[id];
-      return `${Math.min(doneCount(), need)}/${need}`;
+      if (id === "C") return `${Math.min(doneCount(), G().C)}/${G().C}`;
+      const need = needWeeks(id);
+      return `${Math.min(tierHave(id), need)}/${need} weeks`;
     };
-    const tierOf = n => n >= G().A ? "A" : n >= G().B ? "B" : n >= G().C ? "C" : "";
+    const tierOf = n => isCWeek(n) ? "C" : "";
 
     /* ---------- Router ---------- */
     function route() {
@@ -1086,13 +1102,13 @@
     $("newWeek").addEventListener("click", () => {
       undoSnap = JSON.stringify(state);
       const n = doneCount();
-      const tiers = TIERS.filter(t => t.id !== "S" && unlocked(t.id)).map(t => t.id);
+      const tiers = TIERS.filter(t => unlocked(t.id)).map(t => t.id);
       state.history.push({
-        id: uid(), start: state.weekStart || today(), end: today(), count: n, perfect: n >= G().A, tiers,
+        id: uid(), start: state.weekStart || today(), end: today(), count: n, perfect: isCWeek(n), tiers,
         days: state.days.map(d => ({ focus: d.focus, done: d.done, notes: d.notes || "", ex: d.ex.filter(e => e.n.trim()).map(e => ({ ...e })) })),
         unit: state.unit
       });
-      if (n >= G().A) state.perfect++;
+      if (isCWeek(n)) state.perfect++;
       state.days.forEach(d => { d.done = false; });
       state.weekStart = today();
       save(); renderHome();
@@ -1118,14 +1134,14 @@
       $("hTotal").textContent = total + state.pastLogs.length;
       $("hAvg").textContent = H.length ? (total / H.length).toFixed(1) : "0";
       let streak = 0;
-      for (let i = H.length - 1; i >= 0 && H[i].count >= 3; i--) streak++;
+      for (let i = H.length - 1; i >= 0 && isCWeek(H[i].count); i--) streak++;
       $("hStreak").textContent = streak;
       const best = H.reduce((a, w) => Math.max(a, w.count), 0);
       $("hBest").textContent = H.length ? `Best week: ${best} of 7` : "";
 
       const cols = H.slice(-12).map(w => ({ n: w.count, label: fmt(w.start), now: false }));
       cols.push({ n: doneCount(), label: "Now", now: true });
-      ["C", "B", "A"].forEach(k => { $("lg" + k).textContent = G()[k]; });
+      $("lgC").textContent = G().C;
       $("bars").innerHTML = cols.map(c => `<div class="bar ${c.now ? "now" : "t-" + tierOf(c.n)}" title="${esc(c.label)}: ${c.n} workouts">
         <b>${c.n}</b><i style="height:${Math.max(2, c.n / 7 * 100 * 0.82)}%"></i></div>`).join("");
       $("blabels").innerHTML = cols.map(c => `<span>${esc(c.label)}</span>`).join("");
@@ -1145,7 +1161,7 @@
       $("weeks").innerHTML = H.length ? H.slice().reverse().map(w => `
         <details class="wk" data-w="${esc(w.id)}">
           <summary>
-            <div class="when">${esc(fmtY(w.start))}${w.end && w.end !== w.start ? " – " + esc(fmtY(w.end)) : ""}<small>${w.count === 7 ? "Perfect week" : w.perfect ? "A-tier week" : (w.tiers || []).includes("B") ? "Great week" : (w.tiers || []).includes("C") ? "Good week" : "Keep going"}</small></div>
+            <div class="when">${esc(fmtY(w.start))}${w.end && w.end !== w.start ? " – " + esc(fmtY(w.end)) : ""}<small>${w.count === 7 ? "Perfect week" : isCWeek(w.count) ? "C-tier week" : w.count >= 4 ? "Good week" : "Keep going"}</small></div>
             <div class="badges">${TIERS.filter(t => (w.tiers || []).includes(t.id)).map(t => `<div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div>`).join("")}</div>
             <div class="cnt">${w.count}/7</div>
             <svg class="chev"><use href="#i-chev"/></svg>
@@ -1398,19 +1414,19 @@
     function renderGoals() {
       $("goals").innerHTML = TIERS.slice().reverse().map(t => `
         <label class="goal"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div>
-          <span>${t.id === "S" ? "A-tier weeks" : "Workouts"}<small>${t.id === "S" ? "in total" : "per week, out of 7"}</small></span>
-          <input type="number" inputmode="numeric" min="1" max="${t.id === "S" ? 52 : 7}" data-goal="${t.id}" value="${G()[t.id]}" aria-label="${t.id} tier goal"></label>`).join("");
+          <span>${{ C: "Workouts", B: "C-tier weeks", A: "Months straight", S: "Months straight" }[t.id]}<small>${{ C: "in one week, out of 7", B: "in total", A: "of C-tier weeks", S: "of C-tier weeks" }[t.id]}</small></span>
+          <input type="number" inputmode="numeric" min="1" max="${GOAL_MAX[t.id]}" data-goal="${t.id}" value="${G()[t.id]}" aria-label="${t.id} tier goal"></label>`).join("");
     }
     $("goals").addEventListener("change", e => {
       const k = e.target.dataset.goal;
       if (!k) return;
-      const max = k === "S" ? 52 : 7;
+      const max = GOAL_MAX[k];
       let v = Math.round(+e.target.value);
       if (!(v >= 1)) v = 1;
       if (v > max) v = max;
       const next = { ...G(), [k]: v };
-      if (!(next.C < next.B && next.B < next.A)) {
-        $("goalErr").textContent = "Each tier needs more workouts than the one below it: C, then B, then A.";
+      if (!(next.A < next.S && next.B < monthsToWeeks(next.A))) {
+        $("goalErr").textContent = "Keep each tier harder than the one below: B needs fewer weeks than A, and A fewer months than S.";
         e.target.value = G()[k];
         return;
       }
@@ -1556,7 +1572,9 @@
       if (!$("goals").contains(document.activeElement)) renderGoals();
       renderTierOptions();
       $("sWeek").textContent = doneCount();
-      $("sPerfect").textContent = state.perfect;
+      const wr = weekRuns();
+      $("sPerfect").textContent = wr.total;
+      $("sStreak").textContent = wr.best;
       $("sClaimed").textContent = state.rewards.filter(r => r.claimed).length;
       renderIdeas();
       $("tiers").innerHTML = TIERS.map(t => {
