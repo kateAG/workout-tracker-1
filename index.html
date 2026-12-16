@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workout Tracker</title>
-  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem and solution with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps (or miles or flights and time for cardio); a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with sizes and interests drives reward ideas with store search links. Optional personal record tracking with PR rewards can be switched on or off. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
+  <meta name="claude:search" content="A workout tracker website with four pages: a home page explaining the problem and solution with a weekly checklist; a plans page for building each day's workout with exercise types, weights, sets and reps (or miles or flights and time for cardio); a rewards page with an S, A, B, C tier list that unlocks rewards as workouts are completed; and a history page with past weeks, a workouts-per-week chart, strength progress and a backup and restore tool. Tier goals can be changed, exercises show a hint when it's time to lift heavier, a short how-to-use page explains the steps, and a profile page with interests and favourite stores drives reward ideas with store search links. Optional personal record tracking with PR rewards can be switched on or off. Styled in a coastal palette of harbour blue, pale sand, soft sky, seafoam, sunny butter yellow and seafoam teal, with soft rounded type and little sparkles: breezy, cute and gender neutral.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap">
   <style>
@@ -320,7 +320,6 @@
     .psum b { font-weight: 600 }
     .psum a { margin-left: auto; color: var(--rose); font-weight: 600; text-decoration: none; padding: 6px 0 }
     @media (max-width: 760px) { .profgrid { grid-template-columns: minmax(0, 1fr) } .psum a { margin-left: 0 } }
-    .sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
     .pick { display: flex; flex-wrap: wrap; gap: 8px }
     .pick button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 8px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer }
     .pick button[aria-pressed=true] { background: var(--rose); border-color: var(--rose); color: #fff }
@@ -637,7 +636,7 @@
       <div class="wrap">
         <span class="tag"><svg><use href="#i-heart"/></svg>Ideas for you</span>
         <h2 class="h2">Reward ideas that fit you</h2>
-        <p class="lead">Ideas for each tier with shopping links already set to your size.</p>
+        <p class="lead">Ideas for each tier with shopping links to stores you like.</p>
         <div class="psum" id="psum"></div>
         <div class="ideahead">
           <h3 style="font-size:22px" id="ideaTitle">Ideas</h3>
@@ -655,24 +654,12 @@
       <div class="wrap">
         <span class="tag"><svg><use href="#i-user"/></svg>My profile</span>
         <h1>All about <em>you</em></h1>
-        <p>Add your sizes and what you're into. Your reward ideas on the Rewards page will match them.</p>
+        <p>Add what you're into and the stores you like. Your reward ideas on the Rewards page will match them.</p>
       </div>
     </header>
     <section class="band">
       <div class="wrap profgrid">
-        <div class="panel">
-          <div class="panel-head"><h3>My sizes</h3></div>
-          <div class="prof">
-            <label class="field">Shopping for<select id="pFit"><option value="">Any</option><option value="women's">Women's</option><option value="men's">Men's</option></select></label>
-            <div class="sizes">
-              <label class="field">Tops<select id="pTop"></select></label>
-              <label class="field">Bottoms<select id="pBottom"></select></label>
-              <label class="field">Sports bra (optional)<input id="pBra" placeholder="M or 34C"></label>
-              <label class="field">Shoes (US)<select id="pShoe"></select></label>
-            </div>
-          </div>
-        </div>
-        <div class="panel prof">
+        <div class="panel prof" style="grid-column:1/-1">
           <div><div class="panel-head" style="margin-bottom:10px"><h3>I'm into</h3></div><div class="pick" id="pInt"></div></div>
           <div><div class="panel-head" style="margin:8px 0 10px"><h3>Favourite stores</h3></div><div class="pick" id="pStores"></div></div>
         </div>
@@ -1436,32 +1423,31 @@
       google: { name: "Google", url: q => "https://www.google.com/search?q=" + q }
     };
     const INTERESTS = ["Running", "Lifting", "Pilates and yoga", "Gym outfits", "Self-care", "Recovery", "Tech", "Accessories"];
-    // size: which profile size to add to the search; fit: add women's/men's; at: stores that make sense
+    // at: stores that make sense
     const CATALOG = [
-      { n: "Running socks", t: "C", i: "Running", q: "running socks", size: "shoe", at: ["amazon", "nike", "target"] },
-      { n: "Running shorts", t: "B", i: "Running", q: "running shorts", size: "bottom", fit: 1, at: ["nike", "lulu", "target", "gymshark"] },
-      { n: "Running shoes", t: "A", i: "Running", q: "running shoes", size: "shoe", fit: 1, at: ["nike", "dicks", "amazon"] },
+      { n: "Running socks", t: "C", i: "Running", q: "running socks", at: ["amazon", "nike", "target"] },
+      { n: "Running shorts", t: "B", i: "Running", q: "running shorts", at: ["nike", "lulu", "target", "gymshark"] },
+      { n: "Running shoes", t: "A", i: "Running", q: "running shoes", at: ["nike", "dicks", "amazon"] },
       { n: "GPS running watch", t: "S", i: "Running", q: "gps running watch", at: ["amazon", "target", "dicks"] },
       { n: "Lifting straps", t: "C", i: "Lifting", q: "lifting straps", at: ["amazon", "gymshark"] },
       { n: "Weightlifting belt", t: "B", i: "Lifting", q: "weightlifting belt", at: ["amazon", "gymshark", "dicks"] },
-      { n: "Lifting shoes", t: "A", i: "Lifting", q: "weightlifting shoes", size: "shoe", fit: 1, at: ["nike", "dicks", "amazon"] },
+      { n: "Lifting shoes", t: "A", i: "Lifting", q: "weightlifting shoes", at: ["nike", "dicks", "amazon"] },
       { n: "Adjustable dumbbells", t: "S", i: "Lifting", q: "adjustable dumbbells", at: ["amazon", "dicks", "target"] },
-      { n: "Grip socks", t: "C", i: "Pilates and yoga", q: "pilates grip socks", size: "shoe", at: ["amazon", "target"] },
+      { n: "Grip socks", t: "C", i: "Pilates and yoga", q: "pilates grip socks", at: ["amazon", "target"] },
       { n: "Yoga mat", t: "B", i: "Pilates and yoga", q: "yoga mat", at: ["lulu", "target", "amazon"] },
       { n: "Pilates class pack", t: "A", i: "Pilates and yoga", q: "pilates class pack near me", at: ["google"] },
       { n: "At-home Pilates reformer", t: "S", i: "Pilates and yoga", q: "home pilates reformer", at: ["amazon", "target"] },
       { n: "Sweatbands and hair ties", t: "C", i: "Gym outfits", q: "sweatband headband set", at: ["amazon", "target", "nike"] },
-      { n: "Training shorts or leggings", t: "B", i: "Gym outfits", q: "training shorts", size: "bottom", fit: 1, at: ["lulu", "gymshark", "nike", "target"] },
-      { n: "Training tee", t: "B", i: "Gym outfits", q: "dri fit training t shirt", size: "top", fit: 1, at: ["nike", "lulu", "gymshark", "target"] },
-      { n: "Sports bra", t: "B", i: "Gym outfits", q: "sports bra", size: "bra", fit: 1, at: ["lulu", "nike", "gymshark", "target"] },
-      { n: "Matching workout set", t: "A", i: "Gym outfits", q: "matching workout set", size: "top", fit: 1, at: ["gymshark", "lulu", "amazon"] },
-      { n: "Zip-up training jacket", t: "A", i: "Gym outfits", q: "zip up training jacket", size: "top", fit: 1, at: ["lulu", "nike", "gymshark"] },
+      { n: "Training shorts or leggings", t: "B", i: "Gym outfits", q: "training shorts", at: ["lulu", "gymshark", "nike", "target"] },
+      { n: "Training tee", t: "B", i: "Gym outfits", q: "dri fit training t shirt", at: ["nike", "lulu", "gymshark", "target"] },
+      { n: "Matching workout set", t: "A", i: "Gym outfits", q: "matching workout set", at: ["gymshark", "lulu", "amazon"] },
+      { n: "Zip-up training jacket", t: "A", i: "Gym outfits", q: "zip up training jacket", at: ["lulu", "nike", "gymshark"] },
       { n: "A new book", t: "C", i: "Self-care", q: "bestselling books", at: ["amazon", "target"] },
-      { n: "Recovery slides", t: "B", i: "Self-care", q: "recovery slides", size: "shoe", at: ["nike", "amazon", "target"] },
+      { n: "Recovery slides", t: "B", i: "Self-care", q: "recovery slides", at: ["nike", "amazon", "target"] },
       { n: "Massage", t: "A", i: "Self-care", q: "massage near me", at: ["google"] },
       { n: "Full spa day", t: "S", i: "Self-care", q: "spa day near me", at: ["google"] },
       { n: "Foam roller", t: "C", i: "Recovery", q: "foam roller", at: ["amazon", "target", "dicks"] },
-      { n: "Compression socks", t: "B", i: "Recovery", q: "compression socks", size: "shoe", at: ["amazon", "nike", "target"] },
+      { n: "Compression socks", t: "B", i: "Recovery", q: "compression socks", at: ["amazon", "nike", "target"] },
       { n: "Massage gun", t: "A", i: "Recovery", q: "massage gun", at: ["amazon", "target", "dicks"] },
       { n: "Compression recovery boots", t: "S", i: "Recovery", q: "compression recovery boots", at: ["amazon", "dicks"] },
       { n: "Phone armband", t: "C", i: "Tech", q: "running phone armband", at: ["amazon", "target"] },
@@ -1469,27 +1455,20 @@
       { n: "Wireless sport earbuds", t: "A", i: "Tech", q: "wireless sport earbuds", at: ["amazon", "target"] },
       { n: "Smartwatch", t: "S", i: "Tech", q: "fitness smartwatch", at: ["amazon", "target"] },
       { n: "Insulated water bottle", t: "C", i: "Accessories", q: "insulated water bottle", at: ["target", "amazon", "dicks"] },
-      { n: "Gym bag", t: "B", i: "Accessories", q: "gym bag", fit: 1, at: ["lulu", "nike", "target", "amazon"] },
+      { n: "Gym bag", t: "B", i: "Accessories", q: "gym bag", at: ["lulu", "nike", "target", "amazon"] },
       { n: "Belt bag", t: "B", i: "Accessories", q: "belt bag", at: ["lulu", "target", "amazon"] },
       { n: "Premium gym bag", t: "S", i: "Accessories", q: "premium gym duffel bag", at: ["google", "amazon"] }
     ];
-    const SIZES = ["", "XXS", "XS", "S", "M", "L", "XL", "XXL", "1X", "2X", "3X"];
-    const SHOES = [""].concat(Array.from({ length: 19 }, (_, k) => String(4 + k * 0.5)));
-    const fillSel = (el, list, word) => { el.innerHTML = list.map(v => `<option value="${v}">${v || "Pick " + word}</option>`).join(""); };
-    fillSel($("pTop"), SIZES, "size"); fillSel($("pBottom"), SIZES, "size"); fillSel($("pShoe"), SHOES, "size");
     let ideaTier = "all";
     function P() {
-      const d = { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] };
+      const d = { interests: [], stores: [] };
       if (!state.profile || typeof state.profile !== "object") state.profile = d;
       for (const k in d) if (state.profile[k] === undefined) state.profile[k] = d[k];
+      ["fit", "top", "bottom", "bra", "shoe"].forEach(k => { delete state.profile[k]; });
       state.profile.stores = state.profile.stores.filter(k => STORES[k]);
       return state.profile;
     }
-    function ideaQuery(it) {
-      const p = P();
-      const sz = it.size && p[it.size] ? (it.size === "shoe" ? ` size ${p.shoe}` : ` size ${p[it.size]}`) : "";
-      return `${it.fit && p.fit ? p.fit + " " : ""}${it.q}${sz}`.trim();
-    }
+    const ideaQuery = it => it.q;
     function ideaLinks(it) {
       const p = P(), q = encodeURIComponent(ideaQuery(it)).replace(/%20/g, "+");
       let keys = it.at.slice();
@@ -1502,7 +1481,6 @@
     }
     function renderProfile() {
       const p = P();
-      $("pFit").value = p.fit; $("pTop").value = p.top; $("pBottom").value = p.bottom; $("pBra").value = p.bra; $("pShoe").value = p.shoe;
       $("pInt").innerHTML = INTERESTS.map(i => `<button type="button" data-int="${esc(i)}" aria-pressed="${p.interests.includes(i)}">${esc(i)}</button>`).join("");
       $("pStores").innerHTML = Object.entries(STORES).filter(([k]) => k !== "google").map(([k, v]) => `<button type="button" data-store="${k}" aria-pressed="${p.stores.includes(k)}">${esc(v.name)}</button>`).join("");
       renderIdeas();
@@ -1510,31 +1488,25 @@
     function renderIdeas() {
       const p = P();
       $("ideaTier").innerHTML = ["all", "C", "B", "A", "S"].map(t => `<button type="button" data-it="${t}" aria-pressed="${ideaTier === t}">${t === "all" ? "All tiers" : t + " tier"}</button>`).join("");
-      let list = CATALOG.filter(it => (!p.interests.length || p.interests.includes(it.i)) && !(it.size === "bra" && !p.bra));
+      let list = CATALOG.filter(it => (!p.interests.length || p.interests.includes(it.i)));
       if (ideaTier !== "all") list = list.filter(it => it.t === ideaTier);
       const order = { C: 0, B: 1, A: 2, S: 3 };
       list.sort((a, b) => order[a.t] - order[b.t]);
       $("ideaTitle").textContent = p.interests.length ? "Picked for you" : "Popular ideas";
-      const bits = [["Tops", p.top], ["Bottoms", p.bottom], ["Sports bra", p.bra], ["Shoes", p.shoe]].filter(x => x[1]).map(x => `<em style="font-style:normal;white-space:nowrap"><span>${x[0]}</span> <b>${esc(x[1])}</b></em>`);
-      $("psum").innerHTML = (bits.length || p.interests.length)
-        ? `${bits.join(" · ")}${p.interests.length ? `${bits.length ? " · " : ""}<span>Into</span> <b>${esc(p.interests.join(", "))}</b>` : ""}<a href="#profile">Edit my profile →</a>`
-        : `<span>Add your sizes and interests to get ideas that fit you.</span><a href="#profile">Set up my profile →</a>`;
+      $("psum").innerHTML = p.interests.length
+        ? `<span>Into</span> <b>${esc(p.interests.join(", "))}</b><a href="#profile">Edit my profile →</a>`
+        : `<span>Add your interests to get ideas that fit you.</span><a href="#profile">Set up my profile →</a>`;
       const have = new Set(state.rewards.map(r => r.name.toLowerCase()));
       $("igrid").innerHTML = list.length ? list.map(it => {
         const t = TIERS.find(x => x.id === it.t);
-        const sizeNote = it.size ? (p[it.size] ? `Size ${esc(p[it.size])}` : `Add your ${it.size === "shoe" ? "shoe" : it.size === "bra" ? "sports bra" : it.size === "top" ? "top" : "bottoms"} size for a better match`) : "One size";
         return `<div class="idea">
           <div class="top"><div class="badge" style="--tc:${t.c};--tt:${t.t}">${t.id}</div><h4>${esc(it.n)}</h4></div>
-          <div class="meta">${esc(it.i)} · ${sizeNote}</div>
+          <div class="meta">${esc(it.i)}</div>
           <div class="shops">${ideaLinks(it).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">Shop ${esc(l.name)}</a>`).join("")}</div>
           ${have.has(it.n.toLowerCase()) ? `<button class="btn" type="button" disabled>Added to ${t.id} tier</button>` : `<button class="btn" type="button" data-addidea="${esc(it.n)}"><svg><use href="#i-plus"/></svg>Add to ${t.id} tier</button>`}
         </div>`;
       }).join("") : `<div class="empty">No ideas for this tier yet. Try another tier or pick more interests.</div>`;
     }
-    ["pFit", "pTop", "pBottom", "pShoe"].forEach(id => $(id).addEventListener("change", e => {
-      P()[{ pFit: "fit", pTop: "top", pBottom: "bottom", pShoe: "shoe" }[id]] = e.target.value; save(); renderIdeas();
-    }));
-    $("pBra").addEventListener("input", e => { P().bra = e.target.value.trim(); save(); renderIdeas(); });
     $("pInt").addEventListener("click", e => {
       const b = e.target.closest("[data-int]"); if (!b) return;
       const p = P(), v = b.dataset.int;
