@@ -257,6 +257,10 @@
     .wkdays { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 14px }
     .wd { padding: 12px; border-radius: 14px; background: var(--soft); font-size: 14px }
     .wd.off { opacity: .55 }
+    .plgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start }
+    .pltitle { margin: 0 0 10px; font-size: 18px }
+    .plog summary .cnt { font-size: 15px; font-family: inherit; font-weight: 600; color: var(--muted) }
+    @media (max-width: 900px) { .plgrid { grid-template-columns: minmax(0, 1fr) } }
     .wd h4 { margin: 0 0 6px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px }
     .wd h4 em { font-style: normal; font-weight: 500; color: var(--muted); font-size: 13px }
     .wd ul { margin: 0; padding-left: 18px }
@@ -875,7 +879,27 @@
             <div id="hExOut"></div>
           </div>
         </div>
-        <div class="panel-head" style="margin-top:12px"><h3 style="font-size:26px">Past weeks</h3><span>Newest first. Tap a week to see the details</span></div>
+        <div class="panel-head" style="margin-top:12px"><h3 style="font-size:26px">Log a past workout</h3><span>Missed logging a day? Add it here</span></div>
+        <div class="plgrid">
+          <div class="panel">
+            <form class="prform" id="plForm">
+              <div class="two">
+                <label class="field">Date<input id="plDate" type="date" required></label>
+                <label class="field">Workout type<select id="plFocus"></select></label>
+              </div>
+              <div class="ex-list mixed" id="plEx"></div>
+              <div><button class="btn" type="button" id="plAdd"><svg><use href="#i-plus"/></svg>Add exercise</button></div>
+              <label class="field">Notes (optional)<textarea id="plNotes" rows="2" placeholder="How did it feel?"></textarea></label>
+              <button class="btn primary" type="submit"><svg><use href="#i-plus"/></svg>Save workout</button>
+              <div class="ok" id="plMsg" role="status"></div>
+            </form>
+          </div>
+          <div>
+            <h4 class="pltitle">Workouts you logged</h4>
+            <div class="weeks" id="pastLogs"></div>
+          </div>
+        </div>
+        <div class="panel-head" style="margin-top:32px"><h3 style="font-size:26px">Past weeks</h3><span>Newest first. Tap a week to see the details</span></div>
         <div class="weeks" id="weeks"></div>
 
         <div class="panel-head" style="margin-top:40px"><h3 style="font-size:26px">Backup and restore</h3><span id="lastBk">Last backup: never</span></div>
@@ -958,7 +982,7 @@
         ],
         perfect: 0, unit: "lb", sel: 0, history: [], weekStart: "", goals: { C: 3, B: 5, A: 7, S: 4 }, lastBackup: "",
         profile: { fit: "", top: "", bottom: "", bra: "", shoe: "", interests: [], stores: [] },
-        prOn: false, prRewardsOn: true, prs: [], prRewards: []
+        prOn: false, prRewardsOn: true, prs: [], prRewards: [], pastLogs: []
       };
     }
     let state = fresh();
@@ -978,6 +1002,7 @@
     const fmt = iso => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
     const fmtY = iso => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
     if (!Array.isArray(state.history)) state.history = [];
+    if (!Array.isArray(state.pastLogs)) state.pastLogs = [];
     if (!state.weekStart) { state.weekStart = today(); save(); }
 
     const doneCount = () => state.days.filter(d => d.done).length;
@@ -1090,7 +1115,7 @@
       const H = state.history;
       const total = H.reduce((a, w) => a + w.count, 0);
       $("hWeeks").textContent = H.length;
-      $("hTotal").textContent = total;
+      $("hTotal").textContent = total + state.pastLogs.length;
       $("hAvg").textContent = H.length ? (total / H.length).toFixed(1) : "0";
       let streak = 0;
       for (let i = H.length - 1; i >= 0 && H[i].count >= 3; i--) streak++;
@@ -1107,7 +1132,7 @@
 
       // exercise list from history + current plan
       const names = new Map();
-      [...H.flatMap(w => w.days.flatMap(d => d.ex)), ...state.days.flatMap(d => d.ex)].forEach(e => {
+      [...H.flatMap(w => w.days.flatMap(d => d.ex)), ...state.pastLogs.flatMap(l => l.ex), ...state.days.flatMap(d => d.ex)].forEach(e => {
         const k = e.n.trim(); if (k && !names.has(k.toLowerCase())) names.set(k.toLowerCase(), k);
       });
       const sel = $("hEx"), prev = sel.value;
@@ -1116,6 +1141,7 @@
       renderExProgress();
 
       renderBackup();
+      renderPastLogs();
       $("weeks").innerHTML = H.length ? H.slice().reverse().map(w => `
         <details class="wk" data-w="${esc(w.id)}">
           <summary>
@@ -1144,8 +1170,12 @@
       const rows = [];
       let cardio = false;
       state.history.forEach(w => w.days.forEach(d => d.ex.forEach(e => {
-        if (e.n.trim().toLowerCase() === key && d.done) { cardio = cardio || isCardio(e, d.focus); rows.push({ when: fmt(w.start), w: e.w, s: e.s, r: e.r, d: e.d, t: e.t, u: w.unit || "lb", du: distUnit(e) }); }
+        if (e.n.trim().toLowerCase() === key && d.done) { cardio = cardio || isCardio(e, d.focus); rows.push({ sk: w.start || "", when: fmt(w.start), w: e.w, s: e.s, r: e.r, d: e.d, t: e.t, u: w.unit || "lb", du: distUnit(e) }); }
       })));
+      state.pastLogs.forEach(l => l.ex.forEach(e => {
+        if (e.n.trim().toLowerCase() === key) { cardio = cardio || isCardio(e, l.focus); rows.push({ sk: l.date, when: fmt(l.date), w: e.w, s: e.s, r: e.r, d: e.d, t: e.t, u: l.unit || "lb", du: distUnit(e) }); }
+      }));
+      rows.sort((a, b) => (a.sk || "").localeCompare(b.sk || ""));
       state.days.forEach(d => d.ex.forEach(e => {
         if (e.n.trim().toLowerCase() === key) { cardio = cardio || isCardio(e, d.focus); rows.push({ when: "Now", w: e.w, s: e.s, r: e.r, d: e.d, t: e.t, u: state.unit, du: distUnit(e) }); }
       }));
@@ -1153,7 +1183,7 @@
         const ds = rows.map(r => parseFloat(r.d)).filter(n => !isNaN(n));
         const last = rows[rows.length - 1];
         const big = ds.length ? `<div class="big">${ds[ds.length - 1]} ${esc(last.du)}${ds.length > 1 ? `<small>${ds[ds.length - 1] - ds[0] >= 0 ? "+" : ""}${+(ds[ds.length - 1] - ds[0]).toFixed(2)} since first log</small>` : ""}</div><p class="note">Latest distance</p>` : "";
-        $("hExOut").innerHTML = big + (rows.length ? `<div class="scroll"><table><thead><tr><th>Week</th><th class="n">${last.du === "flights" ? "Flights" : "Miles"}</th><th class="n">Time</th></tr></thead><tbody>
+        $("hExOut").innerHTML = big + (rows.length ? `<div class="scroll"><table><thead><tr><th>When</th><th class="n">${last.du === "flights" ? "Flights" : "Miles"}</th><th class="n">Time</th></tr></thead><tbody>
           ${rows.slice(-8).reverse().map(r => `<tr><td>${esc(r.when)}</td><td class="n">${r.d ? esc(r.d) + " " + esc(r.du) : "–"}</td><td class="n">${esc(r.t) || "–"}</td></tr>`).join("")}
           </tbody></table></div>` : `<p class="note" style="margin-top:12px">No logs yet for this exercise.</p>`);
         return;
@@ -1164,11 +1194,95 @@
         const diff = nums[nums.length - 1] - nums[0];
         big = `<div class="big">${nums[nums.length - 1]} ${esc(rows[rows.length - 1].u)}${nums.length > 1 ? `<small>${diff >= 0 ? "+" : ""}${+diff.toFixed(1)} since first log</small>` : ""}</div><p class="note">Latest weight</p>`;
       }
-      $("hExOut").innerHTML = big + (rows.length ? `<div class="scroll"><table><thead><tr><th>Week</th><th class="n">Weight</th><th class="n">Sets</th><th class="n">Reps</th></tr></thead><tbody>
+      $("hExOut").innerHTML = big + (rows.length ? `<div class="scroll"><table><thead><tr><th>When</th><th class="n">Weight</th><th class="n">Sets</th><th class="n">Reps</th></tr></thead><tbody>
         ${rows.slice(-8).reverse().map(r => `<tr><td>${esc(r.when)}</td><td class="n">${r.w ? esc(r.w) + " " + esc(r.u) : "–"}</td><td class="n">${esc(r.s) || "–"}</td><td class="n">${esc(r.r) || "–"}</td></tr>`).join("")}
         </tbody></table></div>` : `<p class="note" style="margin-top:12px">No logs yet for this exercise.</p>`);
     }
     $("hEx").addEventListener("change", renderExProgress);
+
+    /* ---------- Past workout log ---------- */
+    const blankEx = () => ({ n: "", w: "", s: "", r: "", d: "", t: "" });
+    let plDraft = [blankEx()];
+    $("plFocus").innerHTML = TYPES.filter(t => t !== "Rest day").map(t => `<option>${esc(t)}</option>`).join("");
+    $("plDate").max = today();
+    $("plDate").value = today();
+    const exSummary = (e, focus, unit) => (isCardio(e, focus)
+      ? [e.d ? esc(e.d) + " " + distUnit(e) : "", e.t ? esc(e.t) : ""]
+      : [e.w ? esc(e.w) + " " + esc(unit || "lb") : "", e.s || e.r ? `${esc(e.s || "–")} × ${esc(e.r || "–")}` : ""]).filter(Boolean).join(" · ");
+    function renderPlEx() {
+      const focus = $("plFocus").value;
+      $("plEx").innerHTML = plDraft.map((e, j) => `
+        <div class="ex" data-pj="${j}">
+          <div class="name"><span class="lbl">Exercise</span><input data-k="n" value="${esc(e.n)}" placeholder="${focus === "Cardio" ? "Outdoor walk" : "Exercise name"}" aria-label="Exercise ${j + 1} name"></div>
+          ${isCardio(e, focus) ? `
+          <div><span class="lbl">${distUnit(e) === "flights" ? "Flights" : "Miles"}</span><div class="wt"><input data-k="d" inputmode="decimal" value="${esc(e.d)}" placeholder="—" aria-label="Distance"><span>${distUnit(e)}</span></div></div>
+          <div class="span2"><span class="lbl">Time</span><input data-k="t" value="${esc(e.t)}" placeholder="e.g. 30 min" aria-label="Time"></div>` : `
+          <div><span class="lbl">Weight</span><div class="wt"><input data-k="w" inputmode="decimal" value="${esc(e.w)}" placeholder="—" aria-label="Weight"><span>${state.unit}</span></div></div>
+          <div><span class="lbl">Sets</span><input data-k="s" inputmode="numeric" value="${esc(e.s)}" placeholder="—" aria-label="Sets"></div>
+          <div><span class="lbl">Reps</span><input data-k="r" value="${esc(e.r)}" placeholder="—" aria-label="Reps"></div>`}
+          <button class="x" type="button" data-pdel="${j}" aria-label="Remove exercise"><svg><use href="#i-x"/></svg></button>
+        </div>`).join("");
+    }
+    function renderPastLogs() {
+      const L = state.pastLogs.slice().sort((a, b) => b.date.localeCompare(a.date));
+      $("pastLogs").innerHTML = L.length ? L.map(l => `
+        <details class="wk plog" data-pl="${esc(l.id)}">
+          <summary>
+            <div class="when">${esc(fmtY(l.date))}<small>${esc(l.focus)}</small></div>
+            <div class="cnt">${l.ex.length} ${l.ex.length === 1 ? "exercise" : "exercises"}</div>
+            <svg class="chev"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="body">
+            <div class="wd">
+              ${l.ex.length ? `<ul>${l.ex.map(e => `<li>${esc(e.n)} <span>${exSummary(e, l.focus, l.unit)}</span></li>`).join("")}</ul>` : `<div class="note">No exercises listed.</div>`}
+              ${l.notes ? `<p>${esc(l.notes)}</p>` : ""}
+            </div>
+            <button class="btn" type="button" data-delpl style="margin-top:14px">Delete this workout</button>
+          </div>
+        </details>`).join("")
+        : `<div class="empty">Nothing logged yet. Workouts you add with the form show up here, and they count toward your total.</div>`;
+    }
+    $("plFocus").addEventListener("change", renderPlEx);
+    $("plEx").addEventListener("input", e => {
+      const row = e.target.closest("[data-pj]"), k = e.target.dataset.k;
+      if (row && k) plDraft[+row.dataset.pj][k] = e.target.value;
+    });
+    $("plEx").addEventListener("change", e => { if (e.target.dataset.k === "n") renderPlEx(); });
+    $("plEx").addEventListener("click", e => {
+      const b = e.target.closest("[data-pdel]");
+      if (!b) return;
+      plDraft.splice(+b.dataset.pdel, 1);
+      if (!plDraft.length) plDraft.push(blankEx());
+      renderPlEx();
+    });
+    $("plAdd").addEventListener("click", () => {
+      plDraft.push(blankEx()); renderPlEx();
+      const ins = $("plEx").querySelectorAll('[data-k="n"]'); ins[ins.length - 1].focus();
+    });
+    $("plForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const date = $("plDate").value;
+      if (!date) return;
+      if (date > today()) { $("plMsg").textContent = "Pick a day that already happened."; return; }
+      const focus = $("plFocus").value;
+      const exs = plDraft.filter(x => x.n.trim()).map(x => {
+        const o = { n: x.n.trim() };
+        if (isCardio(o, focus)) { o.d = x.d.trim(); o.t = x.t.trim(); } else { o.w = x.w.trim(); o.s = x.s.trim(); o.r = x.r.trim(); }
+        return o;
+      });
+      state.pastLogs.push({ id: uid(), date, focus, ex: exs, notes: $("plNotes").value.trim(), unit: state.unit });
+      save();
+      plDraft = [blankEx()]; $("plNotes").value = ""; renderPlEx();
+      renderHistory();
+      $("plMsg").textContent = `Saved your ${focus.toLowerCase()} workout from ${fmt(date)}.`;
+    });
+    $("pastLogs").addEventListener("click", e => {
+      if (!e.target.closest("[data-delpl]")) return;
+      const id = e.target.closest("[data-pl]").dataset.pl;
+      state.pastLogs = state.pastLogs.filter(x => x.id !== id);
+      save(); renderHistory();
+    });
+    renderPlEx();
     $("weeks").addEventListener("click", e => {
       if (!e.target.closest("[data-delweek]")) return;
       const id = e.target.closest("[data-w]").dataset.w;
@@ -1627,6 +1741,7 @@
       }
       state = Object.assign(fresh(), data);
       if (!Array.isArray(state.history)) state.history = [];
+      if (!Array.isArray(state.pastLogs)) state.pastLogs = [];
       fixGoals();
       save();
       restoreArmed = false; $("bkRestore").textContent = "Restore"; $("bkIn").value = "";
